@@ -1,60 +1,71 @@
 /** @type {import('tailwindcss').Config} */
+const c = (v) => `rgb(var(${v}) / <alpha-value>)`
+
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
         bg: {
-          DEFAULT: 'rgb(var(--c-bg) / <alpha-value>)',
-          subtle: 'rgb(var(--c-bg-subtle) / <alpha-value>)',
-          card: 'rgb(var(--c-bg-card) / <alpha-value>)',
-          elevated: 'rgb(var(--c-bg-elevated) / <alpha-value>)',
+          DEFAULT: c('--c-bg'),
+          subtle: c('--c-bg-subtle'),
+          card: c('--c-bg-card'),
+          elevated: c('--c-bg-elevated'),
         },
         line: {
-          DEFAULT: 'rgb(var(--c-line) / <alpha-value>)',
-          strong: 'rgb(var(--c-line-strong) / <alpha-value>)',
+          DEFAULT: c('--c-line'),
+          strong: c('--c-line-strong'),
         },
         ink: {
-          DEFAULT: 'rgb(var(--c-ink) / <alpha-value>)',
-          soft: 'rgb(var(--c-ink-soft) / <alpha-value>)',
-          faint: 'rgb(var(--c-ink-faint) / <alpha-value>)',
+          DEFAULT: c('--c-ink'),
+          soft: c('--c-ink-soft'),
+          faint: c('--c-ink-faint'),
         },
-        accent: {
-          DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
-          alt: 'rgb(var(--c-accent-alt) / <alpha-value>)',
+        gold: {
+          DEFAULT: c('--c-gold'),
+          alt: c('--c-gold-alt'),
+        },
+        copper: c('--c-copper'),
+        signal: c('--c-signal'),
+        btn: {
+          DEFAULT: c('--c-btn'),
+          ink: c('--c-on-btn'),
         },
       },
       borderColor: {
         DEFAULT: 'rgb(var(--c-line) / 1)',
       },
       fontFamily: {
-        display: ['Archivo', 'system-ui', 'sans-serif'],
-        sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', '"JetBrains Mono"', 'monospace'],
+        display: ['"Chakra Petch"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Martian Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        dot: ['"Doto Variable"', '"Martian Mono Variable"', 'ui-monospace', 'monospace'],
+      },
+      fontSize: {
+        label: ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.08em' }],
+        micro: ['0.625rem', { lineHeight: '0.875rem', letterSpacing: '0.1em' }],
+      },
+      maxWidth: {
+        page: '1360px',
       },
       animation: {
-        ticker: 'ticker 32s linear infinite',
-        'gallery-scroll': 'ticker 55s linear infinite',
+        marquee: 'marquee var(--marquee-duration, 60s) linear infinite',
+        'marquee-reverse': 'marquee var(--marquee-duration, 60s) linear infinite reverse',
         blink: 'blink 1.1s steps(2, start) infinite',
-        'float-slow': 'float-slow 20s ease-in-out infinite',
-        'float-reverse': 'float-reverse 25s ease-in-out infinite',
+        pulse: 'led-pulse 2.4s ease-in-out infinite',
       },
       keyframes: {
-        ticker: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
+        marquee: {
+          '0%': { transform: 'translate3d(0,0,0)' },
+          '100%': { transform: 'translate3d(-50%,0,0)' },
         },
         blink: {
           '0%, 49%': { opacity: '1' },
           '50%, 100%': { opacity: '0' },
         },
-        'float-slow': {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(30px, -40px)' },
-        },
-        'float-reverse': {
-          '0%, 100%': { transform: 'translate(0, 0)' },
-          '50%': { transform: 'translate(-25px, 35px)' },
+        'led-pulse': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.45' },
         },
       },
     },

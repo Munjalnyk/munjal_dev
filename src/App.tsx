@@ -1,114 +1,96 @@
-import { useState, useEffect, lazy, Suspense } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
-import ScrollProgress from '@/components/ScrollProgress'
-import Navbar from '@/components/Navbar'
+import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import About from '@/components/About'
+import Contact from '@/components/Contact'
+import Credentials from '@/components/Credentials'
+import Experience from '@/components/Experience'
+import Footer from '@/components/Footer'
+import Gallery from '@/components/Gallery'
 import Hero from '@/components/Hero'
+import Navbar from '@/components/Navbar'
+import Projects from '@/components/Projects'
+import Skills from '@/components/Skills'
+import Testimonials from '@/components/Testimonials'
+import TraceSpine from '@/components/TraceSpine'
+import Toaster from '@/components/ui/Toast'
+import { projects } from '@/data'
+import { useHash } from '@/lib/hooks'
+import { PALETTE_EVENT, closeProject } from '@/lib/site'
 
-const About = lazy(() => import('@/components/About'))
-const ValueProp = lazy(() => import('@/components/ValueProp'))
-const Experience = lazy(() => import('@/components/Experience'))
-const Skills = lazy(() => import('@/components/Skills'))
-const Projects = lazy(() => import('@/components/Projects'))
-const Testimonials = lazy(() => import('@/components/Testimonials'))
-const Contact = lazy(() => import('@/components/Contact'))
-const Gallery = lazy(() => import('@/components/Gallery'))
-const MarqueeDivider = lazy(() => import('@/components/MarqueeDivider'))
-const Footer = lazy(() => import('@/components/Footer'))
+const ProjectModal = lazy(() => import('@/components/ProjectModal'))
+const CommandPalette = lazy(() => import('@/components/CommandPalette'))
 
-function dismissHtmlPreloader() {
-  const el = document.getElementById('html-preloader')
-  if (!el) return
-  el.classList.add('fade-out')
-  setTimeout(() => el.remove(), 600)
-}
+const isTyping = (t: EventTarget | null) =>
+  t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
 
 export default function App() {
-  const [isReady, setIsReady] = useState(false)
-  const [showBanner, setShowBanner] = useState(false)
+  /* ── project case studies live at #/projects/<slug> ── */
+  const hash = useHash()
+  const slug = hash.startsWith('#/projects/') ? decodeURIComponent(hash.slice('#/projects/'.length)) : null
+  const activeSlug = slug && projects.some((p) => p.slug === slug) ? slug : null
+  const landedOnProject = useRef(Boolean(activeSlug))
 
-  useEffect(() => {
-    if (typeof window.__onAppReady === 'function') {
-      window.__onAppReady()
-    }
-
-    const timer = setTimeout(() => {
-      setIsReady(true)
-      document.body.style.overflow = 'auto'
-      dismissHtmlPreloader()
-    }, 600)
-
-    return () => clearTimeout(timer)
+  const closeModal = useCallback(() => {
+    if (!landedOnProject.current && window.history.length > 1) window.history.back()
+    else closeProject()
+    landedOnProject.current = false
   }, [])
 
-  useEffect(() => {
-    if (!showBanner) return
-    const t = setTimeout(() => setShowBanner(false), 3000)
-    return () => clearTimeout(t)
-  }, [showBanner])
+  /* ── quick navigation (⌘K / Ctrl K / "/") ── */
+  const [paletteOpen, setPaletteOpen] = useState(false)
+  const closePalette = useCallback(() => setPaletteOpen(false), [])
 
-  if (!isReady) return null
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setPaletteOpen((o) => !o)
+      } else if (e.key === '/' && !isTyping(e.target)) {
+        e.preventDefault()
+        setPaletteOpen(true)
+      }
+    }
+    const onOpen = () => setPaletteOpen(true)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener(PALETTE_EVENT, onOpen)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener(PALETTE_EVENT, onOpen)
+    }
+  }, [])
 
   return (
-    <>
-      <ScrollProgress />
+    <LazyMotion features={domAnimation} strict>
+      <TraceSpine />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <About />
+        <Projects />
+        <Experience />
+        <Skills />
+        <Credentials />
+        <Testimonials />
+        <Gallery />
+        <Contact />
+      </main>
+      <Footer />
 
       <AnimatePresence>
-        {showBanner && (
-          <motion.div
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-bg/80 px-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setShowBanner(false)}
-          >
-            <motion.div
-              className="relative max-w-md w-full border border-line-strong bg-bg-card"
-              initial={{ y: 16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 16, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between bg-accent px-4 py-2.5">
-                <span className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-[var(--text-on-accent)]">
-                  Notice — Under development
-                </span>
-                <span className="font-mono text-[10px] text-[var(--text-on-accent)]">!</span>
-              </div>
-              <div className="p-6 md:p-8">
-                <p className="font-sans text-sm text-ink-soft leading-relaxed mb-6">
-                  This portfolio is currently being built. Some features and sections may be
-                  incomplete or change soon.
-                </p>
-                <button onClick={() => setShowBanner(false)} className="btn-outline w-full">
-                  Acknowledge →
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
+        {activeSlug && (
+          <Suspense key="project" fallback={null}>
+            <ProjectModal slug={activeSlug} onClose={closeModal} />
+          </Suspense>
         )}
       </AnimatePresence>
-
-      <Navbar />
-      <main>
-        <Hero />
-        <Suspense fallback={null}>
-          <MarqueeDivider />
-          <About />
-          <ValueProp />
-          <Experience />
-          <Skills />
-          <Projects />
-          <Testimonials />
-          <MarqueeDivider />
-          <Contact />
-          <Gallery />
-        </Suspense>
-      </main>
-      <Suspense fallback={null}>
-        <Footer />
-      </Suspense>
-    </>
+      <AnimatePresence>
+        {paletteOpen && (
+          <Suspense key="palette" fallback={null}>
+            <CommandPalette onClose={closePalette} />
+          </Suspense>
+        )}
+      </AnimatePresence>
+      <Toaster />
+    </LazyMotion>
   )
 }

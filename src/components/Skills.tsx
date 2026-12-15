@@ -1,171 +1,137 @@
-import { skillCategories, certifications, licenses } from '@/data'
-import { Cpu, Code2, Server, Shield, ClipboardList, Users } from 'lucide-react'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
+import { Search, X } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { skillCategories } from '@/data'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
 
-const iconMap: Record<string, React.ElementType> = {
-  Cpu,
-  Code2,
-  Server,
-  Shield,
-  ClipboardList,
-  Users,
-}
+type Row = { ref: string; skill: string; category: string; code: string }
+
+const ROWS: Row[] = skillCategories.flatMap((c) =>
+  c.skills.map((skill, i) => ({
+    ref: `${c.code}${String(i + 1).padStart(2, '0')}`,
+    skill,
+    category: c.category,
+    code: c.code,
+  })),
+)
 
 export default function Skills() {
-  const allSkills = skillCategories.flatMap((cat) => cat.skills)
+  const [query, setQuery] = useState('')
+  const [group, setGroup] = useState<string | null>(null)
+
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return ROWS.filter(
+      (r) =>
+        (!group || r.category === group) &&
+        (!q || r.skill.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.ref.toLowerCase().includes(q)),
+    )
+  }, [query, group])
 
   return (
-    <section id="skills" className="py-section relative">
-      <div className="px-page">
-        <SectionHeading index="03" title="Skills" refCode="MN-S-03" />
-
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 md:gap-6 mb-10 md:mb-14">
-          <Reveal>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.05] tracking-tight">
-              Technical
-              <br />
-              <span className="text-accent">arsenal.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-xs font-mono text-[11px] uppercase tracking-[0.15em] text-ink-faint leading-relaxed">
-              {allSkills.length} skills / {skillCategories.length} domains — bare-metal firmware to
-              safety-critical infrastructure
+    <section id="skills" className="relative py-section">
+      <div className="container-page">
+        <SectionHeading
+          index="04"
+          kicker="Bill of materials"
+          title={
+            <>
+              What goes into <span className="text-gold">every build</span>
+            </>
+          }
+          aside={
+            <p className="font-mono text-label uppercase text-ink-faint">
+              {ROWS.length} line items · {skillCategories.length} groups
             </p>
+          }
+        />
+
+        <div className="grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+          <Reveal>
+            <div className="lg:sticky lg:top-28">
+              <label className="relative block">
+                <span className="sr-only">Search skills</span>
+                <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search parts…"
+                  className="w-full border border-line bg-bg-card py-3 pl-9 pr-9 font-mono text-label text-ink placeholder:text-ink-faint focus:border-gold focus:outline-none"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-ink-faint hover:text-ink"
+                    aria-label="Clear search"
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+              </label>
+
+              <ul className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-line">
+                {[null, ...skillCategories.map((c) => c.category)].map((cat) => {
+                  const active = group === cat
+                  const count = cat ? ROWS.filter((r) => r.category === cat).length : ROWS.length
+                  const code = cat ? skillCategories.find((c) => c.category === cat)!.code : 'ALL'
+                  return (
+                    <li key={cat ?? 'all'}>
+                      <button
+                        type="button"
+                        onClick={() => setGroup(cat)}
+                        aria-pressed={active}
+                        className={`flex w-full items-center gap-3 border px-3 py-2 text-left font-mono text-micro uppercase transition-colors lg:border-x-0 lg:border-t-0 lg:px-1 lg:py-3 ${
+                          active
+                            ? 'border-gold text-ink lg:border-b-line'
+                            : 'border-line text-ink-faint hover:text-ink'
+                        }`}
+                      >
+                        <span className={`w-8 ${active ? 'text-gold' : ''}`}>{code}</span>
+                        <span className="flex-1">{cat ?? 'All groups'}</span>
+                        <span className="hidden lg:inline">{String(count).padStart(2, '0')}</span>
+                        <span
+                          aria-hidden="true"
+                          className={`hidden h-1.5 w-1.5 lg:block ${active ? 'bg-gold shadow-[0_0_8px_rgb(var(--c-gold))]' : 'bg-line-strong'}`}
+                        />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.05}>
+            <div className="border border-line bg-bg-card">
+              <div className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line-strong px-4 py-3 font-mono text-micro uppercase text-ink-faint sm:grid-cols-[5rem_1fr_12rem_3rem]">
+                <span>Ref</span>
+                <span>Description</span>
+                <span className="hidden sm:block">Group</span>
+                <span className="hidden text-right sm:block">Qty</span>
+              </div>
+              <ul className="max-h-[38rem] overflow-y-auto">
+                {rows.map((r) => (
+                  <li
+                    key={r.ref}
+                    className="group grid grid-cols-[4.5rem_1fr] items-center gap-4 border-b border-line px-4 py-3 transition-colors last:border-b-0 hover:bg-bg-elevated/60 sm:grid-cols-[5rem_1fr_12rem_3rem]"
+                  >
+                    <span className="font-mono text-label text-gold">{r.ref}</span>
+                    <span className="text-[15px] text-ink">{r.skill}</span>
+                    <span className="hidden font-mono text-micro uppercase text-ink-faint sm:block">{r.category}</span>
+                    <span className="hidden text-right font-mono text-micro text-ink-faint sm:block">1</span>
+                  </li>
+                ))}
+                {rows.length === 0 && (
+                  <li className="px-4 py-10 text-center font-mono text-label uppercase text-ink-faint">
+                    No matching parts — try another search
+                  </li>
+                )}
+              </ul>
+            </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.1}>
-          <div className="cell-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-14 md:mb-20">
-            {skillCategories.map((cat, i) => {
-              const Icon = iconMap[cat.icon]
-              return (
-                <div key={cat.category} className="p-6 cell-glow">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-accent">{Icon && <Icon size={18} strokeWidth={1.5} />}</span>
-                    <span className="font-mono text-[10px] text-ink-faint">0{i + 1}</span>
-                  </div>
-
-                  <h3 className="font-display text-base font-bold uppercase tracking-wide text-ink mb-5">
-                    {cat.category}
-                  </h3>
-
-                  <ul>
-                    {cat.skills.map((skill, j) => (
-                      <li
-                        key={skill}
-                        className="flex items-baseline gap-3 border-b border-line py-2 last:border-0"
-                      >
-                        <span className="font-mono text-[9px] text-ink-faint shrink-0">
-                          {String(j + 1).padStart(2, '0')}
-                        </span>
-                        <span className="font-sans text-[13px] text-ink-soft leading-snug">
-                          {skill}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })}
-          </div>
-        </Reveal>
-
-        {/* Certifications & Licenses */}
-        <Reveal delay={0.1}>
-          <div className="flex items-baseline justify-between border-y border-line py-3 mb-0">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-ink">
-              <span className="text-accent">03.A</span>
-              <span className="text-ink-faint"> / </span>
-              Certifications
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-              {String(certifications.length).padStart(2, '0')} entries
-            </span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-            {certifications.map((cert, i) => {
-              const content = (
-                <>
-                  <span className="font-mono text-[9px] text-accent shrink-0">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-sans text-sm text-ink-soft group-hover:text-ink transition-colors duration-200">
-                    {cert.name}
-                  </span>
-                  {cert.href && (
-                    <span className="ml-auto shrink-0 font-mono text-xs text-ink-faint group-hover:text-accent transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      ↗
-                    </span>
-                  )}
-                </>
-              )
-
-              return cert.href ? (
-                <a
-                  key={i}
-                  href={cert.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-baseline gap-4 border-b border-line py-3 transition-colors duration-200 hover:bg-bg-subtle"
-                >
-                  {content}
-                </a>
-              ) : (
-                <div
-                  key={i}
-                  className="group flex items-baseline gap-4 border-b border-line py-3 transition-colors duration-200 hover:bg-bg-subtle"
-                >
-                  {content}
-                </div>
-              )
-            })}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="flex items-baseline justify-between border-y border-line py-3 mt-10 mb-0">
-            <span className="font-mono text-xs uppercase tracking-[0.25em] text-ink">
-              <span className="text-accent">03.B</span>
-              <span className="text-ink-faint"> / </span>
-              Licenses
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-              {String(licenses.length).padStart(2, '0')} held
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2 py-5">
-            {licenses.map((lic) => (
-              <span
-                key={lic}
-                className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-soft hover:border-accent hover:text-accent transition-colors duration-200"
-              >
-                {lic}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-
-        {/* Skills ticker */}
-        <Reveal delay={0.1}>
-          <div className="relative overflow-hidden border-y border-line py-3 mt-10">
-            <div className="animate-ticker flex w-max items-center whitespace-nowrap">
-              {[0, 1].map((dup) => (
-                <div key={dup} className="flex items-center" aria-hidden={dup === 1}>
-                  {allSkills.map((skill, i) => (
-                    <span key={`${dup}-${i}`} className="inline-flex items-center">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint mx-4 select-none">
-                        {skill}
-                      </span>
-                      <span className="text-accent/60 text-[10px] select-none">/</span>
-                    </span>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

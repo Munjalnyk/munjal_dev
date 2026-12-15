@@ -1,81 +1,58 @@
+import { ArrowUp } from 'lucide-react'
 import { personalInfo } from '@/data'
-import Reveal from './Reveal'
+import { SECTIONS, scrollToId } from '@/lib/site'
 
-const socialLinks = [
-  { name: 'LinkedIn', href: personalInfo.linkedin, external: true },
-  { name: 'GitHub', href: personalInfo.github, external: true },
-  { name: 'Email', href: `mailto:${personalInfo.email}`, external: false },
-]
+const isTestBuild = () => typeof window !== 'undefined' && window.location.hostname.startsWith('test.')
 
 export default function Footer() {
   const year = new Date().getFullYear()
-
   return (
-    <footer className="relative border-t border-line-strong">
-      <div className="px-page py-14 md:py-20">
-        <Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
-            <div className="md:col-span-7">
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="font-display text-xl font-extrabold uppercase tracking-[0.1em] text-ink hover:text-accent transition-colors duration-200"
+    <footer className="relative overflow-hidden border-t border-line pt-16">
+      <div className="container-page">
+        <div className="grid gap-10 md:grid-cols-[1fr_auto]">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2 sm:grid-cols-4">
+            {SECTIONS.map((s) => (
+              <a
+                key={s.id}
+                href={`#${s.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollToId(s.id)
+                }}
+                className="font-mono text-label uppercase text-ink-faint transition-colors hover:text-gold"
               >
-                Munjal Nayak<span className="text-accent">.</span>
-              </button>
-              <p className="mt-4 font-sans text-sm text-ink-faint max-w-xs leading-relaxed">
-                Hardware & Embedded Systems Engineer crafting reliable, precise electronic systems.
-              </p>
-            </div>
-
-            <div className="md:col-span-5">
-              <div className="mono-label pb-3 border-b border-line">Connect</div>
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target={link.external ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between border-b border-line py-3 transition-colors duration-200 hover:bg-bg-subtle"
-                >
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft group-hover:text-accent transition-colors duration-200">
-                    {link.name}
-                  </span>
-                  <span className="font-mono text-xs text-ink-faint group-hover:text-accent transition-all duration-200 group-hover:translate-x-1">
-                    {link.external ? '↗' : '→'}
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-line pt-6">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint">
-              © {year} Munjal Nayak — All rights reserved
-            </p>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="group flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint hover:text-accent transition-colors duration-200"
-            >
-              Back to top
-              <span className="transition-transform duration-200 group-hover:-translate-y-1">↑</span>
-            </button>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* Watermark */}
-      <div className="overflow-hidden pointer-events-none select-none">
-        <div className="px-page">
-          <p className="font-display text-[clamp(3rem,12.5vw,11rem)] font-black uppercase text-ink/[0.05] leading-[0.8] tracking-tight whitespace-nowrap translate-y-[12%]">
-            Munjal Nayak
-          </p>
+                <span className="mr-2 text-ink-faint/60">{s.n}</span>
+                {s.label}
+              </a>
+            ))}
+          </nav>
+          <button
+            type="button"
+            onClick={() => scrollToId('top')}
+            className="btn-ghost self-start"
+          >
+            Back to top <ArrowUp size={14} />
+          </button>
         </div>
       </div>
 
-      <div className="border-t border-line py-3 text-center">
-        <span className="font-mono text-[9px] uppercase tracking-[0.4em] text-ink-faint">
-          — End of file · MN-{year} —
-        </span>
+      <p
+        aria-hidden="true"
+        className="mt-16 select-none whitespace-nowrap text-center font-display text-[17.5vw] font-bold uppercase leading-[0.78] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgb(var(--c-line-strong))]"
+      >
+        Munjal Nayak
+      </p>
+
+      <div className="border-t border-line">
+        <div className="container-page flex flex-col gap-2 py-5 font-mono text-micro uppercase text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            © {year} {personalInfo.name} · Designed &amp; built in Sydney
+          </span>
+          <span className="flex items-center gap-3">
+            {isTestBuild() && <span className="border border-gold px-1.5 py-0.5 text-gold">Test build</span>}
+            Board MN-01 · Rev 2026.12
+          </span>
+        </div>
       </div>
     </footer>
   )

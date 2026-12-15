@@ -1,94 +1,91 @@
+import { m, useScroll, useSpring } from 'framer-motion'
+import { useRef } from 'react'
 import { experiences } from '@/data'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
-
-function ExperienceRow({
-  experience,
-  index,
-}: {
-  experience: (typeof experiences)[0]
-  index: number
-}) {
-  const isWork = experience.type === 'work'
-
-  return (
-    <Reveal delay={Math.min(index * 0.06, 0.2)}>
-      <div className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 border-b border-line py-8 md:py-10 transition-colors duration-300 hover:bg-bg-subtle md:px-4 md:-mx-4">
-        {/* Meta column */}
-        <div className="md:col-span-3 flex md:flex-col flex-wrap items-baseline md:items-start gap-x-4 gap-y-2">
-          <span
-            className={`font-mono text-[10px] uppercase tracking-[0.2em] ${
-              isWork ? 'text-accent' : 'text-ink-faint'
-            }`}
-          >
-            [ {isWork ? 'Work' : 'Education'} ]
-          </span>
-          <span className="font-mono text-sm text-ink">{experience.duration}</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint">
-            {experience.location}
-          </span>
-        </div>
-
-        {/* Content column */}
-        <div className="md:col-span-9">
-          <h3 className="font-display text-xl md:text-2xl font-bold text-ink leading-tight group-hover:text-accent transition-colors duration-300">
-            {experience.role}
-          </h3>
-          <p className="mt-1 font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            {experience.company}
-          </p>
-
-          <p className="mt-4 font-sans text-sm text-ink-soft">{experience.description}</p>
-
-          {experience.bullets.length > 0 && (
-            <ul className="mt-4 space-y-2.5">
-              {experience.bullets.map((bullet, j) => (
-                <li
-                  key={j}
-                  className="flex items-start gap-3 font-sans text-sm text-ink-soft leading-relaxed"
-                >
-                  <span className="mt-[0.55em] h-[1px] w-4 bg-accent shrink-0" />
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5">
-            {experience.tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint"
-              >
-                [{tag}]
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Reveal>
-  )
-}
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
 
 export default function Experience() {
+  const listRef = useRef<HTMLOListElement>(null)
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 60%'] })
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
+
   return (
-    <section id="experience" className="py-section relative">
-      <div className="px-page">
-        <SectionHeading index="02" title="Experience" refCode="MN-E-02" />
+    <section id="experience" className="relative py-section">
+      <div className="container-page">
+        <SectionHeading
+          index="03"
+          kicker="Timeline"
+          title="Experience & education"
+          aside={<p className="font-mono text-label uppercase text-ink-faint">Work, then study</p>}
+        />
 
-        <Reveal>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.05] tracking-tight mb-10 md:mb-14">
-            Where I've worked
-            <br />
-            <span className="text-accent">& learned.</span>
-          </h2>
-        </Reveal>
+        <ol ref={listRef} className="relative">
+          <span aria-hidden="true" className="absolute bottom-0 left-[11.5px] top-0 w-px bg-line md:left-[243.5px]" />
+          <m.span
+            aria-hidden="true"
+            style={{ scaleY: fill }}
+            className="absolute bottom-0 left-[11.5px] top-0 w-px origin-top bg-gold shadow-[0_0_10px_rgb(var(--c-gold)/0.7)] md:left-[243.5px]"
+          />
 
-        <div className="border-t border-line">
-          {experiences.map((exp, i) => (
-            <ExperienceRow key={i} experience={exp} index={i} />
-          ))}
-        </div>
+          {experiences.map((e) => {
+            const edu = e.type === 'education'
+            return (
+              <li key={`${e.company}-${e.role}`} className="relative grid grid-cols-[24px_1fr] gap-x-6 pb-14 last:pb-0 md:grid-cols-[13rem_24px_1fr]">
+                <Reveal className="col-start-2 row-start-1 mb-3 md:col-start-1 md:mb-0 md:pt-1 md:text-right">
+                  <p className="font-mono text-label uppercase text-gold">{e.duration}</p>
+                  <p className="mt-1 font-mono text-micro uppercase text-ink-faint">{e.location}</p>
+                </Reveal>
+
+                <div className="col-start-1 row-span-2 row-start-1 flex justify-center pt-1 md:col-start-2">
+                  <m.span
+                    initial={{ scale: 0.4, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, margin: '0px 0px -30% 0px' }}
+                    transition={{ duration: 0.4, delay: 0.05 }}
+                    className={`relative z-10 flex h-6 w-6 items-center justify-center border bg-bg ${
+                      edu ? 'rounded-full border-line-strong' : 'border-gold'
+                    }`}
+                    title={edu ? 'Education' : 'Work'}
+                  >
+                    <span className={`h-2 w-2 ${edu ? 'rounded-full bg-ink-faint' : 'bg-gold'}`} />
+                  </m.span>
+                </div>
+
+                <Reveal delay={0.05} className="col-start-2 md:col-start-3">
+                  <article>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="font-mono text-label uppercase text-ink-soft">{e.company}</span>
+                      <span className={`font-mono text-micro uppercase ${edu ? 'text-ink-faint' : 'text-signal'}`}>
+                        [{edu ? 'EDU' : 'WORK'}]
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-2xl font-semibold uppercase leading-tight text-ink md:text-[1.75rem]">
+                      {e.role}
+                    </h3>
+                    <p className="mt-2 font-mono text-label text-ink-faint">{e.description}</p>
+                    {e.bullets.length > 0 && (
+                      <ul className="mt-5 space-y-2.5">
+                        {e.bullets.map((b) => (
+                          <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
+                            <span aria-hidden="true" className="mt-[0.6em] h-1 w-2 shrink-0 bg-gold/70" />
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tags">
+                      {e.tags.map((t) => (
+                        <li key={t} className="border border-line px-2 py-1 font-mono text-micro uppercase text-ink-faint">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                </Reveal>
+              </li>
+            )
+          })}
+        </ol>
       </div>
     </section>
   )

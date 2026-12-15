@@ -11,6 +11,8 @@ export default defineConfig({
     },
   },
   build: {
+    // never inline fonts as data: URIs (the CSP only allows same-origin fonts)
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -1,89 +1,97 @@
+@import '@fontsource/chakra-petch/latin-500.css';
+@import '@fontsource/chakra-petch/latin-600.css';
+@import '@fontsource/chakra-petch/latin-700.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/martian-mono/wght.css';
+@import '@fontsource-variable/doto/wght.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────────
+   Theme tokens — "Soldermask"
+   dark  = matte green soldermask, ENIG gold pads, white silkscreen
+   light = white soldermask, dark silkscreen, deep gold
+   ───────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    --c-bg: 17 17 16;
-    --c-bg-subtle: 23 23 21;
-    --c-bg-card: 26 26 24;
-    --c-bg-elevated: 36 36 33;
-    --c-line: 44 44 41;
-    --c-line-strong: 96 95 89;
-    --c-ink: 236 234 227;
-    --c-ink-soft: 160 158 149;
-    --c-ink-faint: 113 112 104;
-    --c-accent: 255 87 34;
-    --c-accent-alt: 255 122 80;
+    color-scheme: dark;
+    --c-bg: 9 20 16;
+    --c-bg-subtle: 12 26 21;
+    --c-bg-card: 14 31 25;
+    --c-bg-elevated: 20 41 33;
+    --c-line: 30 56 46;
+    --c-line-strong: 58 96 81;
+    --c-ink: 236 242 237;
+    --c-ink-soft: 172 191 181;
+    --c-ink-faint: 116 142 130;
+    --c-gold: 226 182 92;
+    --c-gold-alt: 242 208 136;
+    --c-copper: 214 132 78;
+    --c-signal: 120 240 170;
+    --c-btn: 226 182 92;
+    --c-on-btn: 9 20 16;
 
-    --bg-hex: #111110;
-    --accent-hex: #ff5722;
-    --text-on-accent: #111110;
+    --glow-gold: 0 0 24px rgb(var(--c-gold) / 0.35);
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 60px -30px rgb(0 0 0 / 0.6);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .light {
-    --c-bg: 246 245 240;
-    --c-bg-subtle: 239 237 230;
-    --c-bg-card: 252 251 248;
-    --c-bg-elevated: 231 229 221;
-    --c-line: 213 210 200;
-    --c-line-strong: 28 28 26;
-    --c-ink: 28 28 26;
-    --c-ink-soft: 95 94 88;
-    --c-ink-faint: 142 140 131;
-    --c-accent: 209 60 10;
-    --c-accent-alt: 168 47 7;
+    color-scheme: light;
+    --c-bg: 243 244 239;
+    --c-bg-subtle: 234 237 230;
+    --c-bg-card: 251 252 248;
+    --c-bg-elevated: 226 230 222;
+    --c-line: 211 217 207;
+    --c-line-strong: 150 165 155;
+    --c-ink: 12 31 24;
+    --c-ink-soft: 58 78 69;
+    --c-ink-faint: 88 106 97;
+    --c-gold: 138 96 15;
+    --c-gold-alt: 108 74 8;
+    --c-copper: 176 98 46;
+    --c-signal: 14 132 72;
+    --c-btn: 12 31 24;
+    --c-on-btn: 251 252 248;
 
-    --bg-hex: #f6f5f0;
-    --accent-hex: #d13c0a;
-    --text-on-accent: #f6f5f0;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
+    --glow-gold: 0 0 0 transparent;
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 20px 50px -30px rgb(12 31 24 / 0.25);
   }
 
   html {
-    scroll-behavior: auto;
     background-color: rgb(var(--c-bg));
     color: rgb(var(--c-ink));
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
   }
 
   body {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    @apply font-sans antialiased;
     background-color: rgb(var(--c-bg));
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: rgb(var(--c-accent));
+    background-color: rgb(var(--c-gold));
     color: rgb(var(--c-bg));
   }
 
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: rgb(var(--c-bg));
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgb(var(--c-line-strong));
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgb(var(--c-accent));
+  *:focus-visible {
+    outline: 2px solid rgb(var(--c-gold));
+    outline-offset: 3px;
   }
 
-  *:focus-visible {
-    outline: 2px solid rgb(var(--c-accent));
-    outline-offset: 2px;
+  img,
+  video {
+    max-width: 100%;
   }
 
   input,
-  textarea {
+  textarea,
+  button {
     border-radius: 0;
   }
 
@@ -94,70 +102,405 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }
+
+  /* Theme switch: circular reveal from the toggle (View Transitions API) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    z-index: 1;
+  }
+}
+
+@property --corner {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 12px;
 }
 
 @layer components {
   .px-page {
-    @apply px-5 md:px-10 lg:px-16 xl:px-24;
+    @apply px-5 sm:px-8 lg:px-14 xl:px-20;
   }
 
   .py-section {
-    @apply py-16 md:py-24 lg:py-32;
+    @apply py-20 md:py-28 lg:py-36;
   }
 
-  .blueprint-grid {
-    background-image:
-      linear-gradient(rgb(var(--c-line) / 0.45) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(var(--c-line) / 0.45) 1px, transparent 1px);
-    background-size: 72px 72px;
+  .container-page {
+    @apply mx-auto w-full max-w-page px-page;
   }
 
-  .btn-solid {
-    @apply inline-flex items-center justify-center gap-3 bg-accent px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[var(--text-on-accent)] transition-colors duration-200 hover:bg-accent-alt;
+  /* Mono label used for metadata, designators and small UI text */
+  .label {
+    @apply font-mono text-label uppercase text-ink-faint;
   }
 
-  .btn-outline {
-    @apply inline-flex items-center justify-center gap-3 border border-line-strong px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink transition-colors duration-200 hover:border-accent hover:text-accent;
+  /* PCB via grid — faint plated holes */
+  .via-grid {
+    background-image: radial-gradient(
+      circle at center,
+      rgb(var(--c-line-strong) / 0.55) 0 1px,
+      transparent 1.6px
+    );
+    background-size: 28px 28px;
   }
 
-  .mono-label {
-    @apply font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint;
+  /* Silkscreen component outline: corner brackets only */
+  .silk {
+    --corner: 12px;
+    --silk: rgb(var(--c-ink-faint) / 0.7);
+    background:
+      linear-gradient(var(--silk) 0 0) top left / var(--corner) 1px no-repeat,
+      linear-gradient(var(--silk) 0 0) top left / 1px var(--corner) no-repeat,
+      linear-gradient(var(--silk) 0 0) top right / var(--corner) 1px no-repeat,
+      linear-gradient(var(--silk) 0 0) top right / 1px var(--corner) no-repeat,
+      linear-gradient(var(--silk) 0 0) bottom left / var(--corner) 1px no-repeat,
+      linear-gradient(var(--silk) 0 0) bottom left / 1px var(--corner) no-repeat,
+      linear-gradient(var(--silk) 0 0) bottom right / var(--corner) 1px no-repeat,
+      linear-gradient(var(--silk) 0 0) bottom right / 1px var(--corner) no-repeat;
+    transition: --corner 0.45s var(--ease-out);
+  }
+  .silk-hover:hover .silk,
+  .silk.silk-active {
+    --corner: 22px;
+    --silk: rgb(var(--c-gold));
   }
 
-  .fig-caption {
-    @apply flex items-center justify-between gap-3 border-t border-line bg-bg-card px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink-faint;
+  /* Chamfered (45°) corners — like PCB routing */
+  .chamfer {
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  }
+  .chamfer:focus-visible {
+    clip-path: none;
   }
 
-  .ledger-row {
-    @apply border-b border-line;
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 px-5 py-3.5 font-mono text-label font-medium uppercase transition-[color,background-color,border-color,transform] duration-200;
+  }
+  .btn-primary {
+    @apply btn chamfer bg-btn text-btn-ink hover:bg-gold-alt;
+  }
+  .light .btn-primary:hover {
+    @apply bg-gold text-[#fbfcf8];
+  }
+  .btn-ghost {
+    @apply btn border border-line-strong text-ink hover:border-gold hover:text-gold;
   }
 
-  .cell-grid {
-    @apply grid gap-[1px] border border-line bg-line;
+  /* Status LED */
+  .led {
+    @apply inline-block h-1.5 w-1.5 shrink-0 bg-signal;
+    box-shadow: 0 0 10px rgb(var(--c-signal) / 0.9);
   }
-  .cell-grid > * {
-    @apply bg-bg;
-  }
-
-  .cell-glow {
-    transition: box-shadow 0.4s ease, background-color 0.3s ease;
-  }
-  .cell-glow:hover {
-    box-shadow: inset 0 0 40px -10px rgb(var(--c-accent) / 0.1);
+  .led-off {
+    @apply bg-line-strong;
+    box-shadow: none;
   }
 
-  .card-glow {
-    transition: box-shadow 0.4s ease;
+  /* Card surface */
+  .panel {
+    @apply border border-line bg-bg-card;
+    box-shadow: var(--shadow-card);
   }
-  .card-glow:hover {
-    box-shadow: 0 10px 40px -10px rgb(var(--c-accent) / 0.15),
-      0 0 0 1px rgb(var(--c-accent) / 0.08);
+
+  .trace-line {
+    background-image: linear-gradient(90deg, rgb(var(--c-line-strong)) 0 60%, transparent 0);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+    background-position: left center;
   }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--c-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-line-strong));
+  border: 3px solid rgb(var(--c-bg));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-gold));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3D exploded PCB (hero)
+   ───────────────────────────────────────────────────────────── */
+.pcb-scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 360px;
+  margin: -180px 0 0 -280px;
+  perspective: 1800px;
+  perspective-origin: 50% 40%;
+}
+.pcb-stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.pcb-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  height: 360px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transform: translateZ(calc((var(--z0) + var(--e, 0) * var(--dz)) * 1px));
+}
+.pcb-layer > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pcb-part {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: translateZ(calc((15 + var(--e, 0) * 175 * var(--lift, 1)) * 1px));
+}
+.pcb-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--c);
+}
+.pcb-side-f { background: color-mix(in srgb, var(--c) 72%, #000); }
+.pcb-side-b { background: color-mix(in srgb, var(--c) 82%, #000); }
+.pcb-side-r { background: color-mix(in srgb, var(--c) 58%, #000); }
+.pcb-side-l { background: color-mix(in srgb, var(--c) 88%, #fff); }
+
+.pcb-part[data-kind='module'] { --c: #c9ced3; }
+.pcb-part[data-kind='qfn'],
+.pcb-part[data-kind='ldo'],
+.pcb-part[data-kind='res'] { --c: #1d2124; }
+.pcb-part[data-kind='header'] { --c: #17191b; }
+.pcb-part[data-kind='xtal'],
+.pcb-part[data-kind='usb'],
+.pcb-part[data-kind='sw'] { --c: #b9bfc5; }
+.pcb-part[data-kind='cap'] { --c: #b08a5a; }
+.pcb-part[data-kind='led'] { --c: #dfe9e3; }
+.pcb-part[data-kind='pin'] { --c: #e2b65c; }
+
+.pcb-part .pcb-top { overflow: hidden; }
+.pcb-part[data-kind='module'] .pcb-top {
+  background:
+    linear-gradient(90deg, transparent 72%, #1a1e22 72%),
+    linear-gradient(135deg, #e9edf0 0%, #b6bcc2 38%, #dfe4e8 62%, #a9b0b6 100%);
+}
+.pcb-part[data-kind='xtal'] .pcb-top,
+.pcb-part[data-kind='usb'] .pcb-top,
+.pcb-part[data-kind='sw'] .pcb-top {
+  background: linear-gradient(135deg, #eef1f3 0%, #aab1b7 45%, #e3e7ea 70%, #9aa2a9 100%);
+}
+.pcb-part[data-kind='cap'] .pcb-top {
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 20%, #b48d5c 20% 80%, #d8dde0 80%);
+}
+.pcb-part[data-kind='res'] .pcb-top {
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 18%, #1d2124 18% 82%, #d8dde0 82%);
+}
+.pcb-part[data-kind='led'] .pcb-top {
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #dfeee6 22% 78%, #d8dde0 78%);
+  transition: background 0.6s ease, box-shadow 0.6s ease;
+}
+.pcb-on .pcb-part[data-kind='led'] .pcb-top {
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #9dffc8 22% 78%, #d8dde0 78%);
+  box-shadow: 0 0 14px 4px rgb(120 240 170 / 0.85), 0 0 40px 12px rgb(120 240 170 / 0.35);
+}
+.pcb-part[data-kind='pin'] .pcb-top {
+  background: linear-gradient(135deg, #f6dc9a, #c89a3e);
+}
+
+.pcb-chip-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: 'Martian Mono Variable', ui-monospace, monospace;
+  font-size: 7px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.5);
+  text-transform: uppercase;
+}
+.pcb-part[data-kind='module'] .pcb-chip-text {
+  right: 28%;
+  color: rgb(30 34 38 / 0.62);
+  font-size: 9px;
+  gap: 4px;
+}
+
+.pcb-part {
+  cursor: default;
+}
+.pcb-part[data-label] .pcb-top {
+  transition: box-shadow 0.25s ease;
+}
+.pcb-part[data-label]:hover .pcb-top,
+.pcb-part.is-probed .pcb-top {
+  box-shadow: inset 0 0 0 1.5px rgb(226 182 92), 0 0 22px rgb(226 182 92 / 0.55);
+}
+
+.pcb-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: var(--lo, 0);
+  transform: translateZ(calc(var(--d) * 1px)) var(--bb);
+  transition: opacity 0.25s ease;
+}
+.pcb-part:hover .pcb-label,
+.pcb-part.is-probed .pcb-label {
+  opacity: 1;
+}
+.pcb-label-inner {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+.pcb-label-box {
+  white-space: nowrap;
+  padding: 5px 8px 6px;
+  border: 1px solid rgb(226 182 92 / 0.85);
+  background: rgb(7 16 13 / 0.88);
+  color: #eef3ef;
+  font-family: 'Martian Mono Variable', ui-monospace, monospace;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+.pcb-label-box b {
+  color: #e2b65c;
+  font-weight: 600;
+  margin-right: 6px;
+}
+.pcb-label-box span {
+  display: block;
+  color: rgb(238 243 239 / 0.6);
+  font-size: 9px;
+}
+.pcb-leader {
+  width: 1px;
+  height: var(--leader, 46px);
+  background: linear-gradient(rgb(226 182 92 / 0.9), rgb(226 182 92 / 0.4));
+}
+.pcb-anchor {
+  width: 5px;
+  height: 5px;
+  margin-bottom: -2.5px;
+  border-radius: 50%;
+  background: #e2b65c;
+  box-shadow: 0 0 8px rgb(226 182 92 / 0.9);
+}
+
+.pcb-pulse {
+  fill: none;
+  stroke: #8dffbf;
+  stroke-linecap: round;
+  stroke-dasharray: 7 93;
+  animation: pcb-flow var(--dur, 2.6s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.pcb-on .pcb-pulse {
+  opacity: 1;
+}
+.pcb-paused .pcb-pulse,
+.pcb-paused .pcb-sway {
+  animation-play-state: paused;
+}
+@keyframes pcb-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcb-pulse { animation: none; stroke-dasharray: none; opacity: 0 !important; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+/* Pointer-tilt cards */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out);
+  will-change: transform;
+}
+.tilt:hover {
+  transition-duration: 0.12s;
+}
+.tilt-glare {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.1), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+.light .tilt-glare {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.5), transparent 45%);
 }

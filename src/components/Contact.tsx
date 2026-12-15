@@ -1,165 +1,162 @@
-import { useState } from 'react'
+import { ArrowUpRight, Copy, Download, Github, Linkedin, Mail, MapPin, Phone, Send, UserPlus } from 'lucide-react'
+import { useState, type FormEvent } from 'react'
 import { personalInfo } from '@/data'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
+import { copyEmail, downloadVCard } from '@/lib/contact'
+import { useZonedTime } from '@/lib/hooks'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
 
-const contactLinks = [
-  { label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-  { label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.phone}` },
-  { label: 'LinkedIn', value: 'linkedin.com/in/munjalnyk', href: personalInfo.linkedin },
-  { label: 'Website', value: 'munjal.dev', href: 'https://www.munjal.dev' },
-  { label: 'GitHub', value: 'github.com/yorocoboy1', href: personalInfo.github },
-]
+const TOPICS = ['Job opportunity', 'Project / collaboration', 'Just saying hello']
 
 export default function Contact() {
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' })
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const time = useZonedTime('Australia/Sydney')
+  const [topic, setTopic] = useState(TOPICS[0])
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const subject = `Portfolio Contact from ${formState.name}`
-    const body = `Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0A%0D%0A${formState.message}`
-    window.open(
-      `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${body}`,
-      '_self'
-    )
-    setIsSubmitted(true)
-    setTimeout(() => {
-      setIsSubmitted(false)
-      setFormState({ name: '', email: '', message: '' })
-    }, 3000)
+    const data = new FormData(e.currentTarget)
+    const name = String(data.get('name') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    const subject = `${topic}${name ? ` — from ${name}` : ''}`
+    const body = `${message}\n\n— ${name || 'Sent from munjal.dev'}`
+    window.location.href = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
+  const rows = [
+    {
+      icon: Mail,
+      k: 'Email',
+      v: personalInfo.email,
+      action: (
+        <button type="button" onClick={copyEmail} className="flex items-center gap-1.5 font-mono text-micro uppercase text-ink-faint hover:text-gold">
+          <Copy size={12} /> Copy
+        </button>
+      ),
+      href: `mailto:${personalInfo.email}`,
+    },
+    { icon: Phone, k: 'Phone', v: personalInfo.phone, href: `tel:${personalInfo.phone.replace(/\s+/g, '')}` },
+    { icon: MapPin, k: 'Location', v: `${personalInfo.location} · ${time} local` },
+    { icon: Linkedin, k: 'LinkedIn', v: personalInfo.linkedin.replace(/^https?:\/\//, ''), href: personalInfo.linkedin },
+    { icon: Github, k: 'GitHub', v: personalInfo.github.replace(/^https?:\/\//, ''), href: personalInfo.github },
+  ]
+
   return (
-    <section id="contact" className="py-section relative">
-      <div className="px-page">
-        <SectionHeading index="06" title="Contact" refCode="MN-C-06" />
+    <section id="contact" className="relative py-section">
+      <div className="container-page">
+        <SectionHeading
+          index="08"
+          kicker="Interface"
+          title={
+            <>
+              Let&rsquo;s build something <span className="text-gold">reliable</span>
+            </>
+          }
+        />
 
-        <Reveal>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-ink leading-[1.02] tracking-tight mb-10 md:mb-16">
-            Let's build
-            <br />
-            something <span className="text-accent">great.</span>
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Contact ledger */}
-          <Reveal delay={0.1}>
-            <p className="font-sans text-base md:text-lg text-ink-soft leading-relaxed mb-10 max-w-md">
-              Have a project in mind or want to collaborate? I'm always open to discussing new
-              opportunities and ideas.
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-6">
+            <p className="max-w-xl text-lg leading-relaxed text-ink-soft text-pretty">
+              Open to hardware, embedded and systems engineering roles in Sydney — and always happy to talk about a
+              build. The fastest way to reach me is email.
             </p>
 
-            <div className="border-t border-line">
-              {contactLinks.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={
-                    item.href.startsWith('mailto') || item.href.startsWith('tel')
-                      ? undefined
-                      : '_blank'
-                  }
-                  rel="noopener noreferrer"
-                  className="group grid grid-cols-[90px_1fr_auto] items-baseline gap-4 border-b border-line py-4 transition-colors duration-200 hover:bg-bg-subtle"
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-                    {item.label}
-                  </span>
-                  <span className="font-sans text-sm text-ink-soft group-hover:text-accent transition-colors duration-200 truncate">
-                    {item.value}
-                  </span>
-                  <span className="font-mono text-xs text-ink-faint group-hover:text-accent transition-all duration-200 group-hover:translate-x-1">
-                    {item.href.startsWith('mailto') || item.href.startsWith('tel') ? '→' : '↗'}
-                  </span>
-                </a>
+            <ul className="mt-10 border-t border-line">
+              {rows.map(({ icon: Icon, k, v, href, action }) => (
+                <li key={k} className="flex items-center gap-4 border-b border-line py-4">
+                  <Icon size={16} className="shrink-0 text-gold" />
+                  <span className="label w-20 shrink-0">{k}</span>
+                  {href ? (
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel="noreferrer"
+                      className="min-w-0 flex-1 truncate text-ink underline-offset-4 hover:text-gold hover:underline"
+                    >
+                      {v}
+                    </a>
+                  ) : (
+                    <span className="min-w-0 flex-1 truncate text-ink">{v}</span>
+                  )}
+                  {action}
+                </li>
               ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button type="button" onClick={downloadVCard} className="btn-ghost">
+                <UserPlus size={14} /> Save contact
+              </button>
+              <a href={personalInfo.cvUrl} download className="btn-ghost">
+                <Download size={14} /> CV (PDF)
+              </a>
             </div>
           </Reveal>
 
-          {/* Form */}
-          <Reveal delay={0.15}>
-            <form
-              onSubmit={handleSubmit}
-              className="border border-line-strong bg-bg-card p-6 md:p-8 space-y-6"
-            >
-              <div className="flex items-center justify-between border-b border-line pb-3 -mt-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint">
-                  Transmission form
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <form onSubmit={onSubmit} className="panel relative p-6 md:p-9" aria-labelledby="contact-form-title">
+              <div className="mb-7 flex items-center justify-between">
+                <h3 id="contact-form-title" className="font-display text-xl font-semibold uppercase text-ink">
+                  Send a message
+                </h3>
+                <span className="flex items-center gap-2 font-mono text-micro uppercase text-signal">
+                  <span className="led" aria-hidden="true" /> Online
                 </span>
-                <span className="font-mono text-[10px] text-accent">●</span>
               </div>
 
-              {[
-                { name: 'name', label: 'Name', type: 'text', placeholder: 'Your name' },
-                { name: 'email', label: 'Email', type: 'email', placeholder: 'your@email.com' },
-              ].map((field) => (
-                <div key={field.name}>
-                  <label className="mono-label block mb-2.5">{field.label}</label>
-                  <input
-                    type={field.type}
-                    placeholder={field.placeholder}
-                    value={formState[field.name as keyof typeof formState]}
-                    onChange={(e) =>
-                      setFormState((prev) => ({ ...prev, [field.name]: e.target.value }))
-                    }
-                    required
-                    className="w-full bg-bg border border-line px-4 py-3 font-sans text-sm text-ink placeholder:text-ink-faint/50 focus:border-accent focus:outline-none transition-colors duration-200"
-                  />
+              <fieldset>
+                <legend className="label mb-3">Topic</legend>
+                <div className="flex flex-wrap gap-2">
+                  {TOPICS.map((t) => (
+                    <label
+                      key={t}
+                      className={`cursor-pointer border px-3 py-2 font-mono text-micro uppercase transition-colors ${
+                        topic === t ? 'border-gold bg-gold/10 text-ink' : 'border-line text-ink-faint hover:text-ink'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="topic"
+                        value={t}
+                        checked={topic === t}
+                        onChange={() => setTopic(t)}
+                        className="sr-only"
+                      />
+                      {t}
+                    </label>
+                  ))}
                 </div>
-              ))}
+              </fieldset>
 
-              <div>
-                <label className="mono-label block mb-2.5">Message</label>
+              <label className="mt-6 block">
+                <span className="label">Your name</span>
+                <input
+                  name="name"
+                  autoComplete="name"
+                  className="mt-2 w-full border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-gold"
+                  placeholder="Jane Citizen"
+                />
+              </label>
+              <label className="mt-6 block">
+                <span className="label">Message</span>
                 <textarea
-                  placeholder="Tell me about your project..."
-                  value={formState.message}
-                  onChange={(e) => setFormState((prev) => ({ ...prev, message: e.target.value }))}
+                  name="message"
                   required
                   rows={5}
-                  className="w-full bg-bg border border-line px-4 py-3 font-sans text-sm text-ink placeholder:text-ink-faint/50 focus:border-accent focus:outline-none transition-colors duration-200 resize-none"
+                  className="mt-2 w-full resize-y border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-gold"
+                  placeholder="Tell me about the role or the build…"
                 />
-              </div>
+              </label>
 
-              <button type="submit" disabled={isSubmitted} className="btn-solid w-full disabled:opacity-60">
-                {isSubmitted ? 'Message sent ✓' : 'Send message →'}
-              </button>
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+                <p className="max-w-[16rem] text-xs text-ink-faint">Opens your email app with the message ready to send.</p>
+                <button type="submit" className="btn-primary group">
+                  <Send size={14} /> Compose email
+                  <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </button>
+              </div>
             </form>
           </Reveal>
         </div>
-
-        {/* Availability strip */}
-        <Reveal delay={0.1}>
-          <div className="mt-16 md:mt-20 border border-line-strong">
-            <div className="flex items-center justify-between border-b border-line px-5 md:px-8 py-3">
-              <span className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full bg-accent/60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 bg-accent" />
-                </span>
-                Available for projects
-              </span>
-              <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint">
-                Status: Active
-              </span>
-            </div>
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-5 md:p-8">
-              <div>
-                <p className="font-display text-lg md:text-xl font-bold text-ink tracking-tight">
-                  Currently pursuing Master's — open to part-time or contract work
-                </p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.15em] text-ink-faint">
-                  Based in Sydney, Australia · Remote-friendly
-                </p>
-              </div>
-              <a href={`mailto:${personalInfo.email}`} className="btn-solid shrink-0 group">
-                Get in touch
-                <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
-              </a>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

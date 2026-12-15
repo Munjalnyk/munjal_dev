@@ -1,136 +1,116 @@
-import { useInView } from 'framer-motion'
-import { useRef, useEffect, useState } from 'react'
-import { personalInfo } from '@/data'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
-import Tilt3D from './Tilt3D'
+import { ArrowUpRight, CircuitBoard, Cpu, Github, Linkedin, Mail, ShieldCheck, Wifi } from 'lucide-react'
+import { capabilities, personalInfo } from '@/data'
+import Img from './ui/Img'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
 
-function AnimatedCounter({ value, inView }: { value: string; inView: boolean }) {
-  const numMatch = value.match(/(\d+)/)
-  const num = numMatch ? parseInt(numMatch[1]) : 0
-  const suffix = value.replace(/\d+/, '')
-  const [count, setCount] = useState(0)
+const ICONS = { SAF: ShieldCheck, EMB: Cpu, HW: CircuitBoard, IOT: Wifi } as const
 
-  useEffect(() => {
-    if (!inView || num <= 0) return
-    const duration = 1600
-    const step = duration / num
-    let current = 0
-    const timer = setInterval(() => {
-      current++
-      if (current >= num) {
-        setCount(num)
-        clearInterval(timer)
-      } else {
-        setCount(current)
-      }
-    }, step)
-    return () => clearInterval(timer)
-  }, [inView, num])
-
-  return <>{inView ? `${count}${suffix}` : `0${suffix}`}</>
-}
-
-const connectLinks = [
-  { label: 'LinkedIn', href: personalInfo.linkedin, external: true },
-  { label: 'GitHub', href: personalInfo.github, external: true },
-  { label: 'Email', href: `mailto:${personalInfo.email}`, external: false },
+const LINKS = [
+  { label: 'LinkedIn', href: personalInfo.linkedin, icon: Linkedin },
+  { label: 'GitHub', href: personalInfo.github, icon: Github },
+  { label: 'Email', href: `mailto:${personalInfo.email}`, icon: Mail },
 ]
 
 export default function About() {
-  const statsRef = useRef(null)
-  const statsInView = useInView(statsRef, { once: true, margin: '0px 0px 80px 0px' })
-
   return (
-    <section id="about" className="py-section relative">
-      <div className="px-page">
-        <SectionHeading index="01" title="About" refCode="MN-A-01" />
+    <section id="about" className="relative py-section">
+      <div className="container-page">
+        <SectionHeading
+          index="01"
+          kicker="Profile"
+          title={
+            <>
+              Precision meets <span className="text-gold">innovation</span>
+            </>
+          }
+        />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          {/* Portrait figure */}
-          <Reveal className="lg:col-span-5" delay={0.1}>
-            <Tilt3D intensity={6} scale={1.02}>
-              <figure className="relative max-w-md mx-auto lg:mx-0">
-                <span className="absolute -top-3 -left-2.5 font-mono text-sm text-ink-faint select-none">+</span>
-                <span className="absolute -top-3 -right-2.5 font-mono text-sm text-ink-faint select-none">+</span>
-                <span className="absolute -bottom-3 -left-2.5 font-mono text-sm text-ink-faint select-none">+</span>
-                <span className="absolute -bottom-3 -right-2.5 font-mono text-sm text-ink-faint select-none">+</span>
-                <div className="border border-line-strong bg-bg-card">
-                  <div className="aspect-[3/4] overflow-hidden">
-                    <img
-                      src={personalInfo.profileImg}
-                      alt={personalInfo.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <figcaption className="fig-caption">
-                    <span>Fig. 1.0 — Portrait</span>
-                    <span>{personalInfo.name}</span>
-                  </figcaption>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <figure className="relative mx-auto max-w-md lg:max-w-none">
+              <div className="relative overflow-hidden border border-line bg-bg-card">
+                <Img
+                  src={personalInfo.profileImg}
+                  alt="Munjal Nayak on site beside railway signalling equipment"
+                  sizes="(min-width: 1024px) 36vw, (min-width: 640px) 28rem, 100vw"
+                  className="aspect-[3/4] w-full object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent_60%,rgb(var(--c-bg)/0.55))]"
+                />
+                <div className="absolute inset-x-4 bottom-4 flex items-end justify-between font-mono text-micro uppercase text-white/80">
+                  <span>REF · MN-01</span>
+                  <span>33.87°S 151.21°E</span>
                 </div>
-              </figure>
-            </Tilt3D>
+              </div>
+              <span aria-hidden="true" className="silk pointer-events-none absolute -inset-3" />
+              <figcaption className="label mt-6 flex justify-between">
+                <span>Fig. 01 — On site</span>
+                <span>Sydney · AU</span>
+              </figcaption>
+            </figure>
           </Reveal>
 
-          {/* Text */}
-          <div className="lg:col-span-7">
+          <div className="flex flex-col lg:col-span-7">
             <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.05] tracking-tight mb-8">
-                Crafting <span className="text-accent">precision</span>
-                <br />
-                in every circuit.
-              </h2>
+              <p className="font-display text-[clamp(1.6rem,2.7vw,2.4rem)] font-medium leading-[1.15] text-ink text-balance">
+                I design systems where <span className="text-gold">precision meets innovation</span> — from
+                safety-critical railway infrastructure to smart connected devices.
+              </p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-ink-soft text-pretty">{personalInfo.bio}</p>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <p className="font-sans text-base md:text-lg text-ink-soft leading-relaxed mb-5 max-w-2xl">
-                {personalInfo.bio}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.15}>
-              <p className="font-sans text-sm md:text-base text-ink-faint leading-relaxed mb-10 max-w-2xl">
-                {personalInfo.bioShort}
-              </p>
-            </Reveal>
-
-            {/* Connect ledger */}
-            <Reveal delay={0.2}>
-              <div className="border-t border-line mb-12">
-                {connectLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target={link.external ? '_blank' : undefined}
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between border-b border-line py-3.5 transition-colors duration-200 hover:bg-bg-subtle"
-                  >
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-soft group-hover:text-accent transition-colors duration-200">
-                      {link.label}
-                    </span>
-                    <span className="font-mono text-xs text-ink-faint group-hover:text-accent transition-all duration-200 group-hover:translate-x-1">
-                      {link.external ? '↗' : '→'}
-                    </span>
-                  </a>
+              <dl className="mt-10 border-t border-line">
+                {personalInfo.facts.map((f) => (
+                  <div key={f.k} className="grid grid-cols-1 gap-1 border-b border-line py-3.5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                    <dt className="label pt-0.5">{f.k}</dt>
+                    <dd className="text-ink">{f.v}</dd>
+                  </div>
                 ))}
-              </div>
+              </dl>
             </Reveal>
 
-            {/* Stats */}
-            <div ref={statsRef} className="cell-grid grid-cols-3">
-              {personalInfo.stats.map((stat) => (
-                <div key={stat.label} className="p-4 md:p-6">
-                  <span className="block font-display text-2xl sm:text-3xl md:text-4xl font-black text-accent leading-none">
-                    <AnimatedCounter value={stat.value} inView={statsInView} />
+            <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-3">
+              {LINKS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel="noreferrer"
+                  className="btn-ghost group"
+                >
+                  <Icon size={14} /> {label}
+                  <ArrowUpRight size={13} className="text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+                </a>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-28 lg:grid-cols-4">
+          {capabilities.map((c, i) => {
+            const Icon = ICONS[c.id as keyof typeof ICONS]
+            return (
+              <Reveal key={c.id} delay={i * 0.06} className="silk-hover group relative bg-bg p-6 md:p-8">
+                <span aria-hidden="true" className="silk pointer-events-none absolute inset-2" />
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center border border-line-strong text-gold transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-bg">
+                    <Icon size={18} strokeWidth={1.6} />
                   </span>
-                  <span className="mt-2 block font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-ink-faint">
-                    {stat.label}
+                  <span className="label">
+                    {c.id}-{String(i + 1).padStart(2, '0')}
                   </span>
                 </div>
-              ))}
-            </div>
-          </div>
+                <h3 className="mt-10 font-display text-xl font-semibold uppercase leading-tight text-ink">{c.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{c.description}</p>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

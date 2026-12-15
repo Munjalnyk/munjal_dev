@@ -1,150 +1,99 @@
-import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { useRef, useState, useEffect } from 'react'
+import { AnimatePresence, m } from 'framer-motion'
+import { Minus, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { testimonials } from '@/data'
-import Reveal from './Reveal'
-import SectionHeading from './SectionHeading'
-import Tilt3D from './Tilt3D'
+import Img from './ui/Img'
+import Reveal from './ui/Reveal'
+import SectionHeading from './ui/SectionHeading'
+
+const initials = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, '')
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
 
 export default function Testimonials() {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '0px 0px 80px 0px' })
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-
-  useEffect(() => {
-    if (!isInView || paused) return
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % testimonials.length)
-    }, 6000)
-    return () => clearInterval(timer)
-  }, [isInView, paused])
-
-  const prev = () => setActive((a) => (a - 1 + testimonials.length) % testimonials.length)
-  const next = () => setActive((a) => (a + 1) % testimonials.length)
-
-  const t = testimonials[active]
+  const [open, setOpen] = useState<string | null>(null)
 
   return (
-    <section className="py-section relative" ref={ref}>
-      <div className="px-page">
-        <SectionHeading index="05" title="Testimonials" refCode="MN-T-05" />
+    <section id="references" className="relative py-section">
+      <div aria-hidden="true" className="via-grid absolute inset-0 opacity-40 [mask-image:linear-gradient(transparent,#000_20%,#000_80%,transparent)]" />
+      <div className="container-page relative">
+        <SectionHeading
+          index="06"
+          kicker="References"
+          title={
+            <>
+              In their <span className="text-gold">words</span>
+            </>
+          }
+        />
 
-        <Reveal>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-ink leading-[1.05] tracking-tight mb-10 md:mb-14">
-            What people
-            <br />
-            <span className="text-accent">say.</span>
-          </h2>
-        </Reveal>
+        <ul className="grid gap-6 md:grid-cols-2">
+          {testimonials.map((t, i) => {
+            const isOpen = open === t.name
+            return (
+              <Reveal as="li" key={t.name} delay={(i % 2) * 0.08}>
+                <figure className="panel silk-hover relative flex h-full flex-col p-6 md:p-9">
+                  <span aria-hidden="true" className="silk pointer-events-none absolute inset-2" />
+                  <span aria-hidden="true" className="font-display text-6xl leading-none text-gold">
+                    &ldquo;
+                  </span>
+                  <blockquote className="-mt-4">
+                    <p className="font-display text-[1.45rem] font-medium leading-snug text-ink md:text-[1.7rem]">
+                      {t.highlight}
+                    </p>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <m.div
+                          id={`ref-${i}`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <p className="mt-6 border-l-2 border-gold/60 pl-4 leading-relaxed text-ink-soft">{t.quote}</p>
+                        </m.div>
+                      )}
+                    </AnimatePresence>
+                  </blockquote>
 
-        <Reveal delay={0.1}>
-          <Tilt3D className="max-w-4xl" intensity={4} scale={1.01}>
-          <div
-            className="relative border border-line-strong bg-bg-card"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            {/* Header bar */}
-            <div className="flex items-center justify-between border-b border-line px-5 md:px-8 py-3">
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-ink-faint">
-                Record {String(active + 1).padStart(2, '0')} /{' '}
-                {String(testimonials.length).padStart(2, '0')}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
-                Verified
-              </span>
-            </div>
-
-            <div className="p-5 md:p-8 lg:p-10">
-              <div className="min-h-[160px] md:min-h-[130px]">
-                <AnimatePresence mode="wait">
-                  <motion.blockquote
-                    key={active}
-                    className="font-sans text-base md:text-lg text-ink-soft leading-relaxed"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -12 }}
-                    transition={{ duration: 0.35 }}
-                  >
-                    "{t.quote}"
-                  </motion.blockquote>
-                </AnimatePresence>
-              </div>
-
-              <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active}
-                    className="flex items-center gap-4"
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 8 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    {t.image ? (
-                      <div className="w-11 h-11 overflow-hidden border border-line shrink-0">
-                        <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <div className="w-11 h-11 border border-line shrink-0 flex items-center justify-center font-mono text-xs text-ink-faint">
-                        {t.name.charAt(0)}
-                      </div>
-                    )}
-                    <div>
-                      <span className="block font-display text-sm font-bold text-ink">
-                        {t.name}
+                  <figcaption className="mt-auto flex items-center justify-between gap-4 pt-8">
+                    <span className="flex items-center gap-3">
+                      {t.image ? (
+                        <Img src={t.image} alt="" className="h-11 w-11 border border-line object-cover grayscale" sizes="44px" />
+                      ) : (
+                        <span className="flex h-11 w-11 items-center justify-center border border-line-strong font-display font-semibold text-gold">
+                          {initials(t.name)}
+                        </span>
+                      )}
+                      <span>
+                        <span className="block font-semibold text-ink">{t.name}</span>
+                        <span className="block font-mono text-micro uppercase text-ink-faint">
+                          {t.role} · {t.company}
+                        </span>
                       </span>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.15em] text-ink-faint mt-0.5">
-                        {t.role} — {t.company}
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={prev}
-                    className="w-9 h-9 border border-line flex items-center justify-center text-ink-soft hover:text-accent hover:border-accent transition-colors duration-200"
-                    aria-label="Previous testimonial"
-                  >
-                    ←
-                  </button>
-                  <div className="flex items-center gap-1.5">
-                    {testimonials.map((_, i) => (
-                      <button
-                        key={i}
-                        onClick={() => setActive(i)}
-                        className={`h-1.5 transition-all duration-300 ${
-                          i === active ? 'bg-accent w-6' : 'bg-line-strong hover:bg-ink-faint w-1.5'
-                        }`}
-                        aria-label={`View testimonial ${i + 1}`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    onClick={next}
-                    className="w-9 h-9 border border-line flex items-center justify-center text-ink-soft hover:text-accent hover:border-accent transition-colors duration-200"
-                    aria-label="Next testimonial"
-                  >
-                    →
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Progress */}
-            <div className="h-[2px] bg-line/50 overflow-hidden">
-              <motion.div
-                className="h-full bg-accent"
-                key={`${active}-${paused}`}
-                initial={{ width: paused ? undefined : '0%' }}
-                animate={{ width: paused ? undefined : '100%' }}
-                transition={{ duration: paused ? 0 : 6, ease: 'linear' }}
-              />
-            </div>
-          </div>
-          </Tilt3D>
-        </Reveal>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(isOpen ? null : t.name)}
+                      aria-expanded={isOpen}
+                      aria-controls={`ref-${i}`}
+                      className="flex shrink-0 items-center gap-2 border border-line px-3 py-2 font-mono text-micro uppercase text-ink-soft transition-colors hover:border-gold hover:text-ink"
+                    >
+                      {isOpen ? <Minus size={12} /> : <Plus size={12} />}
+                      {isOpen ? 'Less' : 'Full reference'}
+                    </button>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
