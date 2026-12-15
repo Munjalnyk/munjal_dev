@@ -78,7 +78,7 @@ export default function Gallery() {
       <AnimatePresence>
         {index !== null && (
           <Suspense key="lightbox" fallback={null}>
-            <Lightbox index={index} onIndex={setIndex} onClose={() => setIndex(null)} />
+            <Lightbox items={gallery} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />
           </Suspense>
         )}
       </AnimatePresence>

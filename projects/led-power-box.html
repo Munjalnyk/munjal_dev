@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU" class="case-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091410" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <script src="/boot.js"></script>
+    <style>
+      html { background: #091410; }
+      html.light { background: #f3f4ef; }
+    </style>
+
+    <title>LED Power Box: 4S LiFePO4 BMS and USB-C PD Power Board | Munjal Nayak</title>
+    <meta name="description" content="A battery box I designed from scratch: a BQ76922 + STM32 4S LiFePO4 BMS, and a power board with a 24 V Wi-Fi LED driver and 100 W bidirectional USB-C PD." />
+    <link rel="canonical" href="https://munjal.dev/projects/led-power-box" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://munjal.dev/projects/led-power-box" />
+    <meta property="og:site_name" content="Munjal Nayak" />
+    <meta property="og:title" content="LED Power Box: 4S LiFePO4 BMS and USB-C PD Power Board" />
+    <meta property="og:description" content="A battery box I designed from scratch: a BQ76922 + STM32 4S LiFePO4 BMS, and a power board with a 24 V Wi-Fi LED driver and 100 W bidirectional USB-C PD." />
+    <meta property="og:image" content="https://munjal.dev/img/led-power-box/bms-v1/pcb-3d-top.png" />
+    <meta property="og:image:width" content="1109" />
+    <meta property="og:image:height" content="867" />
+    <meta property="og:image:alt" content="3D render of the green BMS PCB with two XT60 connectors, two power MOSFETs, the BQ76922 and STM32 chips" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LED Power Box: 4S LiFePO4 BMS and USB-C PD Power Board" />
+    <meta name="twitter:description" content="A battery box I designed from scratch: a BQ76922 + STM32 4S LiFePO4 BMS, and a power board with a 24 V Wi-Fi LED driver and 100 W bidirectional USB-C PD." />
+    <meta name="twitter:image" content="https://munjal.dev/img/led-power-box/bms-v1/pcb-3d-top.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "LED Power Box: 4S LiFePO4 BMS and USB-C PD Power Board",
+            "description": "A battery box I designed from scratch: a BQ76922 + STM32 4S LiFePO4 BMS, and a power board with a 24 V Wi-Fi LED driver and 100 W bidirectional USB-C PD.",
+            "image": "https://munjal.dev/img/led-power-box/bms-v1/pcb-3d-top.png",
+            "url": "https://munjal.dev/projects/led-power-box",
+            "author": { "@type": "Person", "name": "Munjal Nayak", "url": "https://munjal.dev" },
+            "keywords": "Battery management, LiFePO4, Power electronics, USB-C PD, KiCad, PCB design, STM32, ESP32, Embedded C, Hardware bring-up"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munjal.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Builds", "item": "https://munjal.dev/#projects" },
+              { "@type": "ListItem", "position": 3, "name": "LED Power Box", "item": "https://munjal.dev/projects/led-power-box" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="project">
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:44rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;color:#ecf2ed;line-height:1.6">
+        <p><a style="color:#e2b65c" href="/">Munjal Nayak</a> / LED Power Box</p>
+        <h1 style="margin:0 0 .5rem">LED Power Box</h1>
+        <p>A battery box I designed from the ground up: my own 4-cell LiFePO4 battery management board, plus a power board that runs a 24 V LED strip over Wi-Fi and charges phones and laptops over USB-C.</p>
+        <p>BMS V1 is built and working on a real pack. BMS Rev B and the power board are designed.</p>
+        <p>
+          <a style="color:#e2b65c" href="/downloads/led-power-box/LPF_BMS_V1_schematic_with_next_rev_markup.pdf">BMS V1 schematic (PDF)</a> ·
+          <a style="color:#e2b65c" href="/downloads/led-power-box/Power_Board_RevA_schematic.pdf">Power board schematic (PDF)</a>
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/pages/led-power-box.tsx"></script>
+  </body>
+</html>

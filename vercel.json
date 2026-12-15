@@ -1,4 +1,9 @@
 {
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/SolarFlow", "destination": "/projects/solar-flow", "permanent": false },
+    { "source": "/solarflow", "destination": "/projects/solar-flow", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -12,7 +17,12 @@
         },
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "X-XSS-Protection", "value": "0" },
+        { "key": "X-XSS-Protection", "value": "0" }
+      ]
+    },
+    {
+      "source": "/((?!downloads/|pdf/).*)",
+      "headers": [
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' https://ebony-mammoth.pikapod.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://ebony-mammoth.pikapod.net; media-src 'self'; connect-src 'self' https://ebony-mammoth.pikapod.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; upgrade-insecure-requests"
@@ -24,7 +34,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/(img|video)/(.*)",
+      "source": "/(img|video|downloads)/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
     },
     {

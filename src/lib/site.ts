@@ -11,9 +11,19 @@ export const SECTIONS = [
 
 export const NAV_LINKS = ['projects', 'experience', 'skills', 'credentials', 'contact'] as const
 
+/** True on the home page. Project pages set <body data-page="project">. */
+export const onHome = () => document.body.dataset.page !== 'project'
+
+/** Link to a home-page section that works from any page. */
+export const sectionHref = (id: string) => (onHome() ? `#${id}` : `/#${id}`)
+
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
-  if (!el) return
+  if (!el) {
+    // sections live on the home page; from a project page, go there
+    if (!onHome()) window.location.assign(`/#${id}`)
+    return
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
 }
@@ -23,9 +33,21 @@ export const openPalette = () => window.dispatchEvent(new Event(PALETTE_EVENT))
 
 export const projectHash = (slug: string) => `#/projects/${slug}`
 
+/** Where a project card links to: its own page if it has one, else the case-study overlay. */
+export function projectHref(p: { slug: string; page?: string }) {
+  if (p.page) return p.page
+  return onHome() ? projectHash(p.slug) : `/${projectHash(p.slug)}`
+}
+
 /** Opens a project case study (handled by the router in App). */
 export function openProject(slug: string) {
   if (window.location.hash !== projectHash(slug)) window.location.hash = projectHash(slug)
+}
+
+/** Opens a project from anywhere: its page, or the overlay on the home page. */
+export function goToProject(p: { slug: string; page?: string }) {
+  if (p.page || !onHome()) window.location.assign(projectHref(p))
+  else openProject(p.slug)
 }
 
 export function closeProject() {

@@ -1,6 +1,6 @@
 import { ArrowUp } from 'lucide-react'
 import { personalInfo } from '@/data'
-import { SECTIONS, scrollToId } from '@/lib/site'
+import { SECTIONS, onHome, scrollToId, sectionHref } from '@/lib/site'
 
 const isTestBuild = () => typeof window !== 'undefined' && window.location.hostname.startsWith('test.')
 
@@ -14,8 +14,9 @@ export default function Footer() {
             {SECTIONS.map((s) => (
               <a
                 key={s.id}
-                href={`#${s.id}`}
+                href={sectionHref(s.id)}
                 onClick={(e) => {
+                  if (!onHome()) return
                   e.preventDefault()
                   scrollToId(s.id)
                 }}

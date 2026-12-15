@@ -3,7 +3,7 @@ import { Command, Download, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useState, type MouseEvent } from 'react'
 import { personalInfo } from '@/data'
 import { useActiveSection, useScrollLock } from '@/lib/hooks'
-import { NAV_LINKS, SECTIONS, isMac, openPalette, scrollToId } from '@/lib/site'
+import { NAV_LINKS, SECTIONS, isMac, onHome, openPalette, scrollToId, sectionHref } from '@/lib/site'
 import { setTheme, useTheme } from '@/lib/theme'
 
 const IDS = SECTIONS.map((s) => s.id)
@@ -55,7 +55,10 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
-  const active = useActiveSection(IDS)
+  const home = onHome()
+  const inView = useActiveSection(IDS)
+  // project pages belong to "Builds"
+  const active = home ? inView : 'projects'
   useScrollLock(open)
 
   useEffect(() => {
@@ -73,6 +76,8 @@ export default function Navbar() {
   }, [open])
 
   const go = (id: string) => (e: MouseEvent) => {
+    // on a project page the links are plain links back to the home page
+    if (!home) return
     e.preventDefault()
     setOpen(false)
     // wait a frame so the scroll lock is released before scrolling
@@ -93,7 +98,12 @@ export default function Navbar() {
         }`}
       >
         <nav className="mx-auto flex h-16 max-w-page items-center justify-between gap-4 px-page" aria-label="Primary">
-          <a href="#top" onClick={go('top')} className="group flex items-center gap-3" aria-label="Munjal Nayak — back to top">
+          <a
+            href={home ? '#top' : '/'}
+            onClick={go('top')}
+            className="group flex items-center gap-3"
+            aria-label={home ? 'Munjal Nayak — back to top' : 'Munjal Nayak — home'}
+          >
             <ChipLogo className="h-8 w-8 text-gold transition-transform duration-500 group-hover:rotate-90" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-[15px] font-semibold uppercase tracking-[0.06em] text-ink">
@@ -110,9 +120,9 @@ export default function Navbar() {
               return (
                 <li key={id}>
                   <a
-                    href={`#${id}`}
+                    href={sectionHref(id)}
                     onClick={go(id)}
-                    aria-current={isActive ? 'location' : undefined}
+                    aria-current={isActive ? (home ? 'location' : 'page') : undefined}
                     className={`relative flex items-center gap-2 px-3 py-2 font-mono text-label uppercase transition-colors ${
                       isActive ? 'text-ink' : 'text-ink-faint hover:text-ink'
                     }`}
@@ -178,7 +188,7 @@ export default function Navbar() {
                   transition={{ delay: 0.03 * i, duration: 0.3 }}
                 >
                   <a
-                    href={`#${s.id}`}
+                    href={sectionHref(s.id)}
                     onClick={go(s.id)}
                     className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-semibold uppercase text-ink"
                   >

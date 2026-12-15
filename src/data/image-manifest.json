@@ -240,6 +240,226 @@
       225
     ]
   },
+  "cochlear-model/analysis-hair-cell-order.png": {
+    "w": 1600,
+    "h": 2044,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-hps-example.png": {
+    "w": 1600,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-notch-removed-moved.png": {
+    "w": 1600,
+    "h": 1671,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-pitch-two-frames.png": {
+    "w": 1600,
+    "h": 1351,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-quality-factors.png": {
+    "w": 1600,
+    "h": 2418,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-resonator-q8-vs-q16.png": {
+    "w": 1600,
+    "h": 1493,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-short-record-apex.png": {
+    "w": 1600,
+    "h": 1422,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-sine-vs-impulse.png": {
+    "w": 1600,
+    "h": 924,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-single-tones-place.png": {
+    "w": 1600,
+    "h": 924,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/analysis-tone-switched-off.png": {
+    "w": 1600,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/diagram-displacement-matrix.png": {
+    "w": 1564,
+    "h": 727,
+    "widths": [
+      480,
+      960,
+      1564
+    ]
+  },
+  "cochlear-model/diagram-hair-cell.png": {
+    "w": 1600,
+    "h": 565,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/diagram-missing-fundamental.png": {
+    "w": 1600,
+    "h": 640,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/diagram-square-law.png": {
+    "w": 1600,
+    "h": 960,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/diagram-two-sections.png": {
+    "w": 1600,
+    "h": 588,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/filter192-before-after-sketch.png": {
+    "w": 1600,
+    "h": 960,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "cochlear-model/matlab-1khz-16-instants.png": {
+    "w": 916,
+    "h": 729,
+    "widths": [
+      480,
+      916
+    ]
+  },
+  "cochlear-model/matlab-1khz-snapshot.png": {
+    "w": 898,
+    "h": 710,
+    "widths": [
+      480,
+      898
+    ]
+  },
+  "cochlear-model/matlab-filter192-three-stages.png": {
+    "w": 904,
+    "h": 704,
+    "widths": [
+      480,
+      904
+    ]
+  },
+  "cochlear-model/matlab-impulse-responses-before-after.png": {
+    "w": 897,
+    "h": 697,
+    "widths": [
+      480,
+      897
+    ]
+  },
+  "cochlear-model/matlab-section192-single-section.png": {
+    "w": 1512,
+    "h": 1136,
+    "widths": [
+      480,
+      960,
+      1512
+    ]
+  },
+  "cochlear-model/matlab-ten-filter-bank.png": {
+    "w": 906,
+    "h": 705,
+    "widths": [
+      480,
+      906
+    ]
+  },
+  "cochlear-model/matlab-three-tones-validation.png": {
+    "w": 883,
+    "h": 718,
+    "widths": [
+      480,
+      883
+    ]
+  },
+  "cochlear-model/tone-place-and-delay.png": {
+    "w": 1600,
+    "h": 1529,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "coursework/bess-dashboard.png": {
+    "w": 2000,
+    "h": 1153,
+    "widths": [
+      480,
+      960,
+      1600,
+      2000
+    ]
+  },
   "hero.jpg": {
     "w": 1200,
     "h": 1600,
@@ -247,6 +467,124 @@
       480,
       960,
       1200
+    ]
+  },
+  "led-power-box/bms-rev-b/reverse-polarity-q5.png": {
+    "w": 3307,
+    "h": 2339,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "led-power-box/bms-v1/assembly-drawing-top.png": {
+    "w": 1872,
+    "h": 1323,
+    "widths": [
+      480,
+      960,
+      1600,
+      1872
+    ]
+  },
+  "led-power-box/bms-v1/pcb-3d-bottom.png": {
+    "w": 1109,
+    "h": 867,
+    "widths": [
+      480,
+      960,
+      1109
+    ]
+  },
+  "led-power-box/bms-v1/pcb-3d-top.png": {
+    "w": 1109,
+    "h": 867,
+    "widths": [
+      480,
+      960,
+      1109
+    ]
+  },
+  "led-power-box/bms-v1/schematic-full.png": {
+    "w": 3307,
+    "h": 2339,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ]
+  },
+  "led-power-box/bms-v1/u3-secondary-ov-test-setup.png": {
+    "w": 1872,
+    "h": 1323,
+    "widths": [
+      480,
+      960,
+      1600,
+      1872
+    ]
+  },
+  "led-power-box/power-board/00-cover-overview.png": {
+    "w": 1754,
+    "h": 1240,
+    "widths": [
+      480,
+      960,
+      1600,
+      1754
+    ]
+  },
+  "led-power-box/power-board/01-input-and-3v3-5v-rails.png": {
+    "w": 1988,
+    "h": 1405,
+    "widths": [
+      480,
+      960,
+      1600,
+      1988
+    ]
+  },
+  "led-power-box/power-board/02-esp32-c3-controller.png": {
+    "w": 1988,
+    "h": 1405,
+    "widths": [
+      480,
+      960,
+      1600,
+      1988
+    ]
+  },
+  "led-power-box/power-board/03-24v-led-boost-pwm.png": {
+    "w": 1988,
+    "h": 1405,
+    "widths": [
+      480,
+      960,
+      1600,
+      1988
+    ]
+  },
+  "led-power-box/power-board/04-usb-c-pd-controller.png": {
+    "w": 1988,
+    "h": 1405,
+    "widths": [
+      480,
+      960,
+      1600,
+      1988
+    ]
+  },
+  "led-power-box/power-board/05-bq25756-charger.png": {
+    "w": 1988,
+    "h": 1405,
+    "widths": [
+      480,
+      960,
+      1600,
+      1988
     ]
   },
   "meera.karamta_photo.jpg": {
@@ -304,6 +642,173 @@
       480,
       960,
       1280
+    ]
+  },
+  "solar-flow/appB1_nodeboard_3d.png": {
+    "w": 620,
+    "h": 413,
+    "widths": [
+      480,
+      620
+    ]
+  },
+  "solar-flow/appB1_nodeboard_layout.png": {
+    "w": 837,
+    "h": 654,
+    "widths": [
+      480,
+      837
+    ]
+  },
+  "solar-flow/appB1_nodeboard_schematic.png": {
+    "w": 882,
+    "h": 655,
+    "widths": [
+      480,
+      882
+    ]
+  },
+  "solar-flow/appB2_psu_3d.png": {
+    "w": 593,
+    "h": 591,
+    "widths": [
+      480,
+      593
+    ]
+  },
+  "solar-flow/appB2_psu_layout.png": {
+    "w": 824,
+    "h": 822,
+    "widths": [
+      480,
+      824
+    ]
+  },
+  "solar-flow/appB2_psu_schematic.png": {
+    "w": 1659,
+    "h": 387,
+    "widths": [
+      480,
+      960,
+      1600,
+      1659
+    ]
+  },
+  "solar-flow/fig01_system_overview.jpg": {
+    "w": 1600,
+    "h": 1178,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "solar-flow/fig02_block_diagram.jpg": {
+    "w": 1600,
+    "h": 917,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "solar-flow/fig03_psu_board_assembled.jpg": {
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "solar-flow/fig04_node_mcu1_house_sim.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig05_node_mcu3_inverter_sim.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig06_relay_board_and_switches.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig07_node_mcu4_display.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig08_node_mcu2_control_board.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig09_scope_rail_softstart.jpg": {
+    "w": 985,
+    "h": 462,
+    "widths": [
+      480,
+      960,
+      985
+    ]
+  },
+  "solar-flow/fig10_scope_switchnode_ringing.jpg": {
+    "w": 1067,
+    "h": 636,
+    "widths": [
+      480,
+      960,
+      1067
+    ]
+  },
+  "solar-flow/fig11_scope_switchnode_frequency.jpg": {
+    "w": 1223,
+    "h": 728,
+    "widths": [
+      480,
+      960,
+      1223
+    ]
+  },
+  "solar-flow/fig13_display_running.jpg": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      480,
+      960,
+      1200
+    ]
+  },
+  "solar-flow/fig14_web_dashboard.png": {
+    "w": 1100,
+    "h": 797,
+    "widths": [
+      480,
+      960,
+      1100
     ]
   }
 }

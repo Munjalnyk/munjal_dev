@@ -36,6 +36,14 @@ export default function App() {
     landedOnProject.current = false
   }, [])
 
+  /* ── arriving from a project page at /#section: scroll there once the page has rendered ── */
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id || id.startsWith('/')) return
+    const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }))
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
   /* ── quick navigation (⌘K / Ctrl K / "/") ── */
   const [paletteOpen, setPaletteOpen] = useState(false)
   const closePalette = useCallback(() => setPaletteOpen(false), [])

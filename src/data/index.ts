@@ -255,11 +255,15 @@ export const licenses = [
      year: '2026',                       // optional
      status: 'Prototype',                // e.g. Shipped · Prototype · In progress · Academic
      role: 'Solo build',
+     team: 'With A. Person',             // optional: who else worked on it
      summary: 'A short paragraph about the project.',
      highlights: ['What you built', 'What it achieved'],
+     specs: [{ label: 'Supply', value: '12 V' }],  // optional key numbers
      stack: ['ESP32', 'KiCad'],
      image: '/img/my-project.jpg',       // put the photo in assets/img/
+     imageAlt: 'What the photo shows',
      video: { src: '/video/my-project.mp4', poster: '/video/my-project.webp' },
+     page: '/projects/my-project',       // optional full write-up page (projects/my-project.html)
      link: 'https://github.com/Munjalnyk/my-project',
      docs: [{ label: 'Report (PDF)', href: '/pdf/my-report.pdf' }],
      featured: false,                    // true = large card at the top
@@ -275,38 +279,135 @@ export type Project = {
   year?: string
   status: string
   role?: string
+  /** Who else worked on it. Shown wherever the project is, so team work never reads as solo. */
+  team?: string
   summary: string
   highlights?: string[]
+  /** Key numbers. `note` carries any caveat that must travel with the number. */
+  specs?: { label: string; value: string; note?: string }[]
   stack?: string[]
   image?: string
+  imageAlt?: string
+  /** A second view of the same board (e.g. the bottom side): adds a "flip" button. */
+  imageBack?: string
+  /** 'contain' for diagrams and plots that must not be cropped */
+  imageFit?: 'cover' | 'contain'
   video?: { src: string; poster: string }
+  /** Full write-up page. Cards link straight to it. */
+  page?: string
+  /** Extra button on the featured card */
+  cta?: { label: string; href: string }
   link?: string
   docs?: { label: string; href: string }[]
   featured?: boolean
-  sim?: 'solarflow'
 }
 
 export const projects: Project[] = [
   {
-    slug: 'solarflow',
-    title: 'Solarflow',
-    tagline: 'A smart energy controller that runs the house on sunshine.',
+    slug: 'led-power-box',
+    title: 'LED Power Box',
+    tagline: '4S LiFePO4 BMS + Wi-Fi LED / USB-C PD power board',
+    kind: ['Power electronics', 'Embedded'],
+    year: '2026',
+    status: 'V1 built · Rev B in design',
+    role: 'Solo project',
+    summary:
+      'A battery box I designed from the ground up: my own 4-cell LiFePO4 battery management board, plus a power board that runs a 24 V LED strip over Wi-Fi and charges phones and laptops over USB-C.',
+    specs: [
+      { label: 'Battery', value: '4S LiFePO4, 20 Ah (10.0–14.6 V)' },
+      { label: 'BMS current', value: '20 A continuous, 40 A bursts' },
+      { label: 'LED output', value: '24 V, 2 A, 20 kHz PWM' },
+      { label: 'USB-C', value: '100 W bidirectional PD; charge 14.40 V / 5 A' },
+      { label: 'BMS board', value: '76.6 × 59.1 mm, 2 layers, 76 parts' },
+      { label: 'Secondary OV', value: '3.85 V/cell, independent of the MCU' },
+    ],
+    stack: [
+      'Battery management',
+      'LiFePO4',
+      'Power electronics',
+      'USB-C PD',
+      'KiCad',
+      'PCB design',
+      'STM32',
+      'ESP32',
+      'Embedded C',
+      'Hardware bring-up',
+    ],
+    image: '/img/led-power-box/bms-v1/pcb-3d-top.png',
+    imageAlt: '3D render of the green BMS PCB with two XT60 connectors, two power MOSFETs, the BQ76922 and STM32 chips',
+    imageBack: '/img/led-power-box/bms-v1/pcb-3d-bottom.png',
+    page: '/projects/led-power-box',
+    cta: { label: 'Schematics & downloads', href: '/projects/led-power-box#downloads' },
+    featured: true,
+  },
+  {
+    slug: 'solar-flow',
+    title: 'Solar Flow',
+    tagline: 'A surplus-following load-shifting controller for residential rooftop solar.',
     kind: ['Energy', 'Embedded', 'IoT'],
     year: '2026',
-    status: 'Prototype',
-    role: 'Hardware · Firmware · UI',
+    status: 'UNSW ELEC3117 · Complete',
+    role: 'Control board, power supply, system integration',
+    team: 'Two-person project with Malloy Huang, who built the house simulator and the display node',
     summary:
-      'A multi-node ESP32 energy controller that shifts household loads into rooftop-solar surplus. A TFT dashboard shows PV generation, load, net grid flow and self-consumption in real time, while a relay bank switches the washer, dishwasher, water heater and EV charger.',
-    highlights: [
-      'Live dashboard — PV, load, net import / export and self-consumption %',
-      'Relay bank switches four appliance channels: washer, dishwasher, water heater, EV charger',
-      'Several ESP32 nodes working together on the bench prototype',
-      'Scheduling favours solar surplus to cut grid import and running cost',
+      'Four ESP32-S3 nodes that work out how much solar surplus exists right now, which appliances actually need energy, and switch the ones that fit — raising self-consumption from 14% to 55% in a metered side-by-side test.',
+    specs: [
+      { label: 'Self-consumption', value: '55% vs 14%', note: 'metered side-by-side over 1.10 emulated days' },
+      { label: 'Projected saving', value: '$898/yr', note: 'at 30 c/kWh buy, 5 c/kWh feed-in' },
+      { label: 'Grid electricity avoided', value: '18.182 kWh', note: 'over the measured run' },
     ],
-    stack: ['ESP32', 'Embedded C/C++', 'SPI TFT display', 'Relay control', 'Load scheduling'],
+    stack: ['ESP32-S3', 'ESP-IDF', 'FreeRTOS', 'I²C', 'MQTTS', 'KiCad', 'MP8759GD-Z buck', 'Oscilloscope'],
+    image: '/img/solar-flow/fig01_system_overview.jpg',
+    imageAlt:
+      'Four green ESP32-S3 circuit boards wired together on a pegboard, with a blue four-channel relay module and a small colour display',
     video: { src: '/video/solarflow.mp4', poster: '/video/solarflow-poster.webp' },
+    // page: '/projects/solar-flow',  (switched on when its page is added)
     featured: true,
-    sim: 'solarflow',
+  },
+  {
+    slug: 'cochlear-model',
+    title: 'Digital model of the human cochlea',
+    tagline:
+      'A 512-filter transmission-line model of the inner ear, turned into a spectrum analyser and a speech pitch tracker.',
+    kind: ['Signal processing'],
+    year: '2026',
+    status: 'UNSW ELEC3104 · Course project',
+    role: 'Individual project',
+    summary:
+      'I modelled the inner ear as a chain of 512 digital filters, sharpened its tuning with spatial differentiation, added hair cells, and used it to track the pitch of speech.',
+    specs: [
+      { label: 'Filters', value: '512' },
+      { label: 'Range', value: '7.5 kHz → 35 Hz' },
+      { label: 'After sharpening', value: 'Q ≈ 11' },
+      { label: 'Speech pitch', value: '203 Hz, matched by hand' },
+    ],
+    stack: ['MATLAB', 'Digital signal processing', 'Filter design', 'Auditory modelling', 'Speech processing', 'Pitch detection'],
+    image: '/img/cochlear-model/matlab-ten-filter-bank.png',
+    imageAlt:
+      'Two MATLAB plots of ten magnitude responses, low-pass before and band-pass after spatial differentiation',
+    imageFit: 'contain',
+    // page: '/projects/cochlear-model',  (switched on when its page is added)
+  },
+  {
+    slug: 'ai-power-systems',
+    title: 'AI for Power Systems',
+    tagline: 'Four small studies: forecasting, reinforcement learning and classification on grid problems.',
+    kind: ['Machine learning', 'Energy'],
+    year: '2026',
+    status: 'UNSW ELEC9781 · Coursework',
+    role: 'Individual assignments',
+    summary:
+      'Four assignments from ELEC9781, AI Applications in Power Systems with Renewable Energy (UNSW, Term 2 2026). Each one is a small end-to-end study, from the data or simulator to a measured result.',
+    highlights: [
+      'Day-ahead load forecasting (UCI electricity data, 15-minute steps, 24 h ahead): LightGBM beat persistence by 22% MAE (2.90 vs 3.72 kW). A Temporal Fusion Transformer reached 3.63 kW and gave P10–P90 bands, though they covered only 55.1% of actual values',
+      'Home microgrid (6 kW PV, 6 kWh battery, time-of-use tariff): a DQN recovered 68.0% of the perfect-foresight saving over 30 days, against 65.9% for fine-grid Q-learning',
+      'Transient stability (IEEE 9-bus data): an RBF-kernel SVM classified all 100 test cases correctly (97.0% in 5-fold cross-validation), and tabular Q-learning learned to steer a generator to its 180 MW target',
+      'Battery arbitrage (100 MWh / 10 MW on 5-minute prices): a DQN earned a net $49,307.68 after degradation cost over a 7-day test, keeping state of charge within 20–80%',
+    ],
+    stack: ['Python', 'PyTorch', 'LightGBM', 'scikit-learn', 'Gymnasium', 'SciPy (HiGHS LP)', 'Streamlit'],
+    image: '/img/coursework/bess-dashboard.png',
+    imageAlt:
+      'Dashboard of a seven-day battery arbitrage test: electricity price, battery power and state of charge over time',
   },
   {
     slug: 'ncrtc-mrts-evc3',

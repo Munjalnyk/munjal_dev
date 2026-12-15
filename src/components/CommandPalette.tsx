@@ -18,18 +18,29 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { personalInfo, projects } from '@/data'
 import { copyEmail, downloadVCard } from '@/lib/contact'
 import { useScrollLock } from '@/lib/hooks'
-import { SECTIONS, openProject, scrollToId } from '@/lib/site'
+import { SECTIONS, goToProject, scrollToId } from '@/lib/site'
 import { setTheme } from '@/lib/theme'
 
 type Item = { id: string; group: string; label: string; hint?: string; icon: LucideIcon; run: () => void; keywords?: string }
 
-function buildItems(close: () => void): Item[] {
+/** Sections of the current project page, listed first in the palette. */
+export type PageItem = { id: string; label: string; hint?: string }
+
+function buildItems(close: () => void, pageItems: PageItem[]): Item[] {
   const after = (fn: () => void) => () => {
     close()
     requestAnimationFrame(fn)
   }
   const external = (url: string) => () => window.open(url, '_blank', 'noopener,noreferrer')
   return [
+    ...pageItems.map((s) => ({
+      id: `o-${s.id}`,
+      group: 'On this page',
+      label: s.label,
+      hint: s.hint,
+      icon: Hash,
+      run: after(() => scrollToId(s.id)),
+    })),
     ...SECTIONS.map((s) => ({
       id: `s-${s.id}`,
       group: 'Go to',
@@ -45,7 +56,7 @@ function buildItems(close: () => void): Item[] {
       hint: p.year,
       icon: FolderOpen,
       keywords: `${p.kind.join(' ')} ${p.stack?.join(' ') ?? ''}`,
-      run: after(() => openProject(p.slug)),
+      run: after(() => goToProject(p)),
     })),
     {
       id: 'a-theme',
@@ -92,14 +103,16 @@ function score(item: Item, q: string) {
   return i === q.length ? 1 : 0
 }
 
-export default function CommandPalette({ onClose }: { onClose: () => void }) {
+const NO_PAGE_ITEMS: PageItem[] = []
+
+export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: { onClose: () => void; pageItems?: PageItem[] }) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
   useScrollLock(true)
 
-  const items = useMemo(() => buildItems(onClose), [onClose])
+  const items = useMemo(() => buildItems(onClose, pageItems), [onClose, pageItems])
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
     return items

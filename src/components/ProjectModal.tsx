@@ -1,12 +1,11 @@
 import { m } from 'framer-motion'
-import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, X } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Users, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { projects } from '@/data'
 import { useScrollLock } from '@/lib/hooks'
 import { projectHash } from '@/lib/site'
 import Img from './ui/Img'
-
-const SolarflowSim = lazy(() => import('./SolarflowSim'))
+import SpecRows from './ui/SpecRows'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])'
 
@@ -150,10 +149,10 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
               <Img
                 key={p.image}
                 src={p.image}
-                alt={p.title}
+                alt={p.imageAlt ?? p.title}
                 sizes="(min-width: 1120px) 1100px, 100vw"
                 priority
-                className="mx-auto block max-h-[70vh] w-auto max-w-full object-contain"
+                className={`mx-auto block max-h-[70vh] w-auto max-w-full object-contain ${p.imageFit === 'contain' ? 'bg-[#f4f4f4] p-3' : ''}`}
               />
             ) : null}
           </div>
@@ -162,6 +161,20 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
             <div>
               <h3 className="label mb-3 text-gold">Overview</h3>
               <p className="text-lg leading-relaxed text-ink-soft text-pretty">{p.summary}</p>
+
+              {p.team && (
+                <p className="mt-6 flex gap-3 border-l-2 border-gold/60 pl-4 text-sm leading-snug text-ink-soft">
+                  <Users size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                  <span>{p.team}.</span>
+                </p>
+              )}
+
+              {p.specs && (
+                <>
+                  <h3 className="label mb-2 mt-10 text-gold">Key numbers</h3>
+                  <SpecRows specs={p.specs} />
+                </>
+              )}
 
               {p.highlights && (
                 <>
@@ -205,8 +218,13 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
                   </ul>
                 </>
               )}
-              {(p.link || p.docs?.length) && (
+              {(p.page || p.link || p.docs?.length) && (
                 <div className="mt-8 flex flex-col gap-2">
+                  {p.page && (
+                    <a href={p.page} className="btn-primary justify-between">
+                      Read the full write-up <ArrowUpRight size={14} />
+                    </a>
+                  )}
                   {p.link && (
                     <a href={p.link} target="_blank" rel="noreferrer" className="btn-primary justify-between">
                       Visit project <ArrowUpRight size={14} />
@@ -224,16 +242,6 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
               )}
             </aside>
           </div>
-
-          {p.sim === 'solarflow' && (
-            <section className="mt-14 border-t border-line pt-10" aria-label="Interactive simulation">
-              <p className="label text-gold">Interactive</p>
-              <h3 className="mb-6 mt-2 font-display text-2xl font-semibold uppercase text-ink">Run a day on Solarflow</h3>
-              <Suspense fallback={<div className="h-[460px] animate-pulse bg-bg-card" />}>
-                <SolarflowSim />
-              </Suspense>
-            </section>
-          )}
 
           <nav className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2" aria-label="More builds">
             {[

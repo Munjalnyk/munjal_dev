@@ -491,6 +491,48 @@
   to { transform: translateX(-50%); }
 }
 
+/* Board render that turns over (BoardFlip) */
+.board-flip {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-out);
+}
+.board-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+.board-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.board-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* Project pages: room for the navbar (and the section bar on phones) when jumping to a section */
+html.case-page {
+  scroll-padding-top: 124px;
+}
+@media (min-width: 1024px) {
+  html.case-page {
+    scroll-padding-top: 96px;
+  }
+}
+
+/* Current flowing down a wire in block diagrams */
+.flow-down {
+  background-image: linear-gradient(to bottom, rgb(var(--c-gold)) 0 45%, transparent 45%);
+  background-size: 100% 12px;
+  animation: flow-down 0.9s linear infinite;
+}
+@keyframes flow-down {
+  to { background-position: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-down { animation: none; }
+}
+
 /* Pointer-tilt cards */
 .tilt {
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
