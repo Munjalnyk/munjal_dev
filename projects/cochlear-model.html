@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU" class="case-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091410" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <script src="/boot.js"></script>
+    <style>
+      html { background: #091410; }
+      html.light { background: #f3f4ef; }
+    </style>
+
+    <title>Digital model of the human cochlea | Munjal Nayak</title>
+    <meta name="description" content="A MATLAB model of the cochlea: 512 cascaded resonators and notches, spatial sharpening, a hair cell model and harmonic-product-spectrum pitch tracking of speech." />
+    <link rel="canonical" href="https://munjal.dev/projects/cochlear-model" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://munjal.dev/projects/cochlear-model" />
+    <meta property="og:site_name" content="Munjal Nayak" />
+    <meta property="og:title" content="Digital model of the human cochlea" />
+    <meta property="og:description" content="A MATLAB model of the cochlea: 512 cascaded resonators and notches, spatial sharpening, a hair cell model and harmonic-product-spectrum pitch tracking of speech." />
+    <meta property="og:image" content="https://munjal.dev/img/cochlear-model/matlab-ten-filter-bank.png" />
+    <meta property="og:image:width" content="906" />
+    <meta property="og:image:height" content="705" />
+    <meta property="og:image:alt" content="Two MATLAB plots of ten magnitude responses, low-pass before and band-pass after spatial differentiation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Digital model of the human cochlea" />
+    <meta name="twitter:description" content="A MATLAB model of the cochlea: 512 cascaded resonators and notches, spatial sharpening, a hair cell model and harmonic-product-spectrum pitch tracking of speech." />
+    <meta name="twitter:image" content="https://munjal.dev/img/cochlear-model/matlab-ten-filter-bank.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Digital model of the human cochlea",
+            "alternativeHeadline": "A 512-filter transmission-line model of the inner ear, turned into a spectrum analyser and a speech pitch tracker",
+            "description": "A MATLAB model of the cochlea: 512 cascaded resonators and notches, spatial sharpening, a hair cell model and harmonic-product-spectrum pitch tracking of speech.",
+            "image": "https://munjal.dev/img/cochlear-model/matlab-ten-filter-bank.png",
+            "url": "https://munjal.dev/projects/cochlear-model",
+            "author": { "@type": "Person", "name": "Munjal Nayak", "url": "https://munjal.dev" },
+            "keywords": "Digital signal processing, MATLAB, Filter design, Auditory modelling, Speech processing, Pitch detection"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munjal.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Builds", "item": "https://munjal.dev/#projects" },
+              { "@type": "ListItem", "position": 3, "name": "Digital model of the human cochlea", "item": "https://munjal.dev/projects/cochlear-model" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="project">
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:44rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;color:#ecf2ed;line-height:1.6">
+        <p><a style="color:#e2b65c" href="/">Munjal Nayak</a> / Cochlea model</p>
+        <h1 style="margin:0 0 .5rem">Digital model of the human cochlea</h1>
+        <p>I modelled the inner ear as a chain of 512 digital filters, sharpened its tuning with spatial differentiation, added hair cells, and used it to track the pitch of speech.</p>
+        <p>Course project for ELEC3104 Digital Signal Processing at UNSW Sydney. The full solution code is not published because it is an assessment.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/pages/cochlear-model.tsx"></script>
+  </body>
+</html>

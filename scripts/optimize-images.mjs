@@ -27,7 +27,7 @@ const QUALITY = 72
 // Paths are relative to assets/img.
 const LINE_ART = [
   /^led-power-box\/(?!.*pcb-3d)/,
-  /^solar-flow\/(app|fig02|fig09|fig10|fig11|fig14)/,
+  /^solar-flow\/(fig02|fig09|fig10|fig11)/,
   /^cochlear-model\//,
   /^coursework\//,
 ]
@@ -35,6 +35,11 @@ const LINE_ART_WIDTHS = [480, 960, 1600, 2400]
 
 // Used as-is, never shown through <Img>.
 const SKIP = new Set(['og.png'])
+
+// Shown through <Img> but served exactly as supplied: only the size goes in the
+// manifest (for width/height), no WebP copies are made. The Solar Flow pack
+// ships its line art as PNG on purpose and asks for it not to be re-encoded.
+const AS_IS = [/^solar-flow\/.*\.png$/i]
 
 const toPosix = (p) => p.split(path.sep).join('/')
 
@@ -63,6 +68,12 @@ for (const file of files) {
   const meta = await sharp(input).rotate().metadata()
   const w = meta.autoOrient?.width ?? meta.width
   const h = meta.autoOrient?.height ?? meta.height
+  if (AS_IS.some((re) => re.test(file))) {
+    manifest[file] = { w, h, widths: [] }
+    before += stat.size
+    after += stat.size
+    continue
+  }
   const lineArt = LINE_ART.some((re) => re.test(file))
   const steps = lineArt ? LINE_ART_WIDTHS : WIDTHS
   const base = file.replace(/\.[^.]+$/, '')

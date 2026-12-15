@@ -392,46 +392,50 @@ export function U({ children }: { children: ReactNode }) {
   return <span className="ml-1 font-mono text-[0.36em] font-normal uppercase tracking-[0.06em] text-ink-faint">{children}</span>
 }
 
-type Stat = { value: ReactNode; label: ReactNode; note?: ReactNode }
+type Stat = { value: ReactNode; label: ReactNode; note?: ReactNode; /** full row on phones */ wide?: boolean }
 
 /**
  * Row of headline numbers in the dot-matrix face. Any caveat goes in `note`, right under its number.
- * `lead`: on phones the first number gets a row of its own (use with an odd count).
+ * Phones show two per row. `lead`: the first number (or the first `lead` numbers) get a row of their
+ * own on phones; without it an odd last number does. `cols`: numbers per row from tablet width up.
  */
 export function StatStrip({
   items,
   size = 'lg',
   lead,
+  cols,
   className = '',
 }: {
   items: Stat[]
   size?: 'lg' | 'md'
-  lead?: boolean
+  lead?: boolean | number
+  cols?: number
   className?: string
 }) {
-  const span = lead
-    ? '[&>*:first-child]:col-span-2 md:[&>*:first-child]:col-span-1'
-    : '[&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1'
+  const leadN = lead === true ? 1 : lead || 0
   const text = size === 'lg' ? 'text-[clamp(1.9rem,3.6vw,3rem)]' : 'text-[clamp(1.7rem,2.8vw,2.4rem)]'
   return (
     <dl
-      className={`grid grid-cols-2 gap-px border border-line bg-line ${span} md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] ${className}`}
-      style={{ '--cols': items.length } as CSSProperties}
+      className={`grid grid-flow-row-dense grid-cols-2 gap-px border border-line bg-line md:grid-flow-row md:[grid-template-columns:repeat(var(--cols),minmax(0,1fr))] ${className}`}
+      style={{ '--cols': cols ?? items.length } as CSSProperties}
     >
-      {items.map((s, i) => (
-        <m.div
-          key={i}
-          className="flex flex-col bg-bg px-4 py-5 sm:px-5 sm:py-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: i * 0.08 }}
-        >
-          <dt className="order-2 mt-3 font-mono text-micro uppercase leading-snug text-ink-soft">{s.label}</dt>
-          <dd className={`order-1 font-dot font-bold leading-[1.05] text-ink ${text}`}>{s.value}</dd>
-          {s.note && <dd className="order-3 mt-1.5 text-xs leading-snug text-ink-faint">{s.note}</dd>}
-        </m.div>
-      ))}
+      {items.map((s, i) => {
+        const wide = s.wide || (leadN ? i < leadN : !items.some((x) => x.wide) && i === items.length - 1 && items.length % 2 === 1)
+        return (
+          <m.div
+            key={i}
+            className={`flex flex-col bg-bg px-4 py-5 sm:px-5 sm:py-6 ${wide ? 'col-span-2 md:col-span-1' : ''}`}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: i * 0.08 }}
+          >
+            <dt className="order-2 mt-3 font-mono text-micro uppercase leading-snug text-ink-soft">{s.label}</dt>
+            <dd className={`order-1 font-dot font-bold leading-[1.05] text-ink ${text}`}>{s.value}</dd>
+            {s.note && <dd className="order-3 mt-1.5 text-xs leading-snug text-ink-faint">{s.note}</dd>}
+          </m.div>
+        )
+      })}
     </dl>
   )
 }
@@ -489,7 +493,7 @@ function FigCaption({ n, children }: { n: number; children: ReactNode }) {
   )
 }
 
-/** Fixed-ratio thumbnail for galleries and figure grids. */
+/** Thumbnail for galleries and figure grids. `ratio="auto"` keeps the image's own shape (for masonry columns). */
 export function Thumb({
   src,
   paper,
@@ -506,21 +510,26 @@ export function Thumb({
   className?: string
 }) {
   const { n, image, open } = useFigure(src)
+  const natural = ratio === 'auto'
   return (
-    <figure className={`flex flex-col ${className}`}>
+    <figure className={`flex flex-col ${natural ? 'break-inside-avoid' : ''} ${className}`}>
       <button
         type="button"
         onClick={open}
         className={`group relative block w-full overflow-hidden border border-line ${paper ? 'bg-white' : 'bg-bg-subtle'}`}
-        style={{ aspectRatio: ratio }}
+        style={natural ? undefined : { aspectRatio: ratio }}
       >
         <Img
           src={src}
           alt={image?.alt ?? ''}
           sizes={sizes}
-          className={`absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
-            paper ? 'object-contain p-2' : 'object-cover'
-          }`}
+          className={
+            natural
+              ? `block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] ${paper ? 'p-2' : ''}`
+              : `absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                  paper ? 'object-contain p-2' : 'object-cover'
+                }`
+          }
         />
         <span className="sr-only">(open full size)</span>
         <span

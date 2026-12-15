@@ -28,7 +28,8 @@ export default function Img({ src, sizes = '100vw', priority, alt = '', ...rest 
     alt,
     decoding: 'async' as const,
     loading: priority ? ('eager' as const) : ('lazy' as const),
-    fetchPriority: priority ? ('high' as const) : undefined,
+    // React 18 passes this attribute through only in lower case
+    ...(priority ? { fetchpriority: 'high' } : {}),
     width: meta?.w,
     height: meta?.h,
     ...rest,

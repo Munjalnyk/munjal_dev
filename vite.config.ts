@@ -24,6 +24,10 @@ export default defineConfig({
     // never inline fonts as data: URIs (the CSP only allows same-origin fonts)
     assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined),
     rollupOptions: {
+      // Each page is its own entry. Never let the bundler hang shared code off an
+      // entry chunk: importing an entry runs it, so a project page that loaded a
+      // shared piece from the home page's chunk would also start the home page.
+      preserveEntrySignatures: 'strict',
       input: {
         main: path.resolve(__dirname, 'index.html'),
         ...projectPages,

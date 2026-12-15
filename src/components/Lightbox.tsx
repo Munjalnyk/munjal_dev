@@ -13,10 +13,12 @@ type Props = {
   onClose: () => void
 }
 
-/** Largest size we have a WebP for (schematics go up to 2400 px). */
+/** Largest size we can show: the biggest WebP (schematics go up to 2400 px),
+ *  or the original for images that are served as supplied. */
 const zoomWidth = (src: string) => {
   const meta = imageMeta(src)
-  return meta ? Math.max(...meta.widths) : 0
+  if (!meta) return 0
+  return meta.widths.length ? Math.max(...meta.widths) : meta.w
 }
 
 export default function Lightbox({ items, index, onIndex, onClose }: Props) {

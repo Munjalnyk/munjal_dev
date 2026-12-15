@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU" class="case-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#091410" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <script src="/boot.js"></script>
+    <style>
+      html { background: #091410; }
+      html.light { background: #f3f4ef; }
+    </style>
+
+    <title>Solar Flow: a surplus-following load-shifting controller for rooftop solar | Munjal Nayak</title>
+    <meta name="description" content="Four ESP32-S3 nodes that switch household appliances into rooftop-solar surplus. Self-consumption rose from 14% to 55% in a metered side-by-side test." />
+    <link rel="canonical" href="https://munjal.dev/projects/solar-flow" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://munjal.dev/projects/solar-flow" />
+    <meta property="og:site_name" content="Munjal Nayak" />
+    <meta property="og:title" content="Solar Flow: a surplus-following load-shifting controller for rooftop solar" />
+    <meta property="og:description" content="Four ESP32-S3 nodes that switch household appliances into rooftop-solar surplus. Self-consumption rose from 14% to 55% in a metered side-by-side test." />
+    <meta property="og:image" content="https://munjal.dev/img/solar-flow/fig01_system_overview.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="1178" />
+    <meta property="og:image:alt" content="Four green ESP32-S3 circuit boards wired together on a pegboard, with a blue four-channel relay module and a small colour display" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Solar Flow: a surplus-following load-shifting controller for rooftop solar" />
+    <meta name="twitter:description" content="Four ESP32-S3 nodes that switch household appliances into rooftop-solar surplus. Self-consumption rose from 14% to 55% in a metered side-by-side test." />
+    <meta name="twitter:image" content="https://munjal.dev/img/solar-flow/fig01_system_overview.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Solar Flow: a surplus-following load-shifting controller for rooftop solar",
+            "description": "Four ESP32-S3 nodes that switch household appliances into rooftop-solar surplus. Self-consumption rose from 14% to 55% in a metered side-by-side test.",
+            "image": "https://munjal.dev/img/solar-flow/fig01_system_overview.jpg",
+            "url": "https://munjal.dev/projects/solar-flow",
+            "author": { "@type": "Person", "name": "Munjal Nayak", "url": "https://munjal.dev" },
+            "contributor": { "@type": "Person", "name": "Malloy Huang" },
+            "keywords": "ESP32-S3, ESP-IDF, FreeRTOS, I2C, MQTTS, KiCad, synchronous buck converter, rooftop solar, load shifting"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://munjal.dev/" },
+              { "@type": "ListItem", "position": 2, "name": "Builds", "item": "https://munjal.dev/#projects" },
+              { "@type": "ListItem", "position": 3, "name": "Solar Flow", "item": "https://munjal.dev/projects/solar-flow" }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="project">
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:44rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;color:#ecf2ed;line-height:1.6">
+        <p><a style="color:#e2b65c" href="/">Munjal Nayak</a> / Solar Flow</p>
+        <h1 style="margin:0 0 .5rem">Solar Flow</h1>
+        <p>A surplus-following load-shifting controller for residential rooftop solar. Four ESP32-S3 nodes that work out how much solar surplus exists right now, which appliances actually need energy, and switch the ones that fit — raising self-consumption from 14% to 55% in a metered side-by-side test.</p>
+        <p>Two-person project with Malloy Huang. I built the control board, the power supply board and the system integration.</p>
+        <p><a style="color:#e2b65c" href="/Solarflow.mp4">Demo video (MP4)</a></p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/pages/solar-flow.tsx"></script>
+  </body>
+</html>

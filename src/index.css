@@ -32,6 +32,11 @@
     --c-signal: 120 240 170;
     --c-btn: 226 182 92;
     --c-on-btn: 9 20 16;
+    /* chart series (checked for colour-blind separation on the card surface) */
+    --c-viz-1: 184 137 42;
+    --c-viz-2: 51 140 237;
+    --c-viz-1-ink: 9 20 16;
+    --c-viz-2-ink: 255 255 255;
 
     --glow-gold: 0 0 24px rgb(var(--c-gold) / 0.35);
     --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 60px -30px rgb(0 0 0 / 0.6);
@@ -55,6 +60,10 @@
     --c-signal: 14 132 72;
     --c-btn: 12 31 24;
     --c-on-btn: 251 252 248;
+    --c-viz-1: 138 96 15;
+    --c-viz-2: 37 125 224;
+    --c-viz-1-ink: 255 255 255;
+    --c-viz-2-ink: 255 255 255;
 
     --glow-gold: 0 0 0 transparent;
     --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 20px 50px -30px rgb(12 31 24 / 0.25);

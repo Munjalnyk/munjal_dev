@@ -4,15 +4,15 @@ import { useInView } from 'framer-motion'
 import { usePrefersReducedMotion } from '@/lib/hooks'
 
 /* ──────────────────────────────────────────────────────────────
-   Simplified model of the Solarflow idea: shift big household
-   loads into rooftop-solar surplus. Illustrative only — not the
-   device firmware, and the tariffs are example values.
+   Toy model of the Solar Flow idea: move big household loads into
+   rooftop-solar surplus. A made-up sunny day and a simple start rule
+   (start when the surplus covers most of the appliance, or at a
+   deadline). It is NOT the device firmware, and nothing it shows is
+   a measured result — so it deliberately shows no totals or savings.
    ────────────────────────────────────────────────────────────── */
 
 const STEP = 0.25 // hours per simulation step
 const N = 96 // steps per day
-const IMPORT_RATE = 0.32 // $/kWh (illustrative)
-const EXPORT_RATE = 0.05 // $/kWh (illustrative)
 const MAX_KW = 8
 
 type Id = 'WASH' | 'DISH' | 'HEAT' | 'EV'
@@ -85,31 +85,6 @@ function simulate(mode: 'smart' | 'fixed', enabled: Record<Id, boolean>): Day {
   return { pv, load, on }
 }
 
-function totals(day: Day, upto = N) {
-  let gen = 0
-  let use = 0
-  let selfUsed = 0
-  let imp = 0
-  let exp = 0
-  for (let k = 0; k < upto; k++) {
-    const p = day.pv[k] * STEP
-    const l = day.load[k] * STEP
-    gen += p
-    use += l
-    selfUsed += Math.min(p, l)
-    imp += Math.max(0, l - p)
-    exp += Math.max(0, p - l)
-  }
-  const kwh = (wh: number) => wh / 1000
-  return {
-    selfPct: use ? (selfUsed / use) * 100 : 0,
-    importKwh: kwh(imp),
-    exportKwh: kwh(exp),
-    cost: kwh(imp) * IMPORT_RATE - kwh(exp) * EXPORT_RATE,
-    gen: kwh(gen),
-  }
-}
-
 const fmtW = (w: number) => `${Math.round(w)}`
 const fmtHour = (t: number) => {
   const h = Math.floor(t) % 24
@@ -133,11 +108,7 @@ export default function SolarflowSim() {
   const [t, setT] = useState(12.25)
   const [playing, setPlaying] = useState(!reduced)
 
-  const smart = useMemo(() => simulate('smart', enabled), [enabled])
-  const fixed = useMemo(() => simulate('fixed', enabled), [enabled])
-  const day = mode === 'smart' ? smart : fixed
-  const daySmart = useMemo(() => totals(smart), [smart])
-  const dayFixed = useMemo(() => totals(fixed), [fixed])
+  const day = useMemo(() => simulate(mode, enabled), [mode, enabled])
 
   /* autoplay: one simulated day every ~22 s */
   useEffect(() => {
@@ -158,7 +129,6 @@ export default function SolarflowSim() {
   const pv = day.pv[k]
   const load = day.load[k]
   const net = pv - load
-  const soFar = totals(day, k + 1)
 
   /* chart paths */
   const pvPath = useMemo(() => {
@@ -193,15 +163,13 @@ export default function SolarflowSim() {
     setT((x / r.width) * 24)
   }
 
-  const saving = dayFixed.cost - daySmart.cost
-
   return (
     <div ref={rootRef} className="grid gap-6 lg:grid-cols-[minmax(0,300px)_1fr]">
       {/* device screen */}
       <div className="flex flex-col border border-[#21402f] bg-[#050c09] p-4 font-mono text-[11px] uppercase text-[#cfe9db] shadow-[inset_0_0_40px_rgb(0_0_0/0.7)]">
         <div className="flex items-center justify-between border-b border-[#1d3428] pb-2 text-[10px] tracking-[0.12em]">
           <span>
-            Solar flow <span className="text-[#8dffbf]">({mode === 'smart' ? 'smart' : 'fixed'})</span>
+            Solar Flow <span className="text-[#8dffbf]">(toy)</span>
           </span>
           <span className="font-dot text-sm font-bold text-[#f0cc80]">{fmtHour(t)}</span>
         </div>
@@ -215,17 +183,7 @@ export default function SolarflowSim() {
             note={net >= 0 ? 'export' : 'import'}
           />
         </dl>
-        <div className="mt-4">
-          <div className="flex justify-between text-[10px] tracking-[0.12em]">
-            <span>Self-powered</span>
-            <span className="font-dot text-sm font-bold text-[#8dffbf]">{Math.round(soFar.selfPct)}%</span>
-          </div>
-          <div className="mt-1.5 h-2 border border-[#1d3428]">
-            <div className="h-full bg-[#8dffbf] transition-[width] duration-300" style={{ width: `${soFar.selfPct}%` }} />
-          </div>
-        </div>
-
-        <div className="mt-4 grid grid-cols-4 gap-1.5">
+        <div className="mb-4 mt-auto grid grid-cols-4 gap-1.5 pt-5">
           {TILE_ORDER.map((id) => {
             const Icon = ICONS[id]
             const isOn = day.on[id][k]
@@ -252,9 +210,9 @@ export default function SolarflowSim() {
           })}
         </div>
 
-        <div className="mt-auto flex items-baseline justify-between border-t border-[#1d3428] pt-3 text-[10px] tracking-[0.12em]">
-          <span>Cost so far</span>
-          <span className="font-dot text-base font-bold text-[#f0cc80]">${soFar.cost.toFixed(2)}</span>
+        <div className="flex items-baseline justify-between border-t border-[#1d3428] pt-3 text-[10px] tracking-[0.12em]">
+          <span>Mode</span>
+          <span className="text-[#f0cc80]">{mode === 'smart' ? 'Solar-aware' : 'Fixed timers'}</span>
         </div>
       </div>
 
@@ -323,8 +281,8 @@ export default function SolarflowSim() {
                 </text>
               </g>
             ))}
-            <path d={pvPath} className="fill-gold/20 stroke-gold" strokeWidth="1.5" />
-            <path d={importPath} className="fill-copper/40" />
+            <path d={pvPath} className="fill-viz-1/25 stroke-viz-1" strokeWidth="1.5" />
+            <path d={importPath} className="fill-viz-2/35" />
             <path d={loadPath} fill="none" className="stroke-ink" strokeWidth="1.5" />
 
             {/* appliance lanes */}
@@ -344,7 +302,7 @@ export default function SolarflowSim() {
                         y={y}
                         width={CW / N + 0.4}
                         height="10"
-                        className={day.pv[i] >= day.load[i] ? 'fill-signal' : 'fill-copper'}
+                        className={day.pv[i] >= day.load[i] ? 'fill-viz-1' : 'fill-viz-2'}
                       />
                     ) : null,
                   )}
@@ -353,8 +311,8 @@ export default function SolarflowSim() {
             })}
 
             {/* cursor */}
-            <line x1={(t / 24) * CW} x2={(t / 24) * CW} y1="0" y2={CH + 66} className="stroke-gold" strokeWidth="1.5" />
-            <circle cx={(t / 24) * CW} cy={yOf(pv)} r="4" className="fill-gold" />
+            <line x1={(t / 24) * CW} x2={(t / 24) * CW} y1="0" y2={CH + 66} className="stroke-ink-soft" strokeWidth="1.5" />
+            <circle cx={(t / 24) * CW} cy={yOf(pv)} r="4" className="fill-viz-1 stroke-bg" strokeWidth="2" />
           </svg>
           <div className="mt-1 flex justify-between font-mono text-micro text-ink-faint">
             {['00', '06', '12', '18', '24'].map((h) => (
@@ -379,34 +337,25 @@ export default function SolarflowSim() {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-micro uppercase text-ink-faint">
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-micro uppercase text-ink-soft">
           <span className="flex items-center gap-2">
-            <i className="h-2 w-3 bg-gold/60" /> Solar
+            <i className="h-2 w-3 rounded-[2px] bg-viz-1/40 ring-1 ring-inset ring-viz-1" /> Solar
           </span>
           <span className="flex items-center gap-2">
-            <i className="h-px w-3 bg-ink" /> Load
+            <i className="h-[1.5px] w-3 bg-ink" /> House load
           </span>
           <span className="flex items-center gap-2">
-            <i className="h-2 w-3 bg-copper/60" /> Grid import
+            <i className="h-2 w-3 rounded-[2px] bg-viz-2/50" /> Grid import
           </span>
           <span className="flex items-center gap-2">
-            <i className="h-2 w-3 bg-signal" /> Running on solar
+            <i className="h-2 w-3 rounded-[2px] bg-viz-1" /> Appliance on solar
+          </span>
+          <span className="flex items-center gap-2">
+            <i className="h-2 w-3 rounded-[2px] bg-viz-2" /> Appliance on grid
           </span>
         </div>
-
-        <div className="mt-5 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3">
-          <Stat label="Self-powered · solar-aware" value={`${Math.round(daySmart.selfPct)}%`} accent />
-          <Stat label="Self-powered · fixed timers" value={`${Math.round(dayFixed.selfPct)}%`} />
-          <Stat
-            label="Daily saving (illustrative)"
-            value={`$${Math.max(0, saving).toFixed(2)}`}
-            accent
-            className="col-span-2 sm:col-span-1"
-          />
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-ink-faint">
-          Simplified simulation of the scheduling idea — not the device firmware. Click an appliance tile to drop it from
-          the day; tariffs are example values ({Math.round(IMPORT_RATE * 100)}c import, {Math.round(EXPORT_RATE * 100)}c feed-in).
+        <p className="mt-4 text-xs leading-relaxed text-ink-faint">
+          Drag across the chart to move through the day. Click an appliance tile to drop it from the day.
         </p>
       </div>
     </div>
@@ -423,15 +372,6 @@ function Row({ k, v, color, note }: { k: string; v: string; color: string; note?
       <dd className="font-dot text-xl font-bold tabular-nums" style={{ color }}>
         {v}
       </dd>
-    </div>
-  )
-}
-
-function Stat({ label, value, accent, className = '' }: { label: string; value: string; accent?: boolean; className?: string }) {
-  return (
-    <div className={`bg-bg-card px-4 py-3 ${className}`}>
-      <div className={`font-dot text-2xl font-bold ${accent ? 'text-gold' : 'text-ink'}`}>{value}</div>
-      <div className="mt-1 font-mono text-micro uppercase text-ink-faint">{label}</div>
     </div>
   )
 }

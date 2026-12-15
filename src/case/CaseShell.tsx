@@ -22,6 +22,8 @@ type Props = {
   /** Short project name for the contents rail */
   name: string
   hero: ReactNode
+  /** Full-width band straight under the hero, e.g. the headline numbers */
+  intro?: ReactNode
   children: ReactNode
 }
 
@@ -30,7 +32,7 @@ type Props = {
  * progress bar, a sticky contents rail (a section bar on phones), the
  * command palette and one lightbox shared by every figure on the page.
  */
-export default function CaseShell({ toc, images, name, hero, children }: Props) {
+export default function CaseShell({ toc, images, name, hero, intro, children }: Props) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [boxIndex, setBoxIndex] = useState<number | null>(null)
   const closePalette = useCallback(() => setPaletteOpen(false), [])
@@ -87,6 +89,7 @@ export default function CaseShell({ toc, images, name, hero, children }: Props) 
       <CaseContext.Provider value={ctx}>
         <main id="main">
           {hero}
+          {intro && <div className="container-page">{intro}</div>}
           <div className="container-page lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-16">
             <ContentsRail toc={toc} name={name} />
             <div className="min-w-0">{children}</div>

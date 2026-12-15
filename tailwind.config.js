@@ -26,6 +26,12 @@ export default {
           alt: c('--c-gold-alt'),
         },
         copper: c('--c-copper'),
+        viz: {
+          1: c('--c-viz-1'),
+          2: c('--c-viz-2'),
+          '1-ink': c('--c-viz-1-ink'),
+          '2-ink': c('--c-viz-2-ink'),
+        },
         signal: c('--c-signal'),
         btn: {
           DEFAULT: c('--c-btn'),

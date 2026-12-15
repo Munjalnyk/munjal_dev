@@ -647,52 +647,32 @@
   "solar-flow/appB1_nodeboard_3d.png": {
     "w": 620,
     "h": 413,
-    "widths": [
-      480,
-      620
-    ]
+    "widths": []
   },
   "solar-flow/appB1_nodeboard_layout.png": {
     "w": 837,
     "h": 654,
-    "widths": [
-      480,
-      837
-    ]
+    "widths": []
   },
   "solar-flow/appB1_nodeboard_schematic.png": {
     "w": 882,
     "h": 655,
-    "widths": [
-      480,
-      882
-    ]
+    "widths": []
   },
   "solar-flow/appB2_psu_3d.png": {
     "w": 593,
     "h": 591,
-    "widths": [
-      480,
-      593
-    ]
+    "widths": []
   },
   "solar-flow/appB2_psu_layout.png": {
     "w": 824,
     "h": 822,
-    "widths": [
-      480,
-      824
-    ]
+    "widths": []
   },
   "solar-flow/appB2_psu_schematic.png": {
     "w": 1659,
     "h": 387,
-    "widths": [
-      480,
-      960,
-      1600,
-      1659
-    ]
+    "widths": []
   },
   "solar-flow/fig01_system_overview.jpg": {
     "w": 1600,
@@ -805,10 +785,6 @@
   "solar-flow/fig14_web_dashboard.png": {
     "w": 1100,
     "h": 797,
-    "widths": [
-      480,
-      960,
-      1100
-    ]
+    "widths": []
   }
 }

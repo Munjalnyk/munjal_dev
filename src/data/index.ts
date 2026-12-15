@@ -361,7 +361,7 @@ export const projects: Project[] = [
     imageAlt:
       'Four green ESP32-S3 circuit boards wired together on a pegboard, with a blue four-channel relay module and a small colour display',
     video: { src: '/video/solarflow.mp4', poster: '/video/solarflow-poster.webp' },
-    // page: '/projects/solar-flow',  (switched on when its page is added)
+    page: '/projects/solar-flow',
     featured: true,
   },
   {
@@ -386,7 +386,7 @@ export const projects: Project[] = [
     imageAlt:
       'Two MATLAB plots of ten magnitude responses, low-pass before and band-pass after spatial differentiation',
     imageFit: 'contain',
-    // page: '/projects/cochlear-model',  (switched on when its page is added)
+    page: '/projects/cochlear-model',
   },
   {
     slug: 'ai-power-systems',

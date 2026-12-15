@@ -278,10 +278,10 @@ function StatusLine({ kind, what, state }: { kind: 'built' | 'designed' | 'progr
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span className="w-40 shrink-0 font-mono text-label uppercase text-ink sm:w-44">{what}</span>
-      <span className={`flex items-center gap-2 ${kind === 'built' ? 'text-signal' : 'text-gold'}`}>
-        {kind === 'built' && <span className="led" aria-hidden="true" />}
-        {kind === 'designed' && <span className="h-1.5 w-1.5 rotate-45 border border-current" aria-hidden="true" />}
-        {kind === 'progress' && <span className="h-1.5 w-1.5 animate-pulse bg-current" aria-hidden="true" />}
+      <span className={`flex min-w-0 items-start gap-2 ${kind === 'built' ? 'text-signal' : 'text-gold'}`}>
+        {kind === 'built' && <span className="led mt-[0.55em]" aria-hidden="true" />}
+        {kind === 'designed' && <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 border border-current" aria-hidden="true" />}
+        {kind === 'progress' && <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 animate-pulse bg-current" aria-hidden="true" />}
         <span className="text-ink-soft">{state}</span>
       </span>
     </li>
@@ -734,21 +734,21 @@ function Lessons() {
   )
 }
 
-/** 2.00 mΩ expected vs about 2.60 mΩ read, drawn to scale. */
+/** 2.00 mΩ fitted vs about 2.60 mΩ read, both bars drawn to the same scale. */
 function ShuntReading() {
   const rows = [
-    { label: 'Shunt', value: '2.00 mΩ', w: 2.0, tone: 'bg-ink-faint' },
-    { label: 'AFE read', value: '≈ 2.60 mΩ', w: 2.6, tone: 'bg-copper' },
+    { label: 'Shunt', value: '2.00 mΩ', w: 2.0, tone: 'bg-ink-faint/60' },
+    { label: 'AFE read', value: '≈ 2.60 mΩ', w: 2.6, tone: 'bg-viz-1' },
   ]
   return (
     <div className="mt-4 space-y-2" aria-hidden="true">
       {rows.map((r) => (
-        <div key={r.label} className="grid grid-cols-[4.5rem_minmax(0,1fr)_4.5rem] items-center gap-3 font-mono text-micro uppercase">
+        <div key={r.label} className="grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-3 font-mono text-micro uppercase">
           <span className="text-ink-faint">{r.label}</span>
-          <span className="h-2 bg-bg-elevated">
-            <span className={`block h-full ${r.tone}`} style={{ width: `${(r.w / 2.8) * 100}%` }} />
+          <span className="flex items-center gap-2">
+            <span className={`h-3 shrink-0 rounded-r-[4px] ${r.tone}`} style={{ width: `${(r.w / 2.6) * 72}%` }} />
+            <span className="whitespace-nowrap text-ink-soft">{r.value}</span>
           </span>
-          <span className="text-right text-ink-soft">{r.value}</span>
         </div>
       ))}
     </div>
@@ -925,10 +925,14 @@ function Calc({ label, formula, result, note }: { label: string; formula?: strin
 /** LEDs 5.1 A + 65 W USB 6.8 A + logic ≈ 12 A, inside the BMS 20 A rating — drawn to scale. */
 function CurrentBudget() {
   const seg = [
-    { label: 'LEDs', value: '5.1 A', a: 5.1, tone: 'bg-gold' },
-    { label: '65 W USB', value: '6.8 A', a: 6.8, tone: 'bg-copper' },
+    { label: 'LEDs', value: '5.1 A', a: 5.1, tone: 'bg-viz-1', ink: 'text-viz-1-ink' },
+    { label: '65 W USB', value: '6.8 A', a: 6.8, tone: 'bg-viz-2', ink: 'text-viz-2-ink' },
+    { label: 'Logic', value: '', a: 12 - 5.1 - 6.8, tone: 'bg-ink-faint', ink: '' },
   ]
   const pct = (a: number) => `${(a / 20) * 100}%`
+  /* every block gives up 2px on its right so the surface shows between blocks
+     and the 12 A line lands exactly on the end of the stack */
+  const block = (a: number) => ({ width: `calc(${pct(a)} - 2px)`, marginRight: 2, minWidth: 1 })
   return (
     <figure className="panel mt-4 p-5 sm:p-6">
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
@@ -937,26 +941,47 @@ function CurrentBudget() {
           ≈ 12 A <span className="text-ink-faint">of the BMS 20 A rating</span>
         </span>
       </figcaption>
-      <div className="relative mt-5" role="img" aria-label="Worst-case pack current: LEDs 5.1 A plus 65 W USB 6.8 A plus logic, about 12 A, inside the BMS 20 A rating">
-        <div className="flex h-7 border border-line bg-bg-elevated">
+      <div
+        className="relative mt-6"
+        role="img"
+        aria-label="Worst-case pack current: LEDs 5.1 A plus 65 W USB 6.8 A plus logic, about 12 A, inside the BMS 20 A rating"
+      >
+        <div className="flex h-6">
           {seg.map((s) => (
-            <span key={s.label} className={`h-full ${s.tone} border-r border-bg`} style={{ width: pct(s.a) }} />
+            <span
+              key={s.label}
+              title={s.value ? `${s.label}: ${s.value}` : s.label}
+              className={`flex h-full items-center justify-center overflow-hidden ${s.tone}`}
+              style={block(s.a)}
+            >
+              {s.value && <span className={`font-mono text-micro font-medium ${s.ink}`}>{s.value}</span>}
+            </span>
           ))}
-          <span className="h-full bg-ink-faint" style={{ width: pct(12 - 5.1 - 6.8) }} />
+          <span title="Headroom up to 20 A" className="h-full flex-1 rounded-r-[4px] bg-bg-elevated" />
         </div>
-        <div className="absolute -top-2 bottom-0 border-l border-dashed border-ink" style={{ left: pct(12) }} />
+        <span
+          className="pointer-events-none absolute -top-2 -bottom-2 border-l-[1.5px] border-dashed border-ink-soft"
+          style={{ left: `calc(${pct(12)} - 1px)` }}
+        />
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase text-ink-soft" aria-hidden="true">
+      <div className="relative mt-3 h-4 font-mono text-micro text-ink-faint" aria-hidden="true">
+        <span className="absolute left-0">0</span>
+        <span className="absolute -translate-x-1/2 text-ink-soft" style={{ left: pct(12) }}>
+          ≈ 12 A
+        </span>
+        <span className="absolute right-0">20 A</span>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase text-ink-soft" aria-hidden="true">
         {seg.map((s) => (
           <span key={s.label} className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 ${s.tone}`} />
-            {s.label} {s.value}
+            <span className={`h-2.5 w-2.5 rounded-[2px] ${s.tone}`} />
+            {s.label}
           </span>
         ))}
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 bg-ink-faint" /> Logic
+          <span className="h-2.5 w-2.5 rounded-[2px] bg-bg-elevated ring-1 ring-inset ring-line" />
+          Headroom
         </span>
-        <span className="ml-auto text-ink-faint">0 — 20 A</span>
       </div>
     </figure>
   )
