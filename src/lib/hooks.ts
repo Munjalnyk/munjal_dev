@@ -56,7 +56,11 @@ export function useActiveSection(ids: string[]) {
     if (!els.length) return
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(e.target.id)
+          // after a jump (e.g. back to the hero) the old section leaves the band with nothing replacing it
+          else setActive((cur) => (cur === e.target.id ? '' : cur))
+        }
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )

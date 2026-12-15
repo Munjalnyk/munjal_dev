@@ -28,7 +28,8 @@ type Part = {
   d: number
   lift: number
   text?: string[]
-  label?: { name: string; detail: string; leader?: number }
+  /** `quiet` labels stay hidden in the exploded view and only show on hover or tap */
+  label?: { name: string; detail: string; leader?: number; quiet?: boolean }
 }
 
 const PARTS: Part[] = [
@@ -40,12 +41,12 @@ const PARTS: Part[] = [
   {
     id: 'U2', kind: 'qfn', x: 104, y: 150, w: 70, h: 70, d: 7, lift: 1,
     text: ['STM32', 'QFN-48'],
-    label: { name: 'STM32 MCU', detail: 'Real-time co-processor', leader: 40 },
+    label: { name: 'STM32 MCU', detail: 'Real-time I/O', leader: 28 },
   },
   {
     id: 'U3', kind: 'ldo', x: 96, y: 46, w: 50, h: 36, d: 10, lift: 0.94,
     text: ['3V3'],
-    label: { name: 'LDO regulator', detail: '5 V → 3.3 V rail', leader: 44 },
+    label: { name: 'LDO regulator', detail: '5 V → 3.3 V rail', leader: 44, quiet: true },
   },
   {
     id: 'Y1', kind: 'xtal', x: 206, y: 100, w: 40, h: 24, d: 8, lift: 1.05,
@@ -53,14 +54,20 @@ const PARTS: Part[] = [
   },
   {
     id: 'J1', kind: 'usb', x: -8, y: 150, w: 62, h: 76, d: 22, lift: 0.9,
-    label: { name: 'USB-C', detail: '5 V in · data', leader: 40 },
+    label: { name: 'USB-C', detail: '5 V in · data', leader: 24 },
   },
   {
     id: 'P1', kind: 'header', x: 156, y: 296, w: 176, h: 24, d: 18, lift: 0.86,
     label: { name: 'GPIO header', detail: '8-pin · 2.54 mm', leader: 34 },
   },
-  { id: 'SW1', kind: 'sw', x: 404, y: 244, w: 44, h: 44, d: 12, lift: 1 },
-  { id: 'D1', kind: 'led', x: 481, y: 256, w: 10, h: 18, d: 6, lift: 1.1 },
+  {
+    id: 'SW1', kind: 'sw', x: 404, y: 244, w: 44, h: 44, d: 12, lift: 1,
+    label: { name: 'Boot button', detail: 'GPIO0 strap', leader: 40, quiet: true },
+  },
+  {
+    id: 'D1', kind: 'led', x: 481, y: 256, w: 10, h: 18, d: 6, lift: 1.1,
+    label: { name: 'Status LED', detail: '3V3 power good', leader: 40, quiet: true },
+  },
   { id: 'C1', kind: 'cap', x: 74, y: 104, w: 18, h: 10, d: 6, lift: 1.2 },
   { id: 'C2', kind: 'cap', x: 156, y: 104, w: 18, h: 10, d: 6, lift: 1.24 },
   { id: 'C3', kind: 'cap', x: 150, y: 126, w: 18, h: 10, d: 6, lift: 1.3 },
@@ -238,16 +245,17 @@ function PartView({ p, probed, onProbe }: { p: Part; probed: boolean; onProbe: (
         ))}
 
       {p.label && (
-        <div className="pcb-label" style={{ '--d': p.d, '--leader': `${p.label.leader ?? 46}px` } as CSSProperties}>
-          <div className="pcb-label-inner">
-            <div className="pcb-label-box">
-              <b>{p.id}</b>
-              {p.label.name}
-              <span>{p.label.detail}</span>
-            </div>
-            <div className="pcb-leader" />
-            <div className="pcb-anchor" />
+        <div
+          className={`pcb-label${p.label.quiet ? ' is-quiet' : ''}`}
+          style={{ '--d': p.d, '--leader': `${p.label.leader ?? 46}px` } as CSSProperties}
+        >
+          <div className="pcb-label-box">
+            <b>{p.id}</b>
+            {p.label.name}
+            <span>{p.label.detail}</span>
           </div>
+          <div className="pcb-leader" />
+          <div className="pcb-anchor" />
         </div>
       )}
     </div>
@@ -331,7 +339,7 @@ function MaskLayer({ uid }: { uid: string }) {
         </mask>
       </defs>
       <g mask={`url(#${id})`}>
-        <rect width={W} height={H} fill={MASK} fillOpacity="0.93" />
+        <rect width={W} height={H} fill={MASK} style={{ fillOpacity: 'max(0.42, calc(0.93 - var(--e, 0) * 0.55))' }} />
         <rect x="90" y="26" width="62" height="22" fill={MASK_TRACE} />
         {TRACES.map((t, i) => (
           <path key={i} d={t.d} fill="none" stroke={MASK_TRACE} strokeWidth={t.w + 0.6} strokeLinecap="round" strokeLinejoin="round" />
@@ -357,11 +365,11 @@ function MaskLayer({ uid }: { uid: string }) {
 }
 
 const SILK_LABELS: [string, number, number, ('start' | 'middle' | 'end')?][] = [
-  ['U1', 300, 50, 'start'],
+  ['U1', 300, 210, 'start'],
   ['U2', 104, 238, 'start'],
-  ['U3', 96, 40, 'start'],
+  ['U3', 90, 64, 'end'],
   ['Y1', 252, 116, 'start'],
-  ['J1', 8, 142, 'start'],
+  ['J1', 26, 246, 'middle'],
   ['P1', 150, 312, 'end'],
   ['SW1', 426, 300, 'middle'],
   ['D1', 500, 270, 'start'],
@@ -369,7 +377,7 @@ const SILK_LABELS: [string, number, number, ('start' | 'middle' | 'end')?][] = [
   ['C2', 165, 98, 'middle'],
   ['C3', 159, 122, 'middle'],
   ['C4', 104, 134, 'end'],
-  ['C5', 286, 112, 'start'],
+  ['C5', 266, 117, 'end'],
   ['R1', 82, 270, 'start'],
   ['R3', 500, 238, 'start'],
   ['R4', 368, 232, 'end'],
@@ -463,7 +471,7 @@ function BottomLayer({ uid }: { uid: string }) {
 const STACK = [
   { name: 'Silkscreen', detail: 'legend' },
   { name: 'Soldermask', detail: 'LPI green' },
-  { name: 'Top copper', detail: '1 oz · ENIG pads' },
+  { name: 'Top copper', detail: '1 oz · ENIG' },
   { name: 'FR-4 core', detail: '1.6 mm' },
   { name: 'Bottom copper', detail: 'GND pour' },
 ]
@@ -593,14 +601,14 @@ export default function PcbBoard({ progress }: { progress: MotionValue<number> }
       {/* Stack-up legend (appears as the board explodes) */}
       <m.ol
         style={{ opacity: stackOpacity }}
-        className="pointer-events-none absolute bottom-2 right-0 hidden w-48 border-l border-line-strong pl-4 lg:block"
+        className="pointer-events-none absolute bottom-0 right-0 hidden w-64 border-l border-line-strong pl-4 lg:block"
       >
         <li className="label mb-2 text-gold">Stack-up · 2 layer</li>
         {STACK.map((s, i) => (
-          <li key={s.name} className="flex items-baseline gap-3 py-1 font-mono text-micro uppercase text-ink-soft">
+          <li key={s.name} className="grid grid-cols-[1.75rem_1fr_auto] items-baseline gap-2 py-1 font-mono text-micro uppercase">
             <span className="text-ink-faint">L{i + 1}</span>
-            <span className="text-ink">{s.name}</span>
-            <span className="ml-auto text-ink-faint normal-case tracking-normal">{s.detail}</span>
+            <span className="whitespace-nowrap text-ink">{s.name}</span>
+            <span className="whitespace-nowrap text-ink-faint">{s.detail}</span>
           </li>
         ))}
       </m.ol>

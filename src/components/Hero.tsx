@@ -6,7 +6,6 @@ import { useMediaQuery, usePrefersReducedMotion, useZonedTime } from '@/lib/hook
 import { scrollToId } from '@/lib/site'
 import PcbBoard from './PcbBoard'
 
-
 const GLYPHS = '01<>/\\#=+*'
 
 /** Dot-matrix readout that scrambles into each role in turn. */
@@ -63,6 +62,7 @@ function RoleDisplay({ roles }: { roles: string[] }) {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
+  const reduced = usePrefersReducedMotion()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const desktopRef = useRef(isDesktop)
   desktopRef.current = isDesktop
@@ -89,7 +89,8 @@ export default function Hero() {
   })
 
   return (
-    <section id="top" ref={ref} className="relative lg:h-[195vh]" aria-label="Introduction">
+    // the extra height pins the hero while the board explodes; with reduced motion the board stays still, so no pin
+    <section id="top" ref={ref} className={`relative ${reduced ? '' : 'lg:h-[195vh]'}`} aria-label="Introduction">
       <div className="relative overflow-hidden lg:sticky lg:top-0 lg:h-screen lg:min-h-[660px]">
         {/* backdrop */}
         <div
@@ -146,10 +147,11 @@ export default function Hero() {
               <RoleDisplay roles={personalInfo.roles} />
             </m.div>
 
+            {/* largest text block above the fold: starts partly visible so it paints (and counts for LCP) right away */}
             <m.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0.35, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.55 }}
+              transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-soft text-pretty"
             >
               {personalInfo.bioShort}
@@ -199,17 +201,19 @@ export default function Hero() {
           </div>
         </div>
 
-        <m.button
-          type="button"
-          style={{ opacity: cueOpacity }}
-          onClick={() => window.scrollBy({ top: window.innerHeight * 0.7, behavior: 'smooth' })}
-          className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-micro uppercase text-ink-faint lg:flex"
-        >
-          Scroll to explode the board
-          <span className="relative block h-8 w-px overflow-hidden bg-line-strong">
-            <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.6s_ease-in-out_infinite] bg-gold" />
-          </span>
-        </m.button>
+        {!reduced && (
+          <m.button
+            type="button"
+            style={{ opacity: cueOpacity }}
+            onClick={() => window.scrollBy({ top: window.innerHeight * 0.7, behavior: 'smooth' })}
+            className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-micro uppercase text-ink-faint lg:flex"
+          >
+            Scroll to explode the board
+            <span className="relative block h-8 w-px overflow-hidden bg-line-strong">
+              <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.6s_ease-in-out_infinite] bg-gold" />
+            </span>
+          </m.button>
+        )}
       </div>
     </section>
   )

@@ -30,7 +30,8 @@ export default function Gallery() {
         />
       </div>
 
-      <div className="flex flex-col gap-4">
+      {/* z-35 lets the photo strip pass over the fixed section rail */}
+      <div className="relative z-[35] flex flex-col gap-4">
         {ROWS.map((row, r) => (
           <div key={r} className="overflow-hidden motion-reduce:overflow-x-auto">
             <ul

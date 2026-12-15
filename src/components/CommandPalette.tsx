@@ -76,12 +76,19 @@ function buildItems(close: () => void): Item[] {
 
 function score(item: Item, q: string) {
   if (!q) return 1
-  const hay = `${item.label} ${item.group} ${item.keywords ?? ''}`.toLowerCase()
-  if (item.label.toLowerCase().startsWith(q)) return 3
-  if (hay.includes(q)) return 2
-  // loose subsequence match
+  const label = item.label.toLowerCase()
+  const hay = `${label} ${item.group} ${item.keywords ?? ''}`.toLowerCase()
+  if (label.startsWith(q)) return 4
+  if (label.includes(q)) return 3
+  if (q.split(/\s+/).every((w) => hay.includes(w))) return 2
+  // acronym match on word initials, e.g. "ism" → IoT Smart Panel…
+  const initials = label
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .map((w) => w[0])
+    .join('')
   let i = 0
-  for (const ch of hay) if (ch === q[i]) i++
+  for (const ch of initials) if (ch === q[i]) i++
   return i === q.length ? 1 : 0
 }
 

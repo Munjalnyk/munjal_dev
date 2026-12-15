@@ -36,12 +36,22 @@ export default function Footer() {
         </div>
       </div>
 
-      <p
-        aria-hidden="true"
-        className="mt-16 select-none whitespace-nowrap text-center font-display text-[17.5vw] font-bold uppercase leading-[0.78] tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgb(var(--c-line-strong))]"
-      >
-        Munjal Nayak
-      </p>
+      {/* Outline wordmark: SVG + textLength so it always spans the page exactly */}
+      <div className="container-page mt-14">
+        <svg aria-hidden="true" viewBox="0 0 1000 118" className="block w-full select-none overflow-visible">
+          <text
+            x="0"
+            y="110"
+            textLength="1000"
+            lengthAdjust="spacingAndGlyphs"
+            className="fill-none stroke-line-strong font-display font-bold"
+            style={{ fontSize: 138, strokeWidth: 1 }}
+            vectorEffect="non-scaling-stroke"
+          >
+            MUNJAL NAYAK
+          </text>
+        </svg>
+      </div>
 
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-5 font-mono text-micro uppercase text-ink-faint sm:flex-row sm:items-center sm:justify-between">

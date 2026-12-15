@@ -1,7 +1,7 @@
 import { m, useInView } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { projects, type Project } from '@/data'
+import { personalInfo, projects, type Project } from '@/data'
 import { usePrefersReducedMotion } from '@/lib/hooks'
 import { projectHash } from '@/lib/site'
 import { useTilt } from '@/lib/useTilt'
@@ -179,11 +179,11 @@ function ProjectCard({ p }: { p: Project }) {
         <Meta p={p} />
         <h3 className="mt-4 font-display text-[1.6rem] font-semibold uppercase leading-[1.02] text-ink">{p.title}</h3>
         <p className="mt-2 leading-snug text-ink-soft">{p.tagline}</p>
-        <div className="mt-auto flex items-center justify-between pt-6">
-          <span className="flex flex-wrap gap-x-2 font-mono text-micro uppercase text-ink-faint">
-            {p.kind.slice(0, 3).join(' · ')}
+        <div className="mt-auto flex items-end justify-between gap-4 pt-6">
+          <span className="min-w-0 font-mono text-micro uppercase leading-relaxed text-ink-faint">
+            {p.kind.slice(0, 2).join(' · ')}
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-label uppercase text-gold">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-label uppercase text-gold">
             {p.docs?.length ? <FileText size={13} aria-label="Has documents" /> : null}
             Case study
             <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -191,6 +191,78 @@ function ProjectCard({ p }: { p: Project }) {
         </div>
       </div>
     </a>
+  )
+}
+
+/* Scope trace for the "next build" card: UART frames for 'M' and 'N'
+   (start bit, 8 data bits LSB first, stop bit), drawn twice so it can loop */
+const UART_BITS = [0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1]
+const BIT_W = 16
+const HI = 28
+const LO = 160
+const SCOPE_TRACE = (() => {
+  let d = `M0 ${HI}`
+  for (let period = 0; period < 2; period++) {
+    UART_BITS.forEach((b, i) => {
+      const x = (period * UART_BITS.length + i) * BIT_W
+      const y = b ? HI : LO
+      d += ` L${x} ${y} L${x + BIT_W} ${y}`
+    })
+  }
+  return d
+})()
+
+function NextBuildCard() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { margin: '120px 0px' })
+  return (
+    <div className="flex h-full flex-col border border-dashed border-line-strong bg-bg-card/40">
+      <div
+        ref={ref}
+        className="relative aspect-[16/10] overflow-hidden border-b border-dashed border-line-strong bg-[#050c09]"
+        aria-hidden="true"
+      >
+        {/* graticule: 8 × 5 divisions */}
+        <svg viewBox="0 0 320 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+          {[40, 80, 120, 160, 200, 240, 280].map((x) => (
+            <line key={x} x1={x} x2={x} y1="0" y2="200" className={x === 160 ? 'stroke-[#2b5a45]' : 'stroke-[#173528]'} vectorEffect="non-scaling-stroke" strokeDasharray={x === 160 ? undefined : '2 4'} />
+          ))}
+          {[40, 80, 120, 160].map((y) => (
+            <line key={y} x1="0" x2="320" y1={y} y2={y} className={y === 120 ? 'stroke-[#2b5a45]' : 'stroke-[#173528]'} vectorEffect="non-scaling-stroke" strokeDasharray={y === 120 ? undefined : '2 4'} />
+          ))}
+        </svg>
+        <div className={`scope-trace absolute inset-y-0 left-0 w-[200%] ${inView ? '' : '[animation-play-state:paused]'}`}>
+          <svg viewBox="0 0 640 200" preserveAspectRatio="none" className="h-full w-full overflow-visible">
+            <path d={SCOPE_TRACE} fill="none" className="stroke-[#78f0aa]" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <span className="absolute left-3 top-3 flex items-center gap-2 font-mono text-micro uppercase text-[#78f0aa]">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#78f0aa] shadow-[0_0_8px_#78f0aa]" />
+          Probing
+        </span>
+        <span className="absolute bottom-2.5 left-3 font-mono text-micro uppercase text-[#78f0aa]/70">CH1 · UART 115200 8N1</span>
+        <span className="absolute bottom-2.5 right-3 font-mono text-micro text-[#78f0aa]/70">20 µs/div</span>
+      </div>
+      <div className="flex flex-1 flex-col p-5 md:p-6">
+        <span className="label">
+          <span className="text-gold">B{String(projects.length + 1).padStart(2, '0')}</span> · Next build
+        </span>
+        <h3 className="mt-4 font-display text-[1.6rem] font-semibold uppercase leading-[1.02] text-ink-soft">
+          On the bench now
+          <span aria-hidden="true" className="ml-1 inline-block h-[0.8em] w-[0.45em] translate-y-[0.06em] animate-blink bg-gold" />
+        </h3>
+        <p className="mt-2 leading-snug text-ink-faint">The next build is still being probed. Its write-up lands here soon.</p>
+        <a
+          href={personalInfo.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-auto flex items-center gap-1.5 self-start pt-6 font-mono text-label uppercase text-gold"
+        >
+          Follow on GitHub
+          <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      </div>
+    </div>
   )
 }
 
@@ -261,13 +333,8 @@ export default function Projects() {
             </m.li>
           ))}
           {filter === 'All' && (
-            <li className="flex min-h-[220px] flex-col justify-between border border-dashed border-line-strong p-6">
-              <span className="label">B{String(projects.length + 1).padStart(2, '0')} · Next build</span>
-              <p className="font-display text-2xl font-semibold uppercase leading-tight text-ink-faint">
-                On the bench now
-                <span className="ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] animate-blink bg-gold" />
-              </p>
-              <span className="font-mono text-micro uppercase text-ink-faint">More projects coming soon</span>
+            <li>
+              <NextBuildCard />
             </li>
           )}
         </ul>

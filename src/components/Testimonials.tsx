@@ -62,16 +62,16 @@ export default function Testimonials() {
                     </AnimatePresence>
                   </blockquote>
 
-                  <figcaption className="mt-auto flex items-center justify-between gap-4 pt-8">
-                    <span className="flex items-center gap-3">
+                  <figcaption className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+                    <span className="flex min-w-0 flex-1 basis-56 items-center gap-3">
                       {t.image ? (
-                        <Img src={t.image} alt="" className="h-11 w-11 border border-line object-cover grayscale" sizes="44px" />
+                        <Img src={t.image} alt="" className="h-11 w-11 shrink-0 border border-line object-cover grayscale" sizes="44px" />
                       ) : (
-                        <span className="flex h-11 w-11 items-center justify-center border border-line-strong font-display font-semibold text-gold">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line-strong font-display font-semibold text-gold">
                           {initials(t.name)}
                         </span>
                       )}
-                      <span>
+                      <span className="min-w-0">
                         <span className="block font-semibold text-ink">{t.name}</span>
                         <span className="block font-mono text-micro uppercase text-ink-faint">
                           {t.role} · {t.company}

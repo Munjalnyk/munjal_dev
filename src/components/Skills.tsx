@@ -15,18 +15,40 @@ const ROWS: Row[] = skillCategories.flatMap((c) =>
   })),
 )
 
+function Highlight({ text, query }: { text: string; query: string }) {
+  const i = query ? text.toLowerCase().indexOf(query) : -1
+  if (i < 0) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark className="bg-gold/25 text-ink">{text.slice(i, i + query.length)}</mark>
+      {text.slice(i + query.length)}
+    </>
+  )
+}
+
 export default function Skills() {
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState<string | null>(null)
+  const q = query.trim().toLowerCase()
 
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    return ROWS.filter(
-      (r) =>
-        (!group || r.category === group) &&
-        (!q || r.skill.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.ref.toLowerCase().includes(q)),
-    )
-  }, [query, group])
+  const groups = useMemo(
+    () =>
+      skillCategories
+        .filter((c) => !group || c.category === group)
+        .map((c) => ({
+          code: c.code,
+          category: c.category,
+          rows: ROWS.filter(
+            (r) =>
+              r.category === c.category &&
+              (!q || r.skill.toLowerCase().includes(q) || r.category.toLowerCase().includes(q) || r.ref.toLowerCase().includes(q)),
+          ),
+        }))
+        .filter((c) => c.rows.length > 0),
+    [q, group],
+  )
+  const shown = groups.reduce((n, g) => n + g.rows.length, 0)
 
   return (
     <section id="skills" className="relative py-section">
@@ -46,7 +68,7 @@ export default function Skills() {
           }
         />
 
-        <div className="grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+        <div className="grid gap-8 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
           <Reveal>
             <div className="lg:sticky lg:top-28">
               <label className="relative block">
@@ -71,7 +93,7 @@ export default function Skills() {
                 )}
               </label>
 
-              <ul className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:gap-0 lg:border-t lg:border-line">
+              <ul className="mt-4 hidden flex-wrap gap-2 md:flex lg:flex-col lg:gap-0 lg:border-t lg:border-line">
                 {[null, ...skillCategories.map((c) => c.category)].map((cat) => {
                   const active = group === cat
                   const count = cat ? ROWS.filter((r) => r.category === cat).length : ROWS.length
@@ -83,9 +105,7 @@ export default function Skills() {
                         onClick={() => setGroup(cat)}
                         aria-pressed={active}
                         className={`flex w-full items-center gap-3 border px-3 py-2 text-left font-mono text-micro uppercase transition-colors lg:border-x-0 lg:border-t-0 lg:px-1 lg:py-3 ${
-                          active
-                            ? 'border-gold text-ink lg:border-b-line'
-                            : 'border-line text-ink-faint hover:text-ink'
+                          active ? 'border-gold text-ink lg:border-b-line' : 'border-line text-ink-faint hover:text-ink'
                         }`}
                       >
                         <span className={`w-8 ${active ? 'text-gold' : ''}`}>{code}</span>
@@ -100,36 +120,44 @@ export default function Skills() {
                   )
                 })}
               </ul>
+              <p className="mt-4 font-mono text-micro uppercase text-ink-faint" aria-live="polite">
+                Showing {shown} of {ROWS.length}
+              </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.05}>
-            <div className="border border-line bg-bg-card">
-              <div className="grid grid-cols-[4.5rem_1fr] gap-4 border-b border-line-strong px-4 py-3 font-mono text-micro uppercase text-ink-faint sm:grid-cols-[5rem_1fr_12rem_3rem]">
-                <span>Ref</span>
-                <span>Description</span>
-                <span className="hidden sm:block">Group</span>
-                <span className="hidden text-right sm:block">Qty</span>
-              </div>
-              <ul className="max-h-[38rem] overflow-y-auto">
-                {rows.map((r) => (
-                  <li
-                    key={r.ref}
-                    className="group grid grid-cols-[4.5rem_1fr] items-center gap-4 border-b border-line px-4 py-3 transition-colors last:border-b-0 hover:bg-bg-elevated/60 sm:grid-cols-[5rem_1fr_12rem_3rem]"
-                  >
-                    <span className="font-mono text-label text-gold">{r.ref}</span>
-                    <span className="text-[15px] text-ink">{r.skill}</span>
-                    <span className="hidden font-mono text-micro uppercase text-ink-faint sm:block">{r.category}</span>
-                    <span className="hidden text-right font-mono text-micro text-ink-faint sm:block">1</span>
-                  </li>
+            {groups.length > 0 ? (
+              <div className="grid gap-4 md:grid-cols-2">
+                {groups.map((g) => (
+                  <div key={g.code} className="border border-line bg-bg-card">
+                    <h3 className="flex items-center gap-3 border-b border-line-strong px-4 py-3 font-mono text-micro uppercase">
+                      <span className="w-9 text-gold">{g.code}</span>
+                      <span className="flex-1 text-ink">{g.category}</span>
+                      <span className="text-ink-faint">{String(g.rows.length).padStart(2, '0')} pcs</span>
+                    </h3>
+                    {/* tags on phones, BOM rows from sm up */}
+                    <ul className="flex flex-wrap gap-1.5 p-3 sm:block sm:p-0">
+                      {g.rows.map((r) => (
+                        <li
+                          key={r.ref}
+                          className="border border-line px-2 py-1 text-[13px] text-ink transition-colors sm:grid sm:grid-cols-[3.25rem_1fr] sm:items-baseline sm:gap-3 sm:border-0 sm:border-b sm:px-4 sm:py-2.5 sm:text-[15px] sm:last:border-b-0 sm:hover:bg-bg-elevated/60"
+                        >
+                          <span className="hidden font-mono text-label text-gold sm:inline">{r.ref}</span>
+                          <span>
+                            <Highlight text={r.skill} query={q} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-                {rows.length === 0 && (
-                  <li className="px-4 py-10 text-center font-mono text-label uppercase text-ink-faint">
-                    No matching parts — try another search
-                  </li>
-                )}
-              </ul>
-            </div>
+              </div>
+            ) : (
+              <p className="border border-dashed border-line-strong px-4 py-12 text-center font-mono text-label uppercase text-ink-faint">
+                No matching parts — try another search
+              </p>
+            )}
           </Reveal>
         </div>
       </div>
