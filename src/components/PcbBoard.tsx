@@ -171,9 +171,9 @@ const BOTTOM_TRACES = [
 
 const COPPER = '#c8783f'
 const GOLD = '#e2b65c'
-const MASK = '#0e4d36'
-const MASK_TRACE = '#1c7353'
-const SILK = '#eef3ef'
+const MASK = '#161615'
+const MASK_TRACE = '#2b2a26'
+const SILK = '#f2f0ea'
 
 function Box({ w, h, d, children }: { w: number; h: number; d: number; children?: ReactNode }) {
   return (
@@ -296,18 +296,18 @@ function CopperLayer() {
         ),
       )}
       {HEADER_PADS.map(([cx, cy], i) => (
-        <circle key={`h${i}`} cx={cx} cy={cy} r="3" fill="#07100d" />
+        <circle key={`h${i}`} cx={cx} cy={cy} r="3" fill="#0a0a09" />
       ))}
       {VIAS.map(([cx, cy], i) => (
         <g key={i}>
           <circle cx={cx} cy={cy} r="4" fill={GOLD} />
-          <circle cx={cx} cy={cy} r="1.6" fill="#07100d" />
+          <circle cx={cx} cy={cy} r="1.6" fill="#0a0a09" />
         </g>
       ))}
       {HOLES.map(([cx, cy], i) => (
         <g key={i}>
           <circle cx={cx} cy={cy} r="10" fill={GOLD} />
-          <circle cx={cx} cy={cy} r="5.5" fill="#07100d" />
+          <circle cx={cx} cy={cy} r="5.5" fill="#0a0a09" />
         </g>
       ))}
       {FIDUCIALS.map(([cx, cy], i) => (
@@ -322,6 +322,12 @@ function MaskLayer({ uid }: { uid: string }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
       <defs>
+        <linearGradient id={`${id}-sheen`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.07" />
+          <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.8" stopColor="#fff" stopOpacity="0.035" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
         <mask id={id}>
           <rect width={W} height={H} fill="#fff" />
           {PADS.map(([x, y, w, h], i) => (
@@ -340,6 +346,7 @@ function MaskLayer({ uid }: { uid: string }) {
       </defs>
       <g mask={`url(#${id})`}>
         <rect width={W} height={H} fill={MASK} style={{ fillOpacity: 'max(0.42, calc(0.93 - var(--e, 0) * 0.55))' }} />
+        <rect width={W} height={H} fill={`url(#${id}-sheen)`} />
         <rect x="90" y="26" width="62" height="22" fill={MASK_TRACE} />
         {TRACES.map((t, i) => (
           <path key={i} d={t.d} fill="none" stroke={MASK_TRACE} strokeWidth={t.w + 0.6} strokeLinecap="round" strokeLinejoin="round" />
@@ -470,7 +477,7 @@ function BottomLayer({ uid }: { uid: string }) {
 
 const STACK = [
   { name: 'Silkscreen', detail: 'legend' },
-  { name: 'Soldermask', detail: 'LPI green' },
+  { name: 'Soldermask', detail: 'Matte black' },
   { name: 'Top copper', detail: '1 oz · ENIG' },
   { name: 'FR-4 core', detail: '1.6 mm' },
   { name: 'Bottom copper', detail: 'GND pour' },
@@ -603,7 +610,7 @@ export default function PcbBoard({ progress }: { progress: MotionValue<number> }
         style={{ opacity: stackOpacity }}
         className="pointer-events-none absolute bottom-0 right-0 hidden w-64 border-l border-line-strong pl-4 lg:block"
       >
-        <li className="label mb-2 text-gold">Stack-up · 2 layer</li>
+        <li className="label mb-2 text-accent">Stack-up · 2 layer</li>
         {STACK.map((s, i) => (
           <li key={s.name} className="grid grid-cols-[1.75rem_1fr_auto] items-baseline gap-2 py-1 font-mono text-micro uppercase">
             <span className="text-ink-faint">L{i + 1}</span>

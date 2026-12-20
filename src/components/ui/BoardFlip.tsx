@@ -29,7 +29,7 @@ export default function BoardFlip({ front, back, frontAlt, backAlt, sizes, prior
       <div className={`relative bg-black ${dims ? 'pb-4 pl-4 pr-11 pt-11 sm:pr-12 sm:pt-12' : ''}`}>
         <div className="relative">
           {dims && (
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[10px] tracking-[0.08em] text-[#e2b65c]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 font-mono text-[10px] tracking-[0.08em] text-[#ff7a50]">
               {/* width, above the board */}
               <div className="absolute -top-7 flex items-center" style={{ left: `${l}%`, right: `${r}%` }}>
                 <span className="h-3 w-px bg-current" />
@@ -62,7 +62,7 @@ export default function BoardFlip({ front, back, frontAlt, backAlt, sizes, prior
         </div>
       </div>
 
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#21402f] bg-black px-4 py-3 font-mono text-micro uppercase text-white/60">
+      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[#2c2c29] bg-black px-4 py-3 font-mono text-micro uppercase text-white/60">
         <span>KiCad 3D render · {flipped ? 'Bottom' : 'Top'} side</span>
         <span className="flex border border-white/15 p-0.5" role="group" aria-label="Board side">
           {(['Top', 'Bottom'] as const).map((side) => {
@@ -73,7 +73,7 @@ export default function BoardFlip({ front, back, frontAlt, backAlt, sizes, prior
                 type="button"
                 aria-pressed={on}
                 onClick={() => setFlipped(side === 'Bottom')}
-                className={`px-2.5 py-1 transition-colors ${on ? 'bg-[#e2b65c] text-[#091410]' : 'text-white/70 hover:text-white'}`}
+                className={`px-2.5 py-1 transition-colors ${on ? 'bg-[#ff5722] text-[#111110]' : 'text-white/70 hover:text-white'}`}
               >
                 {side}
               </button>

@@ -21,7 +21,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, i)}
-      <mark className="bg-gold/25 text-ink">{text.slice(i, i + query.length)}</mark>
+      <mark className="bg-accent/25 text-ink">{text.slice(i, i + query.length)}</mark>
       {text.slice(i + query.length)}
     </>
   )
@@ -58,7 +58,7 @@ export default function Skills() {
           kicker="Bill of materials"
           title={
             <>
-              What goes into <span className="text-gold">every build</span>
+              What goes into <span className="text-accent">every build</span>
             </>
           }
           aside={
@@ -79,7 +79,7 @@ export default function Skills() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search parts…"
-                  className="w-full border border-line bg-bg-card py-3 pl-9 pr-9 font-mono text-label text-ink placeholder:text-ink-faint focus:border-gold focus:outline-none"
+                  className="w-full border border-line bg-bg-card py-3 pl-9 pr-9 font-mono text-label text-ink placeholder:text-ink-faint focus:border-accent focus:outline-none"
                 />
                 {query && (
                   <button
@@ -105,15 +105,15 @@ export default function Skills() {
                         onClick={() => setGroup(cat)}
                         aria-pressed={active}
                         className={`flex w-full items-center gap-3 border px-3 py-2 text-left font-mono text-micro uppercase transition-colors lg:border-x-0 lg:border-t-0 lg:px-1 lg:py-3 ${
-                          active ? 'border-gold text-ink lg:border-b-line' : 'border-line text-ink-faint hover:text-ink'
+                          active ? 'border-accent text-ink lg:border-b-line' : 'border-line text-ink-faint hover:text-ink'
                         }`}
                       >
-                        <span className={`w-8 ${active ? 'text-gold' : ''}`}>{code}</span>
+                        <span className={`w-8 ${active ? 'text-accent' : ''}`}>{code}</span>
                         <span className="flex-1">{cat ?? 'All groups'}</span>
                         <span className="hidden lg:inline">{String(count).padStart(2, '0')}</span>
                         <span
                           aria-hidden="true"
-                          className={`hidden h-1.5 w-1.5 lg:block ${active ? 'bg-gold shadow-[0_0_8px_rgb(var(--c-gold))]' : 'bg-line-strong'}`}
+                          className={`hidden h-1.5 w-1.5 lg:block ${active ? 'bg-accent shadow-[0_0_8px_rgb(var(--c-accent))]' : 'bg-line-strong'}`}
                         />
                       </button>
                     </li>
@@ -132,7 +132,7 @@ export default function Skills() {
                 {groups.map((g) => (
                   <div key={g.code} className="border border-line bg-bg-card">
                     <h3 className="flex items-center gap-3 border-b border-line-strong px-4 py-3 font-mono text-micro uppercase">
-                      <span className="w-9 text-gold">{g.code}</span>
+                      <span className="w-9 text-accent">{g.code}</span>
                       <span className="flex-1 text-ink">{g.category}</span>
                       <span className="text-ink-faint">{String(g.rows.length).padStart(2, '0')} pcs</span>
                     </h3>
@@ -143,7 +143,7 @@ export default function Skills() {
                           key={r.ref}
                           className="border border-line px-2 py-1 text-[13px] text-ink transition-colors sm:grid sm:grid-cols-[3.25rem_1fr] sm:items-baseline sm:gap-3 sm:border-0 sm:border-b sm:px-4 sm:py-2.5 sm:text-[15px] sm:last:border-b-0 sm:hover:bg-bg-elevated/60"
                         >
-                          <span className="hidden font-mono text-label text-gold sm:inline">{r.ref}</span>
+                          <span className="hidden font-mono text-label text-accent sm:inline">{r.ref}</span>
                           <span>
                             <Highlight text={r.skill} query={q} />
                           </span>

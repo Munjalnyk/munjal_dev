@@ -166,20 +166,20 @@ export default function SolarflowSim() {
   return (
     <div ref={rootRef} className="grid gap-6 lg:grid-cols-[minmax(0,300px)_1fr]">
       {/* device screen */}
-      <div className="flex flex-col border border-[#21402f] bg-[#050c09] p-4 font-mono text-[11px] uppercase text-[#cfe9db] shadow-[inset_0_0_40px_rgb(0_0_0/0.7)]">
-        <div className="flex items-center justify-between border-b border-[#1d3428] pb-2 text-[10px] tracking-[0.12em]">
+      <div className="flex flex-col border border-[#2c2c29] bg-[#0b0b0a] p-4 font-mono text-[11px] uppercase text-[#e6e3da] shadow-[inset_0_0_40px_rgb(0_0_0/0.7)]">
+        <div className="flex items-center justify-between border-b border-[#262623] pb-2 text-[10px] tracking-[0.12em]">
           <span>
-            Solar Flow <span className="text-[#8dffbf]">(toy)</span>
+            Solar Flow <span className="text-[#ff7a50]">(toy)</span>
           </span>
-          <span className="font-dot text-sm font-bold text-[#f0cc80]">{fmtHour(t)}</span>
+          <span className="font-dot text-sm font-bold text-[#ff7a50]">{fmtHour(t)}</span>
         </div>
         <dl className="mt-3 space-y-2">
-          <Row k="PV" v={`${fmtW(pv)} W`} color="#f0cc80" />
-          <Row k="LOAD" v={`${fmtW(load)} W`} color="#cfe9db" />
+          <Row k="PV" v={`${fmtW(pv)} W`} color="#ff7a50" />
+          <Row k="LOAD" v={`${fmtW(load)} W`} color="#e6e3da" />
           <Row
             k="NET"
             v={`${net >= 0 ? '▶ +' : '◀ '}${fmtW(net)} W`}
-            color={net >= 0 ? '#8dffbf' : '#ff8a6a'}
+            color={net >= 0 ? '#78f0aa' : '#5ea8ff'}
             note={net >= 0 ? 'export' : 'import'}
           />
         </dl>
@@ -197,10 +197,10 @@ export default function SolarflowSim() {
                 title={`${APPLIANCES.find((a) => a.id === id)!.name} — click to ${isEnabled ? 'remove from' : 'add to'} today's plan`}
                 className={`flex flex-col items-center gap-1 border px-1 py-2 text-[9px] tracking-[0.1em] transition-colors ${
                   !isEnabled
-                    ? 'border-dashed border-[#1d3428] text-[#3d5a4b]'
+                    ? 'border-dashed border-[#2c2c29] text-[#55534d]'
                     : isOn
-                      ? 'border-[#8dffbf] bg-[#8dffbf]/15 text-[#8dffbf] shadow-[0_0_12px_rgb(141_255_191/0.25)]'
-                      : 'border-[#2a4a3a] text-[#7f9c8d]'
+                      ? 'border-[#ff7a50] bg-[#ff5722]/15 text-[#ff7a50] shadow-[0_0_12px_rgb(255_87_34/0.3)]'
+                      : 'border-[#3a3a36] text-[#8c8a80]'
                 }`}
               >
                 <Icon size={16} strokeWidth={1.6} />
@@ -210,9 +210,9 @@ export default function SolarflowSim() {
           })}
         </div>
 
-        <div className="flex items-baseline justify-between border-t border-[#1d3428] pt-3 text-[10px] tracking-[0.12em]">
+        <div className="flex items-baseline justify-between border-t border-[#262623] pt-3 text-[10px] tracking-[0.12em]">
           <span>Mode</span>
-          <span className="text-[#f0cc80]">{mode === 'smart' ? 'Solar-aware' : 'Fixed timers'}</span>
+          <span className="text-[#ff7a50]">{mode === 'smart' ? 'Solar-aware' : 'Fixed timers'}</span>
         </div>
       </div>
 
@@ -227,7 +227,7 @@ export default function SolarflowSim() {
                 onClick={() => setMode(md)}
                 aria-pressed={mode === md}
                 className={`px-3 py-1.5 font-mono text-micro uppercase transition-colors ${
-                  mode === md ? 'bg-gold text-[#091410]' : 'text-ink-faint hover:text-ink'
+                  mode === md ? 'bg-btn text-btn-ink' : 'text-ink-faint hover:text-ink'
                 }`}
               >
                 {md === 'smart' ? 'Solar-aware' : 'Fixed timers'}
@@ -238,7 +238,7 @@ export default function SolarflowSim() {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="flex h-8 items-center gap-2 border border-line px-3 font-mono text-micro uppercase text-ink-soft hover:border-gold hover:text-ink"
+              className="flex h-8 items-center gap-2 border border-line px-3 font-mono text-micro uppercase text-ink-soft hover:border-accent hover:text-ink"
               aria-label={playing ? 'Pause simulation' : 'Play simulation'}
             >
               {playing ? <Pause size={12} /> : <Play size={12} />}
@@ -251,7 +251,7 @@ export default function SolarflowSim() {
                 setMode('smart')
                 setT(6)
               }}
-              className="flex h-8 w-8 items-center justify-center border border-line text-ink-soft hover:border-gold hover:text-ink"
+              className="flex h-8 w-8 items-center justify-center border border-line text-ink-soft hover:border-accent hover:text-ink"
               aria-label="Reset simulation"
             >
               <RotateCcw size={12} />
@@ -333,7 +333,7 @@ export default function SolarflowSim() {
               setPlaying(false)
               setT(Number(e.target.value))
             }}
-            className="mt-3 w-full accent-gold"
+            className="mt-3 w-full accent-accent"
           />
         </div>
 
@@ -365,9 +365,9 @@ export default function SolarflowSim() {
 function Row({ k, v, color, note }: { k: string; v: string; color: string; note?: string }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
-      <dt className="tracking-[0.12em] text-[#7f9c8d]">
+      <dt className="tracking-[0.12em] text-[#8c8a80]">
         {k}
-        {note && <span className="ml-2 text-[9px] text-[#4f6e5e]">{note}</span>}
+        {note && <span className="ml-2 text-[9px] text-[#6b6962]">{note}</span>}
       </dt>
       <dd className="font-dot text-xl font-bold tabular-nums" style={{ color }}>
         {v}

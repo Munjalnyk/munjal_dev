@@ -12,7 +12,7 @@ export default function Credentials() {
           kicker="Credentials"
           title={
             <>
-              Certified, published, <span className="text-gold">licensed</span>
+              Certified, published, <span className="text-accent">licensed</span>
             </>
           }
           aside={<p className="font-mono text-label uppercase text-ink-faint">{certifications.length} certificates · {publications.length} papers</p>}
@@ -21,19 +21,19 @@ export default function Credentials() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h3 className="label mb-5 flex items-center gap-2 text-ink-soft">
-              <BadgeCheck size={14} className="text-gold" /> Certifications
+              <BadgeCheck size={14} className="text-accent" /> Certifications
             </h3>
             <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
               {certifications.map((c, i) => {
                 const body = (
                   <>
                     <span className="flex items-center justify-between">
-                      <span className="font-mono text-micro uppercase text-gold">{c.issuer}</span>
+                      <span className="font-mono text-micro uppercase text-accent">{c.issuer}</span>
                       <span className="font-mono text-micro text-ink-faint">C{String(i + 1).padStart(2, '0')}</span>
                     </span>
                     <span className="mt-3 block font-medium leading-snug text-ink">{c.name}</span>
                     {c.href ? (
-                      <span className="mt-4 inline-flex items-center gap-1 font-mono text-micro uppercase text-ink-faint transition-colors group-hover:text-gold">
+                      <span className="mt-4 inline-flex items-center gap-1 font-mono text-micro uppercase text-ink-faint transition-colors group-hover:text-accent">
                         Verify <ArrowUpRight size={12} />
                       </span>
                     ) : (
@@ -65,13 +65,13 @@ export default function Credentials() {
           <div className="flex flex-col gap-14 lg:col-span-5">
             <div>
               <h3 className="label mb-5 flex items-center gap-2 text-ink-soft">
-                <BookOpen size={14} className="text-gold" /> Publications
+                <BookOpen size={14} className="text-accent" /> Publications
               </h3>
               <ol className="space-y-4">
                 {publications.map((p, i) => (
                   <Reveal as="li" key={p.title} delay={i * 0.05} className="panel p-6">
                     <div className="flex items-center justify-between font-mono text-micro uppercase">
-                      <span className="text-gold">[{i + 1}]</span>
+                      <span className="text-accent">[{i + 1}]</span>
                       <span className="text-ink-faint">{p.year}</span>
                     </div>
                     <p className="mt-3 font-display text-lg font-medium leading-snug text-ink">&ldquo;{p.title}&rdquo;</p>

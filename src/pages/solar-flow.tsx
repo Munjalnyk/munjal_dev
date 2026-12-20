@@ -270,7 +270,7 @@ function Metrics() {
           note: (
             <>
               At 30 c/kWh buy, 5 c/kWh feed-in. Needs normalising before it’s quoted commercially (
-              <a href="#limitations" className="underline decoration-line-strong underline-offset-2 hover:text-gold">
+              <a href="#limitations" className="underline decoration-line-strong underline-offset-2 hover:text-accent">
                 why
               </a>
               ).
@@ -407,12 +407,12 @@ function ToyModel() {
     <div className="mt-12 border border-dashed border-line-strong p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-[60ch]">
-          <p className="label text-micro text-gold">Toy model · runs in your browser</p>
+          <p className="label text-micro text-accent">Toy model · runs in your browser</p>
           <p className="mt-2 text-[15px] leading-relaxed text-ink-soft text-pretty">
             A made-up sunny day with four appliances, to show the timing idea. It uses a simple start rule, not the real
             controller’s need models, forecast and hysteresis, and nothing in it is a measured result. The measured numbers
             are under{' '}
-            <a href="#results" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-gold">
+            <a href="#results" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-accent">
               Results
             </a>
             .
@@ -464,7 +464,7 @@ const DIFFERENT: { title: string; text: ReactNode }[] = [
       <>
         Appliance sense inputs are pulled <strong>down</strong>, so a disconnected wire reads “appliance off”. The controller
         may under-commit, but it can never invent a phantom load. (This was a real bug found on the bench —{' '}
-        <a href="#story-2" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-gold">
+        <a href="#story-2" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-accent">
           see below
         </a>
         .)
@@ -512,10 +512,10 @@ function Different() {
           <li key={d.title} className="group relative bg-bg p-5 sm:p-6">
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100"
+              className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
             />
             <div className="flex items-start gap-4">
-              <span className="font-dot text-[2.2rem] font-bold leading-[0.8] text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-dot text-[2.2rem] font-bold leading-[0.8] text-accent">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="pt-0.5 font-display text-[1.05rem] font-semibold uppercase leading-tight tracking-[0.03em] text-ink">
                 {d.title}
               </h3>
@@ -634,7 +634,7 @@ function Built() {
 function NodeName({ id, name }: { id: string; name: string }) {
   return (
     <span className="flex flex-col">
-      <span className="font-mono text-[13px] text-gold">{id}</span>
+      <span className="font-mono text-[13px] text-accent">{id}</span>
       <span className="text-ink">{name}</span>
     </span>
   )
@@ -648,18 +648,18 @@ function ControlLoop() {
       <div className="relative pl-10 sm:pl-12">
         {/* loop-back path from step 7 to step 1 */}
         <div aria-hidden="true" className="absolute bottom-[23px] left-1 top-[29px] w-7 sm:w-9">
-          <span className="absolute inset-x-0 top-0 h-px bg-gold/60" />
-          <span className="absolute inset-x-0 bottom-0 h-px bg-gold/60" />
+          <span className="absolute inset-x-0 top-0 h-px bg-accent/60" />
+          <span className="absolute inset-x-0 bottom-0 h-px bg-accent/60" />
           <span className="flow-down absolute inset-y-0 left-0 w-[2px] opacity-80 [animation-direction:reverse]" />
-          <span className="absolute -right-[7px] -top-[5px] h-0 w-0 border-y-[5.5px] border-l-[8px] border-y-transparent border-l-gold" />
-          <span className="absolute left-px top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap bg-bg px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-gold">
+          <span className="absolute -right-[7px] -top-[5px] h-0 w-0 border-y-[5.5px] border-l-[8px] border-y-transparent border-l-accent" />
+          <span className="absolute left-px top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 whitespace-nowrap bg-bg px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-accent">
             every 500 ms
           </span>
         </div>
         <ol className="space-y-px border border-line bg-line">
           {LOOP.map((step, i) => (
             <li key={i} className="flex gap-4 bg-bg px-4 py-3.5 sm:px-5">
-              <span className="mt-[3px] flex h-6 w-6 shrink-0 items-center justify-center border border-gold/60 font-mono text-[11px] text-gold">
+              <span className="mt-[3px] flex h-6 w-6 shrink-0 items-center justify-center border border-accent/60 font-mono text-[11px] text-accent">
                 {i + 1}
               </span>
               <p className="text-[15px] leading-relaxed text-ink-soft text-pretty [&_strong]:font-semibold [&_strong]:text-ink">{step}</p>
@@ -734,7 +734,7 @@ function Results() {
             'Rail voltage at no load',
             <>
               3.45 V (designed 3.307 V) —{' '}
-              <a href="#story-1" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-gold">
+              <a href="#story-1" className="text-ink underline decoration-line-strong underline-offset-2 hover:text-accent">
                 why
               </a>
             </>,
@@ -808,7 +808,7 @@ function Stories() {
             <p>Then I did the arithmetic. The divider is R5 = 43 kΩ, R6 = 9.53 kΩ with a 0.6 V reference:</p>
           </Prose>
           <p className="my-6 max-w-[68ch] overflow-x-auto whitespace-nowrap border border-line bg-bg-subtle px-5 py-4 font-mono text-[15px] text-ink">
-            V<sub>OUT</sub> = 0.6 × (1 + 43000/9530) = <span className="text-gold">3.307 V</span>
+            V<sub>OUT</sub> = 0.6 × (1 + 43000/9530) = <span className="text-accent">3.307 V</span>
           </p>
           <Prose>
             <p>
@@ -912,7 +912,7 @@ function Story({ n, title, hook, children }: { n: number; title: string; hook: s
   return (
     <article id={id} aria-labelledby={`${id}-title`} className="scroll-mt-28">
       <header className="mb-8 grid gap-x-6 gap-y-3 sm:grid-cols-[auto_minmax(0,1fr)]">
-        <span className="font-dot text-[3.2rem] font-bold leading-[0.8] text-gold sm:text-[4rem]" aria-hidden="true">
+        <span className="font-dot text-[3.2rem] font-bold leading-[0.8] text-accent sm:text-[4rem]" aria-hidden="true">
           {String(n).padStart(2, '0')}
         </span>
         <div>
@@ -920,7 +920,7 @@ function Story({ n, title, hook, children }: { n: number; title: string; hook: s
           <h3 id={`${id}-title`} className="mt-1.5 font-display text-[clamp(1.35rem,2.4vw,1.8rem)] font-semibold uppercase leading-tight text-ink">
             {title}
           </h3>
-          <p className="mt-4 max-w-[56ch] border-l-2 border-gold pl-4 text-lg leading-relaxed text-ink text-pretty">{hook}</p>
+          <p className="mt-4 max-w-[56ch] border-l-2 border-accent pl-4 text-lg leading-relaxed text-ink text-pretty">{hook}</p>
         </div>
       </header>
       {children}
@@ -1008,7 +1008,7 @@ function PullCompare() {
     {
       key: 'up',
       when: 'Before · pull-up',
-      chip: { text: 'Fails dangerous', tone: 'border-copper/60 text-copper' },
+      chip: { text: 'Fails dangerous', tone: 'border-danger/60 text-danger' },
       reads: '“appliance running”',
       result: 'A phantom load: computed surplus drops and real loads stop being switched. No error, no fault flag.',
     },
@@ -1054,7 +1054,7 @@ function PullSketch({ up }: { up: boolean }) {
       <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         {/* sense wire, broken */}
         <path d="M18 62 H58" />
-        <path d="M52 55 L60 69 M60 55 L52 69" className="text-copper" stroke="currentColor" />
+        <path d="M52 55 L60 69 M60 55 L52 69" className="text-danger" stroke="currentColor" />
         <path d="M70 62 H120" />
         {/* to the GPIO */}
         <path d="M120 62 H184" />
@@ -1148,7 +1148,7 @@ function Contribution() {
     >
       <div className="grid gap-px border border-line bg-line lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="bg-bg p-5 sm:p-6">
-          <p className="label mb-4 text-micro text-gold">Mine · Munjal Nayak</p>
+          <p className="label mb-4 text-micro text-accent">Mine · Munjal Nayak</p>
           <Bullets
             items={[
               <>

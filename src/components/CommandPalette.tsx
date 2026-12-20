@@ -152,7 +152,7 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
 
   return (
     <m.div
-      className="fixed inset-0 z-[130] flex items-start justify-center bg-[#020604]/60 px-4 pt-[12vh] backdrop-blur-sm"
+      className="fixed inset-0 z-[130] flex items-start justify-center bg-[#0b0b0a]/60 px-4 pt-[12vh] backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -172,7 +172,7 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
         onKeyDown={onKeyDown}
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
-          <Search size={16} className="text-gold" />
+          <Search size={16} className="text-accent" />
           <input
             ref={inputRef}
             value={query}
@@ -207,14 +207,14 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
                     i === active ? 'bg-bg-elevated text-ink' : 'text-ink-soft'
                   }`}
                 >
-                  <Icon size={15} className={i === active ? 'text-gold' : 'text-ink-faint'} />
+                  <Icon size={15} className={i === active ? 'text-accent' : 'text-ink-faint'} />
                   <span className="flex-1 truncate">{it.label}</span>
                   {it.hint && <span className="font-mono text-micro uppercase text-ink-faint">{it.hint}</span>}
                   {i === active &&
                     (it.group === 'Links' ? (
-                      <ArrowUpRight size={14} className="text-gold" />
+                      <ArrowUpRight size={14} className="text-accent" />
                     ) : (
-                      <CornerDownLeft size={14} className="text-gold" />
+                      <CornerDownLeft size={14} className="text-accent" />
                     ))}
                 </button>
               </li>

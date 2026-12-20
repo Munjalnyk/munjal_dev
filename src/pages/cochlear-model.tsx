@@ -321,7 +321,7 @@ function Overview() {
       <dl className="grid gap-px border border-line bg-line sm:grid-cols-2">
         {BACKGROUND.map((b) => (
           <div key={b.term} className="bg-bg p-5">
-            <dt className="label mb-2 text-micro text-gold">{b.term}</dt>
+            <dt className="label mb-2 text-micro text-accent">{b.term}</dt>
             <dd className="text-[15px] leading-relaxed text-ink-soft">{b.text}</dd>
           </div>
         ))}
@@ -411,14 +411,14 @@ function PipelineGroup({ label, from, to }: { label: string; from: number; to: n
   return (
     <div>
       <p className="label mb-5 flex items-center gap-2 text-micro">
-        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-gold" />
+        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-accent" />
         {label} · steps {from + 1}–{to}
       </p>
       <ol className="relative">
         <span aria-hidden="true" className="flow-down absolute bottom-8 left-[11px] top-3 w-[2px] opacity-50" />
         {PIPELINE.slice(from, to).map((p, i) => (
           <li key={p.title} className="relative flex gap-4 pb-6 last:pb-0">
-            <span className="relative z-10 mt-[2px] flex h-6 w-6 shrink-0 items-center justify-center border border-gold/60 bg-bg font-mono text-[11px] text-gold">
+            <span className="relative z-10 mt-[2px] flex h-6 w-6 shrink-0 items-center justify-center border border-accent/60 bg-bg font-mono text-[11px] text-accent">
               {from + i + 1}
             </span>
             <p className="text-[15px] leading-relaxed text-ink-soft text-pretty [&_strong]:font-semibold [&_strong]:text-ink">
@@ -634,7 +634,7 @@ function FigRef({ src }: { src: string }) {
     <button
       type="button"
       onClick={open}
-      className="text-ink underline decoration-line-strong underline-offset-2 transition-colors hover:text-gold hover:decoration-gold"
+      className="text-ink underline decoration-line-strong underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
     >
       Fig. {String(n).padStart(2, '0')}
     </button>
@@ -645,7 +645,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
   return (
     <div id={`step-${n.replace('.', '-')}`} className="mt-16 first-of-type:mt-0">
       <h3 className="mb-6 flex items-baseline gap-4 border-b border-line pb-4 font-display text-[1.3rem] font-semibold uppercase leading-tight tracking-[0.02em] text-ink">
-        <span className="font-mono text-label text-gold">{n}</span>
+        <span className="font-mono text-label text-accent">{n}</span>
         {title}
       </h3>
       {children}
@@ -710,7 +710,7 @@ function PlaceMap() {
 function PitchTest() {
   const steps = [
     { label: 'Original', value: '138.8', chip: null },
-    { label: 'Fundamental filtered out', value: '277.6', chip: { text: 'Wrong · about 2 × f0', tone: 'border-copper/60 text-copper' } },
+    { label: 'Fundamental filtered out', value: '277.6', chip: { text: 'Wrong · about 2 × f0', tone: 'border-danger/60 text-danger' } },
     { label: 'Fundamental regenerated', value: '144.8', chip: { text: 'Correct again', tone: 'border-signal/50 text-signal' } },
   ]
   return (
@@ -830,7 +830,7 @@ function QTable() {
       <tbody>
         {rows.map((r) => (
           <tr key={r[0]} className="border-b border-line">
-            <th scope="row" className="py-2 pr-4 font-normal text-gold">
+            <th scope="row" className="py-2 pr-4 font-normal text-accent">
               {r[0]}
             </th>
             <td className="py-2 pr-4 text-ink">{r[1]}</td>
@@ -849,7 +849,7 @@ function Experiments() {
         {EXPERIMENTS.map((e, i) => (
           <li key={e.title} className="panel mb-5 break-inside-avoid p-5 sm:p-6">
             <div className="flex items-start gap-4">
-              <span className="font-dot text-[2rem] font-bold leading-[0.8] text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-dot text-[2rem] font-bold leading-[0.8] text-accent">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="font-display text-[1.02rem] font-semibold uppercase leading-tight tracking-[0.03em] text-ink">{e.title}</h3>
             </div>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-soft text-pretty [&_strong]:font-semibold [&_strong]:text-ink">{e.text}</p>
@@ -895,7 +895,7 @@ function Problems() {
       <ol className="grid gap-px border border-line bg-line md:grid-cols-2">
         {PROBLEMS.map((p, i) => (
           <li key={p.title} className={`bg-bg p-5 sm:p-6 ${i === PROBLEMS.length - 1 ? 'md:col-span-2' : ''}`}>
-            <p className="font-mono text-micro uppercase text-gold">Problem {String(i + 1).padStart(2, '0')}</p>
+            <p className="font-mono text-micro uppercase text-accent">Problem {String(i + 1).padStart(2, '0')}</p>
             <h3 className="mt-2 font-display text-[1.02rem] font-semibold uppercase leading-tight tracking-[0.03em] text-ink">
               {p.title.replace(/\.$/, '')}
             </h3>

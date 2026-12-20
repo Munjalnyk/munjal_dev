@@ -46,11 +46,11 @@ function RoleDisplay({ roles }: { roles: string[] }) {
   const longest = Math.max(...roles.map((r) => r.length))
 
   return (
-    <div className="inline-flex max-w-full items-center gap-3 border border-[#1e3a2f] bg-[#06110d] px-3 py-2.5 shadow-[inset_0_0_24px_rgb(0_0_0/0.6)] sm:px-4">
-      <span className="led animate-pulse" aria-hidden="true" />
+    <div className="inline-flex max-w-full items-center gap-3 border border-[#2c2c29] bg-[#0b0b0a] px-3 py-2.5 shadow-[inset_0_0_24px_rgb(0_0_0/0.7)] sm:px-4">
+      <span className="led led-accent animate-pulse" aria-hidden="true" />
       <span
         aria-hidden="true"
-        className="overflow-hidden whitespace-nowrap font-dot text-[15px] font-bold tracking-[0.06em] text-[#8dffbf] [text-shadow:0_0_10px_rgb(120_240_170/0.6)] sm:text-[17px]"
+        className="overflow-hidden whitespace-nowrap font-dot text-[15px] font-bold tracking-[0.06em] text-[#ff7a50] [text-shadow:0_0_12px_rgb(255_87_34/0.65)] sm:text-[17px]"
         style={{ minWidth: `min(${longest}ch, 70vw)` }}
       >
         {text}
@@ -99,7 +99,7 @@ export default function Hero() {
         />
         <div
           aria-hidden="true"
-          className="absolute -right-[12%] top-[8%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(closest-side,rgb(var(--c-gold)/0.13),transparent)]"
+          className="absolute -right-[12%] top-[8%] h-[80vh] w-[80vh] rounded-full bg-[radial-gradient(closest-side,rgb(var(--c-accent)/0.13),transparent)]"
         />
 
         <div className="relative mx-auto grid h-full max-w-page grid-cols-1 gap-6 px-page pb-8 pt-24 sm:pt-28 lg:grid-cols-12 lg:gap-8 lg:pb-10">
@@ -120,7 +120,7 @@ export default function Hero() {
               </span>
             </m.div>
 
-            <p className="label mb-4 text-gold">{personalInfo.title}</p>
+            <p className="label mb-4 text-accent">{personalInfo.title}</p>
 
             <h1 className="font-display text-[clamp(3.4rem,10vw,7.6rem)] font-bold uppercase leading-[0.86] tracking-[-0.02em] text-ink lg:text-[clamp(4rem,7.4vw,7.6rem)]">
               {['Munjal', 'Nayak'].map((word, i) => (
@@ -132,7 +132,7 @@ export default function Hero() {
                     transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {word}
-                    {i === 1 && <span className="text-gold">.</span>}
+                    {i === 1 && <span className="text-accent">.</span>}
                   </m.span>
                 </span>
               ))}
@@ -210,7 +210,7 @@ export default function Hero() {
           >
             Scroll to explode the board
             <span className="relative block h-8 w-px overflow-hidden bg-line-strong">
-              <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.6s_ease-in-out_infinite] bg-gold" />
+              <span className="absolute inset-x-0 top-0 h-3 animate-[scroll-cue_1.6s_ease-in-out_infinite] bg-accent" />
             </span>
           </m.button>
         )}

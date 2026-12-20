@@ -10,63 +10,72 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────
-   Theme tokens — "Soldermask"
-   dark  = matte green soldermask, ENIG gold pads, white silkscreen
-   light = white soldermask, dark silkscreen, deep gold
+   Theme tokens — "Instrument panel"
+   dark  = warm black bench instrument, signal-orange controls
+   light = datasheet paper, burnt-orange ink, the same orange keys
+   Orange is kept for actions, live state and key numbers only.
+   Every text colour clears WCAG AA (4.5:1) on all four surfaces.
    ───────────────────────────────────────────────────────────── */
 @layer base {
   :root {
     color-scheme: dark;
-    --c-bg: 9 20 16;
-    --c-bg-subtle: 12 26 21;
-    --c-bg-card: 14 31 25;
-    --c-bg-elevated: 20 41 33;
-    --c-line: 30 56 46;
-    --c-line-strong: 58 96 81;
-    --c-ink: 236 242 237;
-    --c-ink-soft: 172 191 181;
-    --c-ink-faint: 116 142 130;
-    --c-gold: 226 182 92;
-    --c-gold-alt: 242 208 136;
-    --c-copper: 214 132 78;
+    --c-bg: 17 17 16;
+    --c-bg-subtle: 22 22 20;
+    --c-bg-card: 26 26 24;
+    --c-bg-elevated: 35 35 32;
+    --c-line: 44 44 41;
+    --c-line-strong: 87 86 79;
+    --c-ink: 240 238 232;
+    --c-ink-soft: 172 170 162;
+    --c-ink-faint: 140 138 128;
+    --c-accent: 255 87 34;
+    --c-accent-alt: 255 122 80;
+    /* large display text only (AA large = 3:1) */
+    --c-accent-display: 255 87 34;
+    --c-danger: 255 107 129;
     --c-signal: 120 240 170;
-    --c-btn: 226 182 92;
-    --c-on-btn: 9 20 16;
-    /* chart series (checked for colour-blind separation on the card surface) */
-    --c-viz-1: 184 137 42;
-    --c-viz-2: 51 140 237;
-    --c-viz-1-ink: 9 20 16;
-    --c-viz-2-ink: 255 255 255;
+    --c-btn: 255 87 34;
+    --c-btn-hover: 255 122 80;
+    --c-on-btn: 17 17 16;
+    /* chart series: orange + blue stays apart for every common colour-vision type */
+    --c-viz-1: 255 87 34;
+    --c-viz-2: 61 147 240;
+    --c-viz-1-ink: 17 17 16;
+    --c-viz-2-ink: 17 17 16;
 
-    --glow-gold: 0 0 24px rgb(var(--c-gold) / 0.35);
-    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 24px 60px -30px rgb(0 0 0 / 0.6);
+    --glow-accent: 0 0 28px rgb(var(--c-accent) / 0.32);
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.035) inset, 0 24px 60px -30px rgb(0 0 0 / 0.7);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .light {
     color-scheme: light;
-    --c-bg: 243 244 239;
-    --c-bg-subtle: 234 237 230;
-    --c-bg-card: 251 252 248;
-    --c-bg-elevated: 226 230 222;
-    --c-line: 211 217 207;
-    --c-line-strong: 150 165 155;
-    --c-ink: 12 31 24;
-    --c-ink-soft: 58 78 69;
-    --c-ink-faint: 88 106 97;
-    --c-gold: 138 96 15;
-    --c-gold-alt: 108 74 8;
-    --c-copper: 176 98 46;
-    --c-signal: 14 132 72;
-    --c-btn: 12 31 24;
-    --c-on-btn: 251 252 248;
-    --c-viz-1: 138 96 15;
-    --c-viz-2: 37 125 224;
+    --c-bg: 246 245 240;
+    --c-bg-subtle: 239 237 230;
+    --c-bg-card: 252 251 248;
+    --c-bg-elevated: 231 229 221;
+    --c-line: 216 213 204;
+    --c-line-strong: 143 140 131;
+    --c-ink: 24 24 22;
+    --c-ink-soft: 79 78 73;
+    --c-ink-faint: 102 100 93;
+    --c-accent: 181 60 12;
+    --c-accent-alt: 154 52 18;
+    --c-accent-display: 230 74 25;
+    --c-danger: 200 16 46;
+    --c-signal: 11 115 61;
+    --c-btn: 255 87 34;
+    --c-btn-hover: 235 74 27;
+    --c-on-btn: 17 17 16;
+    --c-viz-1: 194 65 12;
+    --c-viz-2: 26 99 184;
     --c-viz-1-ink: 255 255 255;
     --c-viz-2-ink: 255 255 255;
 
-    --glow-gold: 0 0 0 transparent;
-    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 20px 50px -30px rgb(12 31 24 / 0.25);
+    --glow-accent: 0 0 0 transparent;
+    --shadow-card: 0 1px 0 rgb(255 255 255 / 0.85) inset, 0 20px 50px -30px rgb(24 24 22 / 0.22);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
   html {
@@ -83,13 +92,20 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Orange words inside big headings use the brighter display orange */
+  h1 .text-accent,
+  h2 .text-accent,
+  .text-accent-display {
+    color: rgb(var(--c-accent-display));
+  }
+
   ::selection {
-    background-color: rgb(var(--c-gold));
+    background-color: rgb(var(--c-accent));
     color: rgb(var(--c-bg));
   }
 
   *:focus-visible {
-    outline: 2px solid rgb(var(--c-gold));
+    outline: 2px solid rgb(var(--c-accent));
     outline-offset: 3px;
   }
 
@@ -121,15 +137,45 @@
     }
   }
 
-  /* Theme switch: circular reveal from the toggle (View Transitions API) */
-  ::view-transition-old(root),
+  /* Page to page: the old page fades out, the new one rises in, the navbar
+     stays put. Browsers without cross-document view transitions just load. */
+  ::view-transition-old(root) {
+    animation: vt-out 0.16s ease-in both;
+  }
   ::view-transition-new(root) {
+    animation: vt-in 0.32s var(--ease-out) both;
+  }
+  html:not(.vt-theme) .site-header {
+    view-transition-name: site-nav;
+  }
+
+  /* Theme switch: circular reveal from the toggle (View Transitions API) */
+  html.vt-theme::view-transition-old(root),
+  html.vt-theme::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
   }
-  ::view-transition-new(root) {
+  html.vt-theme::view-transition-new(root) {
     z-index: 1;
   }
+
+  /* Fine grain on the bare page, like a powder-coated instrument case */
+  body {
+    background-image: var(--grain);
+    background-size: 220px 220px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+@keyframes vt-out {
+  to { opacity: 0; }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(10px); }
 }
 
 @property --corner {
@@ -184,7 +230,7 @@
   .silk-hover:hover .silk,
   .silk.silk-active {
     --corner: 22px;
-    --silk: rgb(var(--c-gold));
+    --silk: rgb(var(--c-accent));
   }
 
   /* Chamfered (45°) corners — like PCB routing */
@@ -199,13 +245,10 @@
     @apply inline-flex items-center justify-center gap-3 px-5 py-3.5 font-mono text-label font-medium uppercase transition-[color,background-color,border-color,transform] duration-200;
   }
   .btn-primary {
-    @apply btn chamfer bg-btn text-btn-ink hover:bg-gold-alt;
-  }
-  .light .btn-primary:hover {
-    @apply bg-gold text-[#fbfcf8];
+    @apply btn chamfer bg-btn text-btn-ink hover:bg-btn-hover active:translate-y-px;
   }
   .btn-ghost {
-    @apply btn border border-line-strong text-ink hover:border-gold hover:text-gold;
+    @apply btn border border-line-strong text-ink hover:border-accent hover:text-accent active:translate-y-px;
   }
 
   /* Status LED */
@@ -216,6 +259,11 @@
   .led-off {
     @apply bg-line-strong;
     box-shadow: none;
+  }
+  /* orange LED for the black display modules (same in both themes) */
+  .led-accent {
+    background-color: #ff5722;
+    box-shadow: 0 0 10px rgb(255 87 34 / 0.9);
   }
 
   /* Card surface */
@@ -247,8 +295,8 @@
 }
 
 @layer utilities {
-  .glow-gold {
-    box-shadow: var(--glow-gold);
+  .glow-accent {
+    box-shadow: var(--glow-accent);
   }
   .tabular {
     font-variant-numeric: tabular-nums;
@@ -267,7 +315,7 @@
   border: 3px solid rgb(var(--c-bg));
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--c-gold));
+  background: rgb(var(--c-accent));
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -327,13 +375,13 @@
 .pcb-part[data-kind='module'] { --c: #c9ced3; }
 .pcb-part[data-kind='qfn'],
 .pcb-part[data-kind='ldo'],
-.pcb-part[data-kind='res'] { --c: #1d2124; }
-.pcb-part[data-kind='header'] { --c: #17191b; }
+.pcb-part[data-kind='res'] { --c: #2a2d31; }
+.pcb-part[data-kind='header'] { --c: #25272a; }
 .pcb-part[data-kind='xtal'],
 .pcb-part[data-kind='usb'],
 .pcb-part[data-kind='sw'] { --c: #b9bfc5; }
 .pcb-part[data-kind='cap'] { --c: #b08a5a; }
-.pcb-part[data-kind='led'] { --c: #dfe9e3; }
+.pcb-part[data-kind='led'] { --c: #ece8e2; }
 .pcb-part[data-kind='pin'] { --c: #e2b65c; }
 
 .pcb-part .pcb-top { overflow: hidden; }
@@ -351,15 +399,15 @@
   background: linear-gradient(var(--dir, 90deg), #d8dde0 0 20%, #b48d5c 20% 80%, #d8dde0 80%);
 }
 .pcb-part[data-kind='res'] .pcb-top {
-  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 18%, #1d2124 18% 82%, #d8dde0 82%);
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 18%, #2a2d31 18% 82%, #d8dde0 82%);
 }
 .pcb-part[data-kind='led'] .pcb-top {
-  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #dfeee6 22% 78%, #d8dde0 78%);
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #f1e4dc 22% 78%, #d8dde0 78%);
   transition: background 0.6s ease, box-shadow 0.6s ease;
 }
 .pcb-on .pcb-part[data-kind='led'] .pcb-top {
-  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #9dffc8 22% 78%, #d8dde0 78%);
-  box-shadow: 0 0 14px 4px rgb(120 240 170 / 0.85), 0 0 40px 12px rgb(120 240 170 / 0.35);
+  background: linear-gradient(var(--dir, 90deg), #d8dde0 0 22%, #ffb08f 22% 78%, #d8dde0 78%);
+  box-shadow: 0 0 14px 4px rgb(255 87 34 / 0.85), 0 0 40px 12px rgb(255 87 34 / 0.35);
 }
 .pcb-part[data-kind='pin'] .pcb-top {
   background: linear-gradient(135deg, #f6dc9a, #c89a3e);
@@ -395,7 +443,7 @@
 }
 .pcb-part[data-label]:hover .pcb-top,
 .pcb-part.is-probed .pcb-top {
-  box-shadow: inset 0 0 0 1.5px rgb(226 182 92), 0 0 22px rgb(226 182 92 / 0.55);
+  box-shadow: inset 0 0 0 1.5px rgb(255 87 34), 0 0 22px rgb(255 87 34 / 0.55);
 }
 
 .pcb-label {
@@ -422,9 +470,9 @@
 .pcb-label-box {
   white-space: nowrap;
   padding: 5px 8px 6px;
-  border: 1px solid rgb(226 182 92 / 0.85);
-  background: rgb(7 16 13 / 0.88);
-  color: #eef3ef;
+  border: 1px solid rgb(255 87 34 / 0.85);
+  background: rgb(12 12 11 / 0.9);
+  color: #f0eee8;
   font-family: 'Martian Mono Variable', ui-monospace, monospace;
   font-size: 10px;
   line-height: 1.35;
@@ -432,19 +480,19 @@
   box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6);
 }
 .pcb-label-box b {
-  color: #e2b65c;
+  color: #ff7a50;
   font-weight: 600;
   margin-right: 6px;
 }
 .pcb-label-box span {
   display: block;
-  color: rgb(238 243 239 / 0.6);
+  color: rgb(240 238 232 / 0.6);
   font-size: 9px;
 }
 .pcb-leader {
   width: 1px;
   height: var(--leader, 46px);
-  background: linear-gradient(rgb(226 182 92 / 0.9), rgb(226 182 92 / 0.4));
+  background: linear-gradient(rgb(255 87 34 / 0.9), rgb(255 87 34 / 0.4));
 }
 .pcb-anchor {
   width: 5px;
@@ -452,13 +500,13 @@
   margin-bottom: -2.5px;
   flex: none;
   border-radius: 50%;
-  background: #e2b65c;
-  box-shadow: 0 0 8px rgb(226 182 92 / 0.9);
+  background: #ff5722;
+  box-shadow: 0 0 8px rgb(255 87 34 / 0.9);
 }
 
 .pcb-pulse {
   fill: none;
-  stroke: #8dffbf;
+  stroke: #ff8a5c;
   stroke-linecap: round;
   stroke-dasharray: 7 93;
   animation: pcb-flow var(--dur, 2.6s) linear infinite;
@@ -531,7 +579,7 @@ html.case-page {
 
 /* Current flowing down a wire in block diagrams */
 .flow-down {
-  background-image: linear-gradient(to bottom, rgb(var(--c-gold)) 0 45%, transparent 45%);
+  background-image: linear-gradient(to bottom, rgb(var(--c-accent)) 0 45%, transparent 45%);
   background-size: 100% 12px;
   animation: flow-down 0.9s linear infinite;
 }

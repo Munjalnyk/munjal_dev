@@ -23,7 +23,7 @@ export default function Gallery() {
           kicker="Bench log"
           title={
             <>
-              Behind the <span className="text-gold">scenes</span>
+              Behind the <span className="text-accent">scenes</span>
             </>
           }
           aside={<p className="font-mono text-label uppercase text-ink-faint">{gallery.length} frames · tap to open</p>}

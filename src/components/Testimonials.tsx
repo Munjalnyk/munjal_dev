@@ -27,7 +27,7 @@ export default function Testimonials() {
           kicker="References"
           title={
             <>
-              In their <span className="text-gold">words</span>
+              In their <span className="text-accent">words</span>
             </>
           }
         />
@@ -39,7 +39,7 @@ export default function Testimonials() {
               <Reveal as="li" key={t.name} delay={(i % 2) * 0.08}>
                 <figure className="panel silk-hover relative flex h-full flex-col p-6 md:p-9">
                   <span aria-hidden="true" className="silk pointer-events-none absolute inset-2" />
-                  <span aria-hidden="true" className="font-display text-6xl leading-none text-gold">
+                  <span aria-hidden="true" className="font-display text-6xl leading-none text-accent">
                     &ldquo;
                   </span>
                   <blockquote className="-mt-4">
@@ -56,7 +56,7 @@ export default function Testimonials() {
                           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="mt-6 border-l-2 border-gold/60 pl-4 leading-relaxed text-ink-soft">{t.quote}</p>
+                          <p className="mt-6 border-l-2 border-accent/60 pl-4 leading-relaxed text-ink-soft">{t.quote}</p>
                         </m.div>
                       )}
                     </AnimatePresence>
@@ -67,7 +67,7 @@ export default function Testimonials() {
                       {t.image ? (
                         <Img src={t.image} alt="" className="h-11 w-11 shrink-0 border border-line object-cover grayscale" sizes="44px" />
                       ) : (
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line-strong font-display font-semibold text-gold">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center border border-line-strong font-display font-semibold text-accent">
                           {initials(t.name)}
                         </span>
                       )}
@@ -83,7 +83,7 @@ export default function Testimonials() {
                       onClick={() => setOpen(isOpen ? null : t.name)}
                       aria-expanded={isOpen}
                       aria-controls={`ref-${i}`}
-                      className="flex shrink-0 items-center gap-2 border border-line px-3 py-2 font-mono text-micro uppercase text-ink-soft transition-colors hover:border-gold hover:text-ink"
+                      className="flex shrink-0 items-center gap-2 border border-line px-3 py-2 font-mono text-micro uppercase text-ink-soft transition-colors hover:border-accent hover:text-ink"
                     >
                       {isOpen ? <Minus size={12} /> : <Plus size={12} />}
                       {isOpen ? 'Less' : 'Full reference'}

@@ -17,7 +17,7 @@ export default function SectionHeading({ index, kicker, title, aside, className 
   return (
     <header className={`mb-12 md:mb-16 ${className}`}>
       <div className="mb-6 flex items-center gap-4">
-        <span className="font-mono text-label text-gold">{index}</span>
+        <span className="font-mono text-label text-accent">{index}</span>
         <span className="label text-ink-soft">{kicker}</span>
         <m.span
           aria-hidden="true"
@@ -27,7 +27,7 @@ export default function SectionHeading({ index, kicker, title, aside, className 
           viewport={{ once: true, margin: '0px 0px 120px 0px' }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         />
-        <span aria-hidden="true" className="h-2 w-2 rotate-45 border border-gold" />
+        <span aria-hidden="true" className="h-2 w-2 rotate-45 border border-accent" />
       </div>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <m.h2

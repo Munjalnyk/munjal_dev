@@ -20,7 +20,7 @@ export default function Footer() {
                   e.preventDefault()
                   scrollToId(s.id)
                 }}
-                className="font-mono text-label uppercase text-ink-faint transition-colors hover:text-gold"
+                className="font-mono text-label uppercase text-ink-faint transition-colors hover:text-accent"
               >
                 <span className="mr-2 text-ink-faint/60">{s.n}</span>
                 {s.label}
@@ -60,7 +60,7 @@ export default function Footer() {
             © {year} {personalInfo.name} · Designed &amp; built in Sydney
           </span>
           <span className="flex items-center gap-3">
-            {isTestBuild() && <span className="border border-gold px-1.5 py-0.5 text-gold">Test build</span>}
+            {isTestBuild() && <span className="border border-accent px-1.5 py-0.5 text-accent">Test build</span>}
             Board MN-01 · Rev 2026.12
           </span>
         </div>

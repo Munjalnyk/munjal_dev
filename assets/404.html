@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111110" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="noindex" />
+    <script src="/boot.js"></script>
+    <title>404 · No signal | Munjal Nayak</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <style>
+      :root { --bg: #111110; --card: #1a1a18; --line: #2c2c29; --ink: #f0eee8; --soft: #acaaa2; --faint: #8c8a80; --accent: #ff5722; --btn-ink: #111110; }
+      html.light { --bg: #f6f5f0; --card: #fcfbf8; --line: #d8d5cc; --ink: #181816; --soft: #4f4e49; --faint: #66645d; --accent: #b53c0c; }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { height: 100%; background: var(--bg); color: var(--ink); }
+      body { display: grid; place-items: center; padding: 24px; font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; }
+      main { width: min(100%, 640px); }
+      .scope { position: relative; aspect-ratio: 16 / 7; border: 1px solid #2c2c29; background: #0b0b0a; overflow: hidden; }
+      .scope svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .scope .tag { position: absolute; left: 12px; top: 10px; color: #ff7a50; display: flex; gap: 8px; align-items: center; }
+      .scope .tag i { width: 6px; height: 6px; border-radius: 50%; background: #ff5722; box-shadow: 0 0 8px #ff5722; }
+      .scope .foot { position: absolute; left: 12px; right: 12px; bottom: 8px; display: flex; justify-content: space-between; color: rgb(255 122 80 / 0.75); }
+      .trace { stroke: #ff7a50; stroke-width: 2; fill: none; filter: drop-shadow(0 0 4px rgb(255 87 34 / 0.8)); }
+      h1 { margin-top: 32px; font-size: clamp(2.6rem, 9vw, 4.5rem); line-height: 0.9; letter-spacing: -0.02em; text-transform: uppercase; font-weight: 800; }
+      h1 span { color: var(--accent); }
+      p { margin-top: 16px; color: var(--soft); max-width: 34rem; }
+      .row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+      a.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; text-decoration: none; }
+      a.primary { background: #ff5722; color: var(--btn-ink); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+      a.primary:hover { background: #ff7a50; }
+      a.ghost { border: 1px solid var(--line); color: var(--ink); }
+      a.ghost:hover { border-color: var(--accent); color: var(--accent); }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .label { margin-top: 40px; color: var(--faint); }
+      @media (prefers-reduced-motion: no-preference) {
+        .sweep { animation: sweep 2.4s linear infinite; }
+        @keyframes sweep { from { transform: translateX(-10%); } to { transform: translateX(110%); } }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="scope" aria-hidden="true">
+        <svg viewBox="0 0 320 140" preserveAspectRatio="none">
+          <g stroke="#2a2a27" stroke-dasharray="2 4">
+            <line x1="40" x2="40" y1="0" y2="140" /><line x1="80" x2="80" y1="0" y2="140" /><line x1="120" x2="120" y1="0" y2="140" />
+            <line x1="200" x2="200" y1="0" y2="140" /><line x1="240" x2="240" y1="0" y2="140" /><line x1="280" x2="280" y1="0" y2="140" />
+            <line x1="0" x2="320" y1="35" y2="35" /><line x1="0" x2="320" y1="105" y2="105" />
+          </g>
+          <g stroke="#45443f"><line x1="160" x2="160" y1="0" y2="140" /><line x1="0" x2="320" y1="70" y2="70" /></g>
+          <path class="trace" vector-effect="non-scaling-stroke" d="M0 70 H96 L104 34 L112 106 L120 52 L126 80 L132 70 H320" />
+          <rect class="sweep" x="0" y="0" width="2" height="140" fill="rgb(255 87 34 / 0.35)" />
+        </svg>
+        <span class="tag mono"><i></i>Probing</span>
+        <span class="foot mono"><span>CH1 · Trigger lost</span><span>Err 404</span></span>
+      </div>
+      <h1>No signal <span>on this net</span></h1>
+      <p>The page you asked for isn't here. It may have moved, or the link has a typo. Everything I've built is one click away.</p>
+      <div class="row">
+        <a class="btn primary mono" href="/">Back to the home page</a>
+        <a class="btn ghost mono" href="/#projects">See the builds</a>
+      </div>
+      <p class="label mono">munjal.dev · Board MN-01</p>
+    </main>
+  </body>
+</html>

@@ -59,7 +59,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
 
   return (
     <m.div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#020604]/70 backdrop-blur-sm md:items-center md:p-6"
+      className="fixed inset-0 z-[100] flex items-end justify-center bg-[#0b0b0a]/70 backdrop-blur-sm md:items-center md:p-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -80,7 +80,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
       >
         <header className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg/90 px-5 py-3 backdrop-blur md:px-8">
           <div className="flex min-w-0 items-center gap-3 font-mono text-micro uppercase text-ink-faint">
-            <span className="text-gold">{designator}</span>
+            <span className="text-accent">{designator}</span>
             <span className="truncate">Case study · {p.title}</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -90,7 +90,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
                 e.preventDefault()
                 window.location.replace(projectHash(prev.slug))
               }}
-              className="flex h-9 w-9 items-center justify-center border border-line text-ink-soft hover:border-gold hover:text-gold"
+              className="flex h-9 w-9 items-center justify-center border border-line text-ink-soft hover:border-accent hover:text-accent"
               aria-label={`Previous: ${prev.title}`}
             >
               <ArrowLeft size={15} />
@@ -101,7 +101,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
                 e.preventDefault()
                 window.location.replace(projectHash(next.slug))
               }}
-              className="flex h-9 w-9 items-center justify-center border border-line text-ink-soft hover:border-gold hover:text-gold"
+              className="flex h-9 w-9 items-center justify-center border border-line text-ink-soft hover:border-accent hover:text-accent"
               aria-label={`Next: ${next.title}`}
             >
               <ArrowRight size={15} />
@@ -110,7 +110,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="ml-2 flex h-9 w-9 items-center justify-center bg-ink text-bg hover:bg-gold"
+              className="ml-2 flex h-9 w-9 items-center justify-center bg-ink text-bg hover:bg-accent"
               aria-label="Close case study"
             >
               <X size={16} />
@@ -129,9 +129,9 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
           <h2 id="project-title" className="mt-5 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold uppercase leading-[0.92] text-ink">
             {p.title}
           </h2>
-          <p className="mt-3 font-display text-xl text-gold-alt md:text-2xl">{p.tagline}</p>
+          <p className="mt-3 font-display text-xl text-accent-alt md:text-2xl">{p.tagline}</p>
 
-          <div className="mt-8 overflow-hidden border border-line bg-[#050c09]">
+          <div className="mt-8 overflow-hidden border border-line bg-[#0b0b0a]">
             {p.video ? (
               <video
                 key={p.video.src}
@@ -159,26 +159,26 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_320px]">
             <div>
-              <h3 className="label mb-3 text-gold">Overview</h3>
+              <h3 className="label mb-3 text-accent">Overview</h3>
               <p className="text-lg leading-relaxed text-ink-soft text-pretty">{p.summary}</p>
 
               {p.team && (
-                <p className="mt-6 flex gap-3 border-l-2 border-gold/60 pl-4 text-sm leading-snug text-ink-soft">
-                  <Users size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+                <p className="mt-6 flex gap-3 border-l-2 border-accent/60 pl-4 text-sm leading-snug text-ink-soft">
+                  <Users size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                   <span>{p.team}.</span>
                 </p>
               )}
 
               {p.specs && (
                 <>
-                  <h3 className="label mb-2 mt-10 text-gold">Key numbers</h3>
+                  <h3 className="label mb-2 mt-10 text-accent">Key numbers</h3>
                   <SpecRows specs={p.specs} />
                 </>
               )}
 
               {p.highlights && (
                 <>
-                  <h3 className="label mb-4 mt-10 text-gold">Highlights</h3>
+                  <h3 className="label mb-4 mt-10 text-accent">Highlights</h3>
                   <ul className="space-y-3">
                     {p.highlights.map((h, i) => (
                       <li key={h} className="flex gap-4 border-b border-line pb-3 text-ink">
@@ -260,7 +260,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
                   className={`group bg-bg p-5 transition-colors hover:bg-bg-card ${label === 'Next' ? 'sm:text-right' : ''}`}
                 >
                   <span className="label">{label as string}</span>
-                  <span className="mt-2 block font-display text-lg font-semibold uppercase text-ink group-hover:text-gold">
+                  <span className="mt-2 block font-display text-lg font-semibold uppercase text-ink group-hover:text-accent">
                     {proj.title}
                   </span>
                 </a>

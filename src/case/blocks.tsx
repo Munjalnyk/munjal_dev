@@ -24,10 +24,10 @@ import { useFigure, useSectionNumber } from './context'
 
 export type Status = 'built' | 'designed' | 'progress' | 'note'
 
-/** Built / designed / in-progress marker. Built work is green, designed work is gold and hollow. */
+/** Built / designed / in-progress marker. Built work is green, designed work is orange and hollow. */
 export function StatusChip({ kind, children, className = '' }: { kind: Status; children: ReactNode; className?: string }) {
   const tone =
-    kind === 'built' ? 'border-signal/45 text-signal' : kind === 'note' ? 'border-line-strong text-ink-faint' : 'border-gold/55 text-gold'
+    kind === 'built' ? 'border-signal/45 text-signal' : kind === 'note' ? 'border-line-strong text-ink-faint' : 'border-accent/55 text-accent'
   return (
     <span className={`inline-flex items-center gap-2 border px-2.5 py-1 font-mono text-micro uppercase ${tone} ${className}`}>
       {kind === 'built' && <span className="led" aria-hidden="true" />}
@@ -66,13 +66,13 @@ export function CaseHero({ title, subtitle, tagline, badge, facts, media, childr
             <nav aria-label="Breadcrumb" className="mb-8 font-mono text-label uppercase text-ink-faint md:mb-12">
               <ol className="flex flex-wrap items-center gap-2">
                 <li>
-                  <a href="/" className="transition-colors hover:text-gold">
+                  <a href="/" className="transition-colors hover:text-accent">
                     Home
                   </a>
                 </li>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <a href="/#projects" className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">
+                  <a href="/#projects" className="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
                     <ArrowLeft size={12} /> All builds
                   </a>
                 </li>
@@ -99,7 +99,7 @@ export function CaseHero({ title, subtitle, tagline, badge, facts, media, childr
                   {title}
                 </m.h1>
                 {subtitle && (
-                  <p className="mt-4 font-mono text-label uppercase leading-relaxed text-gold md:text-[0.8rem]">{subtitle}</p>
+                  <p className="mt-4 font-mono text-label uppercase leading-relaxed text-accent md:text-[0.8rem]">{subtitle}</p>
                 )}
                 <m.p
                   className="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-soft text-pretty md:text-xl md:leading-relaxed"
@@ -182,7 +182,7 @@ export function Section({ id, title, status, lede, children }: SectionProps) {
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-14 first:border-t-0 md:py-20">
       <header className="mb-8 md:mb-10">
         <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <span className="font-mono text-label text-gold">§ {n}</span>
+          <span className="font-mono text-label text-accent">§ {n}</span>
           <m.span
             aria-hidden="true"
             className="trace-line h-px min-w-[2rem] flex-1 origin-left"
@@ -212,7 +212,7 @@ export function SubHead({ children, id, className = '' }: { children: ReactNode;
       id={id}
       className={`mb-5 mt-14 flex items-center gap-3 font-display text-[1.15rem] font-semibold uppercase tracking-[0.04em] text-ink first:mt-0 ${className}`}
     >
-      <span aria-hidden="true" className="h-2 w-2 shrink-0 border border-gold" />
+      <span aria-hidden="true" className="h-2 w-2 shrink-0 border border-accent" />
       {children}
     </h3>
   )
@@ -234,7 +234,7 @@ export function Bullets({ items, className = '' }: { items: ReactNode[]; classNa
     <ul className={`max-w-[68ch] space-y-3 text-[1.0625rem] leading-[1.65] text-ink-soft [&_strong]:font-semibold [&_strong]:text-ink ${className}`}>
       {items.map((it, i) => (
         <li key={i} className="relative pl-6 text-pretty">
-          <span aria-hidden="true" className="absolute left-0.5 top-[0.66em] h-1.5 w-1.5 rotate-45 bg-gold" />
+          <span aria-hidden="true" className="absolute left-0.5 top-[0.66em] h-1.5 w-1.5 rotate-45 bg-accent" />
           {it}
         </li>
       ))}
@@ -250,9 +250,9 @@ export function Code({ children }: { children: ReactNode }) {
 export function Callout({ label, children, className = '' }: { label: string; children: ReactNode; className?: string }) {
   return (
     <aside
-      className={`relative max-w-[68ch] border border-line bg-bg-subtle/70 py-5 pl-6 pr-5 before:absolute before:inset-y-[-1px] before:left-[-1px] before:w-[3px] before:bg-gold ${className}`}
+      className={`relative max-w-[68ch] border border-line bg-bg-subtle/70 py-5 pl-6 pr-5 before:absolute before:inset-y-[-1px] before:left-[-1px] before:w-[3px] before:bg-accent ${className}`}
     >
-      <p className="label mb-2 text-gold">{label}</p>
+      <p className="label mb-2 text-accent">{label}</p>
       <div className="space-y-3 text-[15px] leading-relaxed text-ink-soft [&_strong]:font-semibold [&_strong]:text-ink">{children}</div>
     </aside>
   )
@@ -351,7 +351,7 @@ export function DataTable({ caption, columns, rows, minWidth = 560, mono = [], w
               <tr key={ri} className="border-b border-line align-top transition-colors hover:bg-bg-subtle/70">
                 {r.map((cell, ci) => {
                   const isMono = mono.includes(ci)
-                  const tone = isMono ? 'font-mono text-[13px] leading-6 text-gold' : ci === 0 ? 'text-ink' : 'text-ink-soft'
+                  const tone = isMono ? 'font-mono text-[13px] leading-6 text-accent' : ci === 0 ? 'text-ink' : 'text-ink-soft'
                   return ci === 0 ? (
                     <th key={ci} scope="row" className={`py-3 pr-6 font-normal leading-snug ${tone}`}>
                       {cell}
@@ -474,7 +474,7 @@ export function Figure({ src, paper, sizes = '(min-width: 1280px) 900px, (min-wi
         <span className="sr-only">(open full size)</span>
         <span
           aria-hidden="true"
-          className="absolute right-2 top-2 flex items-center gap-1.5 bg-[#091410]/85 px-2 py-1 font-mono text-micro uppercase text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute right-2 top-2 flex items-center gap-1.5 bg-[#111110]/85 px-2 py-1 font-mono text-micro uppercase text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <Maximize2 size={11} /> Full size
         </span>
@@ -487,7 +487,7 @@ export function Figure({ src, paper, sizes = '(min-width: 1280px) 900px, (min-wi
 function FigCaption({ n, children }: { n: number; children: ReactNode }) {
   return (
     <figcaption className="mt-3 flex gap-3 text-sm leading-snug text-ink-faint">
-      <span className="shrink-0 font-mono text-micro uppercase leading-5 text-gold">Fig. {String(n).padStart(2, '0')}</span>
+      <span className="shrink-0 font-mono text-micro uppercase leading-5 text-accent">Fig. {String(n).padStart(2, '0')}</span>
       <span className="text-pretty">{children}</span>
     </figcaption>
   )
@@ -534,7 +534,7 @@ export function Thumb({
         <span className="sr-only">(open full size)</span>
         <span
           aria-hidden="true"
-          className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center bg-[#091410]/85 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center bg-[#111110]/85 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <Maximize2 size={12} />
         </span>
@@ -556,7 +556,7 @@ export function PhotoSlot({ label, note = 'Photo coming soon' }: { label: string
           <Camera size={18} />
         </span>
         <span className="font-display text-base font-semibold uppercase tracking-[0.04em] text-ink-soft">{label}</span>
-        <span className="font-mono text-micro uppercase text-gold">{note}</span>
+        <span className="font-mono text-micro uppercase text-accent">{note}</span>
       </div>
     </figure>
   )
@@ -570,9 +570,9 @@ export function Chips({ items }: { items: string[] }) {
       {items.map((s) => (
         <li
           key={s}
-          className="flex items-center gap-2 border border-line bg-bg-card px-3 py-2 text-sm leading-snug text-ink-soft transition-colors hover:border-gold hover:text-ink"
+          className="flex items-center gap-2 border border-line bg-bg-card px-3 py-2 text-sm leading-snug text-ink-soft transition-colors hover:border-accent hover:text-ink"
         >
-          <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-gold" />
+          <span aria-hidden="true" className="h-1 w-1 shrink-0 rotate-45 bg-accent" />
           {s}
         </li>
       ))}
@@ -592,9 +592,9 @@ export function Timeline({ items }: { items: { when: string; what: ReactNode; ne
         >
           <span
             aria-hidden="true"
-            className={`absolute -left-[6px] top-1 h-[11px] w-[11px] rotate-45 ${it.next ? 'border border-gold bg-bg' : 'bg-gold'}`}
+            className={`absolute -left-[6px] top-1 h-[11px] w-[11px] rotate-45 ${it.next ? 'border border-accent bg-bg' : 'bg-accent'}`}
           />
-          <p className="font-mono text-label uppercase text-gold">{it.when}</p>
+          <p className="font-mono text-label uppercase text-accent">{it.when}</p>
           <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-ink-soft">{it.what}</p>
         </li>
       ))}
@@ -619,11 +619,11 @@ export function Downloads({ files }: { files: DownloadFile[] }) {
               {...(isPdf ? { target: '_blank', rel: 'noopener' } : { download: name })}
               className="group grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 py-4 transition-colors hover:bg-bg-subtle/70 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:px-3"
             >
-              <span className="flex h-10 w-10 items-center justify-center border border-line text-gold transition-colors group-hover:border-gold">
+              <span className="flex h-10 w-10 items-center justify-center border border-line text-accent transition-colors group-hover:border-accent">
                 <Icon size={17} />
               </span>
               <span className="min-w-0">
-                <span className="block font-mono text-[13px] leading-snug text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-gold">
+                <span className="block font-mono text-[13px] leading-snug text-ink transition-colors [overflow-wrap:anywhere] group-hover:text-accent">
                   {name}
                 </span>
                 <span className="mt-1 block text-sm leading-snug text-ink-faint">{f.description}</span>
@@ -632,7 +632,7 @@ export function Downloads({ files }: { files: DownloadFile[] }) {
                 <span>
                   {ext} · {f.size}
                 </span>
-                <span className="inline-flex items-center gap-1 text-ink-soft transition-colors group-hover:text-gold">
+                <span className="inline-flex items-center gap-1 text-ink-soft transition-colors group-hover:text-accent">
                   {isPdf ? (
                     <>
                       Open <ArrowUpRight size={12} />
@@ -667,11 +667,11 @@ export function NextBuild({ slug }: { slug: string }) {
           <p className="label flex items-center gap-3">
             Next build <span className="trace-line h-px w-16" aria-hidden="true" />
           </p>
-          <p className="mt-4 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-semibold uppercase leading-[1] text-ink transition-colors group-hover:text-gold">
+          <p className="mt-4 font-display text-[clamp(1.6rem,3vw,2.4rem)] font-semibold uppercase leading-[1] text-ink transition-colors group-hover:text-accent">
             {next.title}
           </p>
           <p className="mt-3 max-w-[56ch] text-ink-soft">{next.tagline}</p>
-          <span className="mt-5 inline-flex items-center gap-2 font-mono text-label uppercase text-gold">
+          <span className="mt-5 inline-flex items-center gap-2 font-mono text-label uppercase text-accent">
             Read the write-up <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
           </span>
         </div>

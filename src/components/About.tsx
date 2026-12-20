@@ -21,7 +21,7 @@ export default function About() {
           kicker="Profile"
           title={
             <>
-              Precision meets <span className="text-gold">innovation</span>
+              Precision meets <span className="text-accent">innovation</span>
             </>
           }
         />
@@ -56,7 +56,7 @@ export default function About() {
           <div className="flex flex-col lg:col-span-7">
             <Reveal>
               <p className="font-display text-[clamp(1.6rem,2.7vw,2.4rem)] font-medium leading-[1.15] text-ink text-balance">
-                I design systems where <span className="text-gold">precision meets innovation</span> — from
+                I design systems where <span className="text-accent-display">precision meets innovation</span> — from
                 safety-critical railway infrastructure to smart connected devices.
               </p>
             </Reveal>
@@ -85,7 +85,7 @@ export default function About() {
                   className="btn-ghost group"
                 >
                   <Icon size={14} /> {label}
-                  <ArrowUpRight size={13} className="text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+                  <ArrowUpRight size={13} className="text-ink-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
                 </a>
               ))}
             </Reveal>
@@ -99,7 +99,7 @@ export default function About() {
               <Reveal key={c.id} delay={i * 0.06} className="silk-hover group relative bg-bg p-6 md:p-8">
                 <span aria-hidden="true" className="silk pointer-events-none absolute inset-2" />
                 <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center border border-line-strong text-gold transition-colors group-hover:border-gold group-hover:bg-gold group-hover:text-bg">
+                  <span className="flex h-10 w-10 items-center justify-center border border-line-strong text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-bg">
                     <Icon size={18} strokeWidth={1.6} />
                   </span>
                   <span className="label">

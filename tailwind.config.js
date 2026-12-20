@@ -21,11 +21,11 @@ export default {
           soft: c('--c-ink-soft'),
           faint: c('--c-ink-faint'),
         },
-        gold: {
-          DEFAULT: c('--c-gold'),
-          alt: c('--c-gold-alt'),
+        accent: {
+          DEFAULT: c('--c-accent'),
+          alt: c('--c-accent-alt'),
         },
-        copper: c('--c-copper'),
+        danger: c('--c-danger'),
         viz: {
           1: c('--c-viz-1'),
           2: c('--c-viz-2'),
@@ -35,6 +35,7 @@ export default {
         signal: c('--c-signal'),
         btn: {
           DEFAULT: c('--c-btn'),
+          hover: c('--c-btn-hover'),
           ink: c('--c-on-btn'),
         },
       },

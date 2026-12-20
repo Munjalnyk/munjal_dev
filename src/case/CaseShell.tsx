@@ -123,7 +123,7 @@ function ReadingProgress() {
   return (
     <m.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gold"
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent"
       style={{ scaleX }}
     />
   )
@@ -174,7 +174,7 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
       <nav aria-label="On this page" className="hidden lg:block">
         <div className="sticky top-24 py-14 md:py-20">
           <p className="label mb-4 flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true" />
             Contents
           </p>
           <ol className="border-l border-line">
@@ -187,10 +187,10 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
                     onClick={jump(t.id)}
                     aria-current={on ? 'location' : undefined}
                     className={`group relative -ml-px flex gap-3 border-l py-1.5 pl-4 text-[13px] leading-snug transition-colors ${
-                      on ? 'border-gold text-ink' : 'border-transparent text-ink-faint hover:text-ink'
+                      on ? 'border-accent text-ink' : 'border-transparent text-ink-faint hover:text-ink'
                     }`}
                   >
-                    <span className={`font-mono text-micro leading-5 ${on ? 'text-gold' : 'text-ink-faint/70'}`}>{n(i)}</span>
+                    <span className={`font-mono text-micro leading-5 ${on ? 'text-accent' : 'text-ink-faint/70'}`}>{n(i)}</span>
                     <span>{t.label}</span>
                   </a>
                 </li>
@@ -205,11 +205,11 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
             <div className="flex justify-between px-3 py-2">
               <span>Sheet</span>
               <span className="tabular text-ink-soft">
-                <span className="text-gold">{index < 0 ? '—' : n(index)}</span> / {n(toc.length - 1)}
+                <span className="text-accent">{index < 0 ? '—' : n(index)}</span> / {n(toc.length - 1)}
               </span>
             </div>
           </div>
-          <a href="/#projects" className="mt-6 inline-flex items-center gap-2 font-mono text-label uppercase text-ink-faint transition-colors hover:text-gold">
+          <a href="/#projects" className="mt-6 inline-flex items-center gap-2 font-mono text-label uppercase text-ink-faint transition-colors hover:text-accent">
             <ArrowLeft size={13} /> All builds
           </a>
         </div>
@@ -228,7 +228,7 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
           aria-controls="case-toc"
           className="flex h-11 w-full items-center gap-3 px-page text-left"
         >
-          <span className="font-mono text-label text-gold">{index < 0 ? '00' : n(index)}</span>
+          <span className="font-mono text-label text-accent">{index < 0 ? '00' : n(index)}</span>
           <span className="flex-1 truncate text-sm text-ink">{index < 0 ? 'Contents' : toc[index].label}</span>
           <span className="font-mono text-micro text-ink-faint">/ {n(toc.length - 1)}</span>
           <ChevronDown size={15} className={`text-ink-faint transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -250,7 +250,7 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
                     onClick={jump(t.id)}
                     className={`flex gap-4 border-b border-line py-3 text-sm last:border-0 ${t.id === current ? 'text-ink' : 'text-ink-soft'}`}
                   >
-                    <span className="font-mono text-label text-gold">{n(i)}</span>
+                    <span className="font-mono text-label text-accent">{n(i)}</span>
                     {t.label}
                   </a>
                 </li>

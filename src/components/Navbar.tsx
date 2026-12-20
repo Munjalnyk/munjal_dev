@@ -45,7 +45,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={onClick}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      className={`flex h-9 w-9 items-center justify-center border border-line text-ink-soft transition-colors hover:border-gold hover:text-gold ${className}`}
+      className={`flex h-9 w-9 items-center justify-center border border-line text-ink-soft transition-colors hover:border-accent hover:text-accent ${className}`}
     >
       {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
     </button>
@@ -88,12 +88,12 @@ export default function Navbar() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-gold focus:px-4 focus:py-2 focus:font-mono focus:text-label focus:uppercase focus:text-[#091410]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:bg-btn focus:px-4 focus:py-2 focus:font-mono focus:text-label focus:uppercase focus:text-btn-ink"
       >
         Skip to content
       </a>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300 ${
           scrolled || open ? 'border-b border-line bg-bg/85 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
@@ -104,7 +104,7 @@ export default function Navbar() {
             className="group flex items-center gap-3"
             aria-label={home ? 'Munjal Nayak — back to top' : 'Munjal Nayak — home'}
           >
-            <ChipLogo className="h-8 w-8 text-gold transition-transform duration-500 group-hover:rotate-90" />
+            <ChipLogo className="h-8 w-8 text-accent transition-transform duration-500 group-hover:rotate-90" />
             <span className="hidden flex-col leading-none sm:flex">
               <span className="font-display text-[15px] font-semibold uppercase tracking-[0.06em] text-ink">
                 Munjal Nayak
@@ -127,10 +127,10 @@ export default function Navbar() {
                       isActive ? 'text-ink' : 'text-ink-faint hover:text-ink'
                     }`}
                   >
-                    <span className={`text-micro ${isActive ? 'text-gold' : 'text-ink-faint/70'}`}>{s.n}</span>
+                    <span className={`text-micro ${isActive ? 'text-accent' : 'text-ink-faint/70'}`}>{s.n}</span>
                     {s.label}
                     <span
-                      className={`absolute inset-x-3 -bottom-px h-px origin-left bg-gold transition-transform duration-300 ${
+                      className={`absolute inset-x-3 -bottom-px h-px origin-left bg-accent transition-transform duration-300 ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -144,7 +144,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openPalette}
-              className="hidden h-9 items-center gap-2 border border-line px-3 font-mono text-micro uppercase text-ink-faint transition-colors hover:border-gold hover:text-ink md:flex"
+              className="hidden h-9 items-center gap-2 border border-line px-3 font-mono text-micro uppercase text-ink-faint transition-colors hover:border-accent hover:text-ink md:flex"
               aria-label="Open quick navigation"
             >
               <Command size={12} />
@@ -192,7 +192,7 @@ export default function Navbar() {
                     onClick={go(s.id)}
                     className="flex items-baseline gap-4 border-b border-line py-4 font-display text-3xl font-semibold uppercase text-ink"
                   >
-                    <span className="font-mono text-label text-gold">{s.n}</span>
+                    <span className="font-mono text-label text-accent">{s.n}</span>
                     {s.label}
                   </a>
                 </m.li>

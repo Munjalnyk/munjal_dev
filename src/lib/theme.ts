@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-const THEME_COLORS: Record<Theme, string> = { dark: '#091410', light: '#f3f4ef' }
+const THEME_COLORS: Record<Theme, string> = { dark: '#111110', light: '#f6f5f0' }
 
 function read(): Theme {
   return document.documentElement.classList.contains('light') ? 'light' : 'dark'
@@ -30,7 +30,7 @@ function apply(next: Theme) {
  */
 export function setTheme(next: Theme, origin?: { x: number; y: number }) {
   const doc = document as Document & {
-    startViewTransition?: (cb: () => void) => { ready: Promise<void> }
+    startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> }
   }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!doc.startViewTransition || reduced || !origin) {
@@ -39,7 +39,11 @@ export function setTheme(next: Theme, origin?: { x: number; y: number }) {
   }
   const { x, y } = origin
   const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  // marks this transition as a theme switch, so the page-to-page fade in CSS stays out of it
+  const root = document.documentElement
+  root.classList.add('vt-theme')
   const t = doc.startViewTransition(() => apply(next))
+  t.finished.finally(() => root.classList.remove('vt-theme')).catch(() => {})
   t.ready
     .then(() => {
       document.documentElement.animate(

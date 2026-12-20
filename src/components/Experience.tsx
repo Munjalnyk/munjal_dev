@@ -24,7 +24,7 @@ export default function Experience() {
           <m.span
             aria-hidden="true"
             style={{ scaleY: fill }}
-            className="absolute bottom-0 left-[11.5px] top-0 w-px origin-top bg-gold shadow-[0_0_10px_rgb(var(--c-gold)/0.7)] md:left-[243.5px]"
+            className="absolute bottom-0 left-[11.5px] top-0 w-px origin-top bg-accent shadow-[0_0_10px_rgb(var(--c-accent)/0.7)] md:left-[243.5px]"
           />
 
           {experiences.map((e) => {
@@ -32,7 +32,7 @@ export default function Experience() {
             return (
               <li key={`${e.company}-${e.role}`} className="relative grid grid-cols-[24px_1fr] gap-x-6 pb-14 last:pb-0 md:grid-cols-[13rem_24px_1fr]">
                 <Reveal className="col-start-2 row-start-1 mb-3 md:col-start-1 md:mb-0 md:pt-1 md:text-right">
-                  <p className="font-mono text-label uppercase text-gold">{e.duration}</p>
+                  <p className="font-mono text-label uppercase text-accent">{e.duration}</p>
                   <p className="mt-1 font-mono text-micro uppercase text-ink-faint">{e.location}</p>
                 </Reveal>
 
@@ -43,11 +43,11 @@ export default function Experience() {
                     viewport={{ once: true, margin: '0px 0px -30% 0px' }}
                     transition={{ duration: 0.4, delay: 0.05 }}
                     className={`relative z-10 flex h-6 w-6 items-center justify-center border bg-bg ${
-                      edu ? 'rounded-full border-line-strong' : 'border-gold'
+                      edu ? 'rounded-full border-line-strong' : 'border-accent'
                     }`}
                     title={edu ? 'Education' : 'Work'}
                   >
-                    <span className={`h-2 w-2 ${edu ? 'rounded-full bg-ink-faint' : 'bg-gold'}`} />
+                    <span className={`h-2 w-2 ${edu ? 'rounded-full bg-ink-faint' : 'bg-accent'}`} />
                   </m.span>
                 </div>
 
@@ -67,7 +67,7 @@ export default function Experience() {
                       <ul className="mt-5 space-y-2.5">
                         {e.bullets.map((b) => (
                           <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-ink-soft">
-                            <span aria-hidden="true" className="mt-[0.6em] h-1 w-2 shrink-0 bg-gold/70" />
+                            <span aria-hidden="true" className="mt-[0.6em] h-1 w-2 shrink-0 bg-accent/70" />
                             {b}
                           </li>
                         ))}

@@ -1,14 +1,20 @@
 {
-    "name": "",
-    "short_name": "",
-    "icons": [
-        {
-            "src": "android-chrome-72x72.png",
-            "sizes": "72x72",
-            "type": "image/png"
-        }
-    ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
-    "display": "standalone"
+  "name": "Munjal Nayak — Hardware & Embedded Systems Engineer",
+  "short_name": "Munjal Nayak",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/android-chrome-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#111110",
+  "background_color": "#111110",
+  "display": "standalone"
 }

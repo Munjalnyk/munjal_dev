@@ -39,7 +39,7 @@ export default function Toaster() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="chamfer flex items-center gap-3 bg-ink px-4 py-3 font-mono text-label uppercase text-bg shadow-2xl"
           >
-            <span className="flex h-4 w-4 items-center justify-center bg-signal text-[#06110d]">
+            <span className="flex h-4 w-4 items-center justify-center bg-btn text-btn-ink">
               <Check size={12} strokeWidth={3} />
             </span>
             {msg.text}

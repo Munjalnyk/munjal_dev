@@ -17,7 +17,7 @@ const designator = (slug: string) => `B${String(projectIndex(slug) + 1).padStart
 function Meta({ p }: { p: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-micro uppercase text-ink-faint">
-      <span className="text-gold">{designator(p.slug)}</span>
+      <span className="text-accent">{designator(p.slug)}</span>
       {p.year && <span>{p.year}</span>}
       <span className="border border-line px-1.5 py-0.5 text-ink-soft">{p.status}</span>
     </div>
@@ -50,7 +50,7 @@ function BenchVideo({ p }: { p: Project & { video: { src: string; poster: string
         width={432}
         height={768}
         aria-label={`${p.title} prototype running on the bench`}
-        className="block aspect-[9/16] w-full border border-[#21402f] bg-black object-cover"
+        className="block aspect-[9/16] w-full border border-[#2c2c29] bg-black object-cover"
       />
       <span className="absolute left-3 top-3 flex items-center gap-2 bg-black/70 px-2 py-1 font-mono text-micro uppercase text-white">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5a4f]" />
@@ -66,7 +66,7 @@ function FeaturedProject({ p, lead }: { p: Project; lead: boolean }) {
   return (
     <article className="panel relative overflow-hidden" aria-labelledby={`p-${p.slug}`}>
       <div className={`grid ${p.video ? 'lg:grid-cols-[minmax(0,380px)_1fr]' : 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]'}`}>
-        <div className="relative flex items-center justify-center border-b border-line bg-[#050c09] p-6 sm:p-8 lg:border-b-0 lg:border-r">
+        <div className="relative flex items-center justify-center border-b border-line bg-[#0b0b0a] p-6 sm:p-8 lg:border-b-0 lg:border-r">
           <div aria-hidden="true" className="via-grid absolute inset-0 opacity-30" />
           {p.video ? (
             <BenchVideo p={{ ...p, video: p.video }} />
@@ -79,7 +79,7 @@ function FeaturedProject({ p, lead }: { p: Project; lead: boolean }) {
               sizes="(min-width: 1024px) 50vw, 100vw"
               outline={[2.16, 2.77, 2.25, 2.88]}
               dims={['76.6 mm', '59.1 mm']}
-              className="relative w-full max-w-[640px] border border-[#21402f]"
+              className="relative w-full max-w-[640px] border border-[#2c2c29]"
             />
           ) : (
             p.image && <Img src={p.image} alt={p.imageAlt ?? p.title} className="relative w-full object-cover" sizes="50vw" />
@@ -88,7 +88,7 @@ function FeaturedProject({ p, lead }: { p: Project; lead: boolean }) {
 
         <div className="flex flex-col p-6 sm:p-8 lg:p-12">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="chamfer bg-gold px-2.5 py-1 font-mono text-micro font-semibold uppercase text-[#091410]">
+            <span className="chamfer bg-btn px-2.5 py-1 font-mono text-micro font-semibold uppercase text-btn-ink">
               {lead ? 'New · Featured build' : 'Featured build'}
             </span>
             <Meta p={p} />
@@ -99,12 +99,12 @@ function FeaturedProject({ p, lead }: { p: Project; lead: boolean }) {
           >
             {p.title}
           </h3>
-          <p className="mt-3 font-display text-xl text-gold-alt md:text-2xl">{p.tagline}</p>
+          <p className="mt-3 font-display text-xl text-accent-alt md:text-2xl">{p.tagline}</p>
           <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft text-pretty">{p.summary}</p>
 
           {p.team && (
-            <p className="mt-5 flex max-w-2xl gap-3 border-l-2 border-gold/60 pl-4 text-sm leading-snug text-ink-soft">
-              <Users size={15} className="mt-0.5 shrink-0 text-gold" aria-hidden="true" />
+            <p className="mt-5 flex max-w-2xl gap-3 border-l-2 border-accent/60 pl-4 text-sm leading-snug text-ink-soft">
+              <Users size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
               <span>
                 <span className="font-mono text-micro uppercase text-ink-faint">Team · </span>
                 {p.team}. My part: {p.role?.toLowerCase()}.
@@ -118,7 +118,7 @@ function FeaturedProject({ p, lead }: { p: Project; lead: boolean }) {
             <ul className="mt-7 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {p.highlights.map((h) => (
                 <li key={h} className="flex gap-3 text-[15px] leading-snug text-ink">
-                  <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold" />
+                  <span aria-hidden="true" className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" />
                   {h}
                 </li>
               ))}
@@ -185,7 +185,7 @@ function ProjectCard({ p }: { p: Project }) {
           <span className="min-w-0 font-mono text-micro uppercase leading-relaxed text-ink-faint">
             {p.kind.slice(0, 2).join(' · ')}
           </span>
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-label uppercase text-gold">
+          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-label uppercase text-accent">
             {p.docs?.length ? <FileText size={13} aria-label="Has documents" /> : null}
             {p.page ? 'Full write-up' : 'Case study'}
             <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -221,44 +221,44 @@ function NextBuildCard() {
     <div className="flex h-full flex-col border border-dashed border-line-strong bg-bg-card/40">
       <div
         ref={ref}
-        className="relative aspect-[16/10] overflow-hidden border-b border-dashed border-line-strong bg-[#050c09]"
+        className="relative aspect-[16/10] overflow-hidden border-b border-dashed border-line-strong bg-[#0b0b0a]"
         aria-hidden="true"
       >
         {/* graticule: 8 × 5 divisions */}
         <svg viewBox="0 0 320 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           {[40, 80, 120, 160, 200, 240, 280].map((x) => (
-            <line key={x} x1={x} x2={x} y1="0" y2="200" className={x === 160 ? 'stroke-[#2b5a45]' : 'stroke-[#173528]'} vectorEffect="non-scaling-stroke" strokeDasharray={x === 160 ? undefined : '2 4'} />
+            <line key={x} x1={x} x2={x} y1="0" y2="200" className={x === 160 ? 'stroke-[#45443f]' : 'stroke-[#2a2a27]'} vectorEffect="non-scaling-stroke" strokeDasharray={x === 160 ? undefined : '2 4'} />
           ))}
           {[40, 80, 120, 160].map((y) => (
-            <line key={y} x1="0" x2="320" y1={y} y2={y} className={y === 120 ? 'stroke-[#2b5a45]' : 'stroke-[#173528]'} vectorEffect="non-scaling-stroke" strokeDasharray={y === 120 ? undefined : '2 4'} />
+            <line key={y} x1="0" x2="320" y1={y} y2={y} className={y === 120 ? 'stroke-[#45443f]' : 'stroke-[#2a2a27]'} vectorEffect="non-scaling-stroke" strokeDasharray={y === 120 ? undefined : '2 4'} />
           ))}
         </svg>
         <div className={`scope-trace absolute inset-y-0 left-0 w-[200%] ${inView ? '' : '[animation-play-state:paused]'}`}>
           <svg viewBox="0 0 640 200" preserveAspectRatio="none" className="h-full w-full overflow-visible">
-            <path d={SCOPE_TRACE} fill="none" className="stroke-[#78f0aa]" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            <path d={SCOPE_TRACE} fill="none" className="stroke-[#ff7a50] [filter:drop-shadow(0_0_4px_rgb(255_87_34/0.8))]" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
-        <span className="absolute left-3 top-3 flex items-center gap-2 font-mono text-micro uppercase text-[#78f0aa]">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#78f0aa] shadow-[0_0_8px_#78f0aa]" />
+        <span className="absolute left-3 top-3 flex items-center gap-2 font-mono text-micro uppercase text-[#ff7a50]">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5722] shadow-[0_0_8px_#ff5722]" />
           Probing
         </span>
-        <span className="absolute bottom-2.5 left-3 font-mono text-micro uppercase text-[#78f0aa]/70">CH1 · UART 115200 8N1</span>
-        <span className="absolute bottom-2.5 right-3 font-mono text-micro text-[#78f0aa]/70">20 µs/div</span>
+        <span className="absolute bottom-2.5 left-3 font-mono text-micro uppercase text-[#ff7a50]/75">CH1 · UART 115200 8N1</span>
+        <span className="absolute bottom-2.5 right-3 font-mono text-micro text-[#ff7a50]/75">20 µs/div</span>
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <span className="label">
-          <span className="text-gold">B{String(projects.length + 1).padStart(2, '0')}</span> · Next build
+          <span className="text-accent">B{String(projects.length + 1).padStart(2, '0')}</span> · Next build
         </span>
         <h3 className="mt-4 font-display text-[1.6rem] font-semibold uppercase leading-[1.02] text-ink-soft">
           On the bench now
-          <span aria-hidden="true" className="ml-1 inline-block h-[0.8em] w-[0.45em] translate-y-[0.06em] animate-blink bg-gold" />
+          <span aria-hidden="true" className="ml-1 inline-block h-[0.8em] w-[0.45em] translate-y-[0.06em] animate-blink bg-accent" />
         </h3>
         <p className="mt-2 leading-snug text-ink-faint">The next build is still being probed. Its write-up lands here soon.</p>
         <a
           href={personalInfo.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="group mt-auto flex items-center gap-1.5 self-start pt-6 font-mono text-label uppercase text-gold"
+          className="group mt-auto flex items-center gap-1.5 self-start pt-6 font-mono text-label uppercase text-accent"
         >
           Follow on GitHub
           <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -289,7 +289,7 @@ export default function Projects() {
           kicker="Selected builds"
           title={
             <>
-              Things I&rsquo;ve <span className="text-gold">built</span>
+              Things I&rsquo;ve <span className="text-accent">built</span>
             </>
           }
           aside={<p className="text-pretty">From my own battery management board to SIL4 railway data — hardware that ships and keeps working.</p>}
@@ -304,7 +304,7 @@ export default function Projects() {
               aria-pressed={filter === k}
               className={`border px-3 py-2 font-mono text-micro uppercase transition-colors ${
                 filter === k
-                  ? 'border-gold bg-gold text-[#091410]'
+                  ? 'border-btn bg-btn text-btn-ink'
                   : 'border-line text-ink-faint hover:border-line-strong hover:text-ink'
               }`}
             >

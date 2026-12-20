@@ -228,7 +228,7 @@ function Hero() {
           <span className="text-ink-faint" aria-hidden="true">
             ·
           </span>
-          <span className="flex items-center gap-2 text-gold">
+          <span className="flex items-center gap-2 text-accent">
             <span className="h-1.5 w-1.5 rotate-45 border border-current" aria-hidden="true" /> Rev B in design
           </span>
         </span>
@@ -278,7 +278,7 @@ function StatusLine({ kind, what, state }: { kind: 'built' | 'designed' | 'progr
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
       <span className="w-40 shrink-0 font-mono text-label uppercase text-ink sm:w-44">{what}</span>
-      <span className={`flex min-w-0 items-start gap-2 ${kind === 'built' ? 'text-signal' : 'text-gold'}`}>
+      <span className={`flex min-w-0 items-start gap-2 ${kind === 'built' ? 'text-signal' : 'text-accent'}`}>
         {kind === 'built' && <span className="led mt-[0.55em]" aria-hidden="true" />}
         {kind === 'designed' && <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 rotate-45 border border-current" aria-hidden="true" />}
         {kind === 'progress' && <span className="mt-[0.55em] h-1.5 w-1.5 shrink-0 animate-pulse bg-current" aria-hidden="true" />}
@@ -334,7 +334,7 @@ function BoardCard({ n, name, status, children }: { n: string; name: string; sta
   return (
     <li className="panel relative flex flex-col gap-4 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-dot text-3xl font-bold leading-none text-gold">{n}</span>
+        <span className="font-dot text-3xl font-bold leading-none text-accent">{n}</span>
         {status}
       </div>
       <p className="font-display text-lg font-semibold uppercase tracking-[0.03em] text-ink">{name}</p>
@@ -400,7 +400,7 @@ function Architecture() {
           <div className="relative flex h-24 justify-center gap-16 sm:gap-28">
             <div className="flex flex-col items-center">
               <span className="flow-down w-[3px] flex-1" />
-              <span className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold" />
+              <span className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-accent" />
             </div>
             <div className="flex flex-col items-center">
               <span className="w-px flex-1 border-l border-dashed border-ink-faint" />
@@ -449,7 +449,7 @@ function Architecture() {
 
 function Arrow() {
   return (
-    <span className="mx-1 text-gold" aria-label="to">
+    <span className="mx-1 text-accent" aria-label="to">
       →
     </span>
   )
@@ -459,7 +459,7 @@ function Wire() {
   return (
     <div aria-hidden="true" className="flex h-12 flex-col items-center">
       <span className="flow-down w-[3px] flex-1" />
-      <span className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-gold" />
+      <span className="h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent border-t-accent" />
     </div>
   )
 }
@@ -468,8 +468,8 @@ function Cells() {
   return (
     <span aria-hidden="true" className="flex items-center gap-1">
       {[0, 1, 2, 3].map((i) => (
-        <span key={i} className="relative h-6 w-3.5 border border-gold/80 bg-gold/15">
-          <span className="absolute -top-[3px] left-1/2 h-[3px] w-1.5 -translate-x-1/2 bg-gold/80" />
+        <span key={i} className="relative h-6 w-3.5 border border-accent/80 bg-accent/15">
+          <span className="absolute -top-[3px] left-1/2 h-[3px] w-1.5 -translate-x-1/2 bg-accent/80" />
         </span>
       ))}
     </span>
@@ -530,7 +530,7 @@ function BmsV1() {
       />
       <p className="mt-4 text-sm text-ink-faint">
         Full BOM:{' '}
-        <a href={`${DL}/LPF_BMS_BOM.csv`} download="LPF_BMS_BOM.csv" className="font-mono text-gold underline-offset-4 hover:underline">
+        <a href={`${DL}/LPF_BMS_BOM.csv`} download="LPF_BMS_BOM.csv" className="font-mono text-accent underline-offset-4 hover:underline">
           LPF_BMS_BOM.csv
         </a>
       </p>
@@ -600,7 +600,7 @@ function BmsV1() {
                 href={`${DL}/LPF_BMS_V1_secondary_OV_test_procedure.pdf`}
                 target="_blank"
                 rel="noopener"
-                className="text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold"
+                className="text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
               >
                 secondary OV test procedure (PDF)
               </a>
@@ -680,7 +680,7 @@ function Lessons() {
           )
           const fix = (
             <div className={row ? 'md:border-l md:border-dashed md:border-line-strong md:pl-6' : 'border-t border-dashed border-line-strong pt-4'}>
-              <p className="flex items-center gap-2 font-mono text-micro uppercase text-gold">
+              <p className="flex items-center gap-2 font-mono text-micro uppercase text-accent">
                 <span className="h-1.5 w-1.5 rotate-45 border border-current" aria-hidden="true" /> Fix in Rev B
               </p>
               <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{l.fix}</p>
@@ -688,7 +688,7 @@ function Lessons() {
           )
           const head = (
             <div className="flex items-start gap-4">
-              <span className="font-dot text-[2.6rem] font-bold leading-[0.8] text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-dot text-[2.6rem] font-bold leading-[0.8] text-accent">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="pt-1 font-display text-lg font-semibold uppercase leading-tight tracking-[0.03em] text-ink">{l.title}</h3>
             </div>
           )
@@ -696,7 +696,7 @@ function Lessons() {
             <li key={l.title} className={`panel group relative overflow-hidden ${figure || row ? 'md:col-span-2' : 'flex flex-col'}`}>
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-500 group-hover:scale-x-100"
+                className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
               />
               {figure ? (
                 <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -829,7 +829,7 @@ function Handshake({ side, steps }: { side: string; steps: ReactNode[] }) {
           <li key={i} className="relative text-[15px] leading-relaxed text-ink-soft">
             <span
               aria-hidden="true"
-              className="absolute -left-[33px] top-0.5 flex h-[18px] w-[18px] items-center justify-center border border-gold bg-bg font-mono text-[9px] text-gold"
+              className="absolute -left-[33px] top-0.5 flex h-[18px] w-[18px] items-center justify-center border border-accent bg-bg font-mono text-[9px] text-accent"
             >
               {i + 1}
             </span>

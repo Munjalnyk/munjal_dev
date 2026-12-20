@@ -28,7 +28,7 @@ export default function Contact() {
       k: 'Email',
       v: personalInfo.email,
       action: (
-        <button type="button" onClick={copyEmail} className="flex items-center gap-1.5 font-mono text-micro uppercase text-ink-faint hover:text-gold">
+        <button type="button" onClick={copyEmail} className="flex items-center gap-1.5 font-mono text-micro uppercase text-ink-faint hover:text-accent">
           <Copy size={12} /> Copy
         </button>
       ),
@@ -48,7 +48,7 @@ export default function Contact() {
           kicker="Interface"
           title={
             <>
-              Let&rsquo;s build something <span className="text-gold">reliable</span>
+              Let&rsquo;s build something <span className="text-accent">reliable</span>
             </>
           }
         />
@@ -63,14 +63,14 @@ export default function Contact() {
             <ul className="mt-10 border-t border-line">
               {rows.map(({ icon: Icon, k, v, href, action }) => (
                 <li key={k} className="flex items-center gap-4 border-b border-line py-4">
-                  <Icon size={16} className="shrink-0 text-gold" />
+                  <Icon size={16} className="shrink-0 text-accent" />
                   <span className="label w-20 shrink-0">{k}</span>
                   {href ? (
                     <a
                       href={href}
                       target={href.startsWith('http') ? '_blank' : undefined}
                       rel="noreferrer"
-                      className="min-w-0 flex-1 truncate text-ink underline-offset-4 hover:text-gold hover:underline"
+                      className="min-w-0 flex-1 truncate text-ink underline-offset-4 hover:text-accent hover:underline"
                     >
                       {v}
                     </a>
@@ -110,7 +110,7 @@ export default function Contact() {
                     <label
                       key={t}
                       className={`cursor-pointer border px-3 py-2 font-mono text-micro uppercase transition-colors ${
-                        topic === t ? 'border-gold bg-gold/10 text-ink' : 'border-line text-ink-faint hover:text-ink'
+                        topic === t ? 'border-accent bg-accent/10 text-ink' : 'border-line text-ink-faint hover:text-ink'
                       }`}
                     >
                       <input
@@ -132,7 +132,7 @@ export default function Contact() {
                 <input
                   name="name"
                   autoComplete="name"
-                  className="mt-2 w-full border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-gold"
+                  className="mt-2 w-full border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-accent"
                   placeholder="Jane Citizen"
                 />
               </label>
@@ -142,7 +142,7 @@ export default function Contact() {
                   name="message"
                   required
                   rows={5}
-                  className="mt-2 w-full resize-y border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-gold"
+                  className="mt-2 w-full resize-y border-b border-line-strong bg-transparent py-2.5 text-ink outline-none transition-colors placeholder:text-ink-faint/60 focus:border-accent"
                   placeholder="Tell me about the role or the build…"
                 />
               </label>

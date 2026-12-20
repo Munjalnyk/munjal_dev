@@ -12,7 +12,7 @@ const RULES: Record<Lang, RegExp> = {
   c: /(\/\/.*$|\/\*.*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(#\s*\w+|\b(?:if|else|for|while|do|return|break|continue|switch|case|default|static|const|volatile|void|int|char|float|double|unsigned|signed|struct|typedef|enum|bool|true|false|uint8_t|uint16_t|uint32_t|int8_t|int16_t|int32_t|size_t)\b)|(\b0x[\da-f]+u?l?\b|\b\d+(?:\.\d+)?(?:e[-+]?\d+)?[ufl]*\b)|(\b[A-Za-z_]\w*(?=\())/gim,
 }
 
-const TONE = ['', 'text-ink-faint italic', 'text-signal', 'text-gold', 'text-copper', 'text-ink']
+const TONE = ['', 'text-ink-faint italic', 'text-signal', 'text-accent', 'text-viz-2', 'text-ink']
 
 function highlight(line: string, lang: Lang): ReactNode[] {
   const out: ReactNode[] = []
@@ -63,7 +63,7 @@ export default function CodeBlock({ code, lang = 'matlab', title, className = ''
       <div className="flex items-center justify-between gap-3 border-b border-line bg-bg-card px-4 py-2">
         <span className="flex min-w-0 items-center gap-3 font-mono text-micro uppercase text-ink-faint">
           <span className="flex gap-1" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-accent" />
             <span className="h-1.5 w-1.5 rotate-45 border border-line-strong" />
           </span>
           <span className="truncate text-ink-soft">{title ?? lang}</span>
@@ -72,7 +72,7 @@ export default function CodeBlock({ code, lang = 'matlab', title, className = ''
         <button
           type="button"
           onClick={copy}
-          className="flex items-center gap-1.5 border border-line px-2 py-1 font-mono text-micro uppercase text-ink-faint transition-colors hover:border-gold hover:text-gold"
+          className="flex items-center gap-1.5 border border-line px-2 py-1 font-mono text-micro uppercase text-ink-faint transition-colors hover:border-accent hover:text-accent"
           aria-label="Copy code"
         >
           {copied ? <Check size={12} /> : <Copy size={12} />}

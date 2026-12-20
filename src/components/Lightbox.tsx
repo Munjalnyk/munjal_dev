@@ -113,7 +113,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-label={`Image ${index + 1} of ${count}: ${item.caption}`}
-      className="fixed inset-0 z-[110] flex flex-col bg-[#020604]/95 backdrop-blur"
+      className="fixed inset-0 z-[110] flex flex-col bg-[#0b0b0a]/95 backdrop-blur"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -128,14 +128,14 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
     >
       <div className="flex items-center justify-between gap-3 px-4 py-3 font-mono text-micro uppercase text-white/70 md:px-8">
         <span className="tabular">
-          <span className="text-[#e2b65c]">{String(index + 1).padStart(2, '0')}</span> / {String(count).padStart(2, '0')}
+          <span className="text-[#ff5722]">{String(index + 1).padStart(2, '0')}</span> / {String(count).padStart(2, '0')}
         </span>
         <div className="flex items-center gap-2">
           {canZoom && (
             <button
               type="button"
               onClick={() => toggleZoom()}
-              className="flex h-10 items-center gap-2 border border-white/20 px-3 text-white hover:border-[#e2b65c] hover:text-[#e2b65c]"
+              className="flex h-10 items-center gap-2 border border-white/20 px-3 text-white hover:border-[#ff5722] hover:text-[#ff5722]"
               aria-pressed={zoom}
             >
               {zoom ? <ZoomOut size={15} /> : <ZoomIn size={15} />}
@@ -146,7 +146,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
             href={item.src}
             target="_blank"
             rel="noopener"
-            className="flex h-10 items-center gap-2 border border-white/20 px-3 text-white hover:border-[#e2b65c] hover:text-[#e2b65c]"
+            className="flex h-10 items-center gap-2 border border-white/20 px-3 text-white hover:border-[#ff5722] hover:text-[#ff5722]"
             aria-label="Open the original image in a new tab"
           >
             <ExternalLink size={14} />
@@ -156,7 +156,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="flex h-10 w-10 items-center justify-center border border-white/20 text-white hover:border-[#e2b65c] hover:text-[#e2b65c]"
+            className="flex h-10 w-10 items-center justify-center border border-white/20 text-white hover:border-[#ff5722] hover:text-[#ff5722]"
             aria-label="Close image"
           >
             <X size={18} />
@@ -208,7 +208,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
                 e.stopPropagation()
                 go(-1)
               }}
-              className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/40 text-white hover:border-[#e2b65c] hover:text-[#e2b65c] md:left-6 md:flex"
+              className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/40 text-white hover:border-[#ff5722] hover:text-[#ff5722] md:left-6 md:flex"
               aria-label="Previous image"
             >
               <ChevronLeft size={20} />
@@ -219,7 +219,7 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
                 e.stopPropagation()
                 go(1)
               }}
-              className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/40 text-white hover:border-[#e2b65c] hover:text-[#e2b65c] md:right-6 md:flex"
+              className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 bg-black/40 text-white hover:border-[#ff5722] hover:text-[#ff5722] md:right-6 md:flex"
               aria-label="Next image"
             >
               <ChevronRight size={20} />
