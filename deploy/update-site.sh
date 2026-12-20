@@ -66,7 +66,8 @@ dist=$SRC/dist
 log "Publishing"
 release=$WEB_DIR/releases/$(date -u +%Y%m%d-%H%M%S)
 install -d -m 755 "$WEB_DIR/releases"
-rm -rf "$release.tmp"
+# half-copied releases left by an update that failed part-way (disk full, power cut)
+find "$WEB_DIR/releases" -mindepth 1 -maxdepth 1 -name '*.tmp' -exec rm -rf {} +
 cp -R "$dist" "$release.tmp"
 # Pages that are open during a deploy may still ask for the old release's lazy-loaded files:
 # hard-link recent ones in (a link keeps the date the file first appeared, so they age out)
@@ -81,7 +82,7 @@ if [[ -n $previous && -d $previous/assets ]]; then
 fi
 chown -R root:root "$release.tmp"
 chmod -R u=rwX,go=rX "$release.tmp"
-mv "$release.tmp" "$release"
+mv -T "$release.tmp" "$release"
 switch_to "$release"
 # keep the newest few releases for --rollback
 find "$WEB_DIR/releases" -mindepth 1 -maxdepth 1 -type d ! -name '*.tmp' | sort | head -n "-$KEEP_RELEASES" | while IFS= read -r old; do
