@@ -1,6 +1,7 @@
 import { Check, Copy } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { toast } from '@/components/ui/Toast'
+import { track } from '@/lib/analytics'
 
 type Lang = 'matlab' | 'c'
 
@@ -50,6 +51,7 @@ export default function CodeBlock({ code, lang = 'matlab', title, className = ''
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text)
+      track('code_copy', title ?? lang)
       setCopied(true)
       toast('Code copied')
       window.setTimeout(() => setCopied(false), 1600)

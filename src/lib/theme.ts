@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { track } from './analytics'
 
 export type Theme = 'light' | 'dark'
 
@@ -29,6 +30,7 @@ function apply(next: Theme) {
  * revealed as a circle growing from (x, y).
  */
 export function setTheme(next: Theme, origin?: { x: number; y: number }) {
+  track('theme_toggle', next)
   const doc = document as Document & {
     startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> }
   }

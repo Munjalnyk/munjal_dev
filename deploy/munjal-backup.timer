@@ -1,0 +1,12 @@
+# systemctl list-timers munjal-*      shows when it runs next
+
+[Unit]
+Description=Daily backup of the munjal.dev analytics database
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

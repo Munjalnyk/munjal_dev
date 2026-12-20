@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { ChevronLeft, ChevronRight, ExternalLink, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
+import { track } from '@/lib/analytics'
 import { useScrollLock } from '@/lib/hooks'
 import Img, { imageMeta } from './ui/Img'
 
@@ -35,6 +36,11 @@ export default function Lightbox({ items, index, onIndex, onClose }: Props) {
   // only worth zooming when the image is much larger than the screen
   const canZoom = zw > 0 && zw > window.innerWidth * 1.15
   const count = items.length
+
+  // which figures get opened full size, and which ones people flick through to
+  useEffect(() => {
+    if (item) track('lightbox_view', item.caption?.slice(0, 120) || item.src.split('/').pop())
+  }, [item])
 
   const go = (d: number) => {
     setZoom(false)

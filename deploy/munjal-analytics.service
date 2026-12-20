@@ -1,0 +1,55 @@
+# The analytics server (analytics/server.mjs). Installed by deploy/setup-droplet.sh to
+# /etc/systemd/system/. It listens on 127.0.0.1:8787; Caddy forwards /api/* and /admin to it.
+#
+#   systemctl status munjal-analytics      is it running?
+#   journalctl -u munjal-analytics -e      its log (start-up, maintenance and errors only;
+#                                          it never logs individual requests)
+
+[Unit]
+Description=munjal.dev analytics (first-party, self-hosted)
+After=network.target
+
+[Service]
+Type=simple
+User=analytics
+Group=analytics
+WorkingDirectory=/opt/munjal-analytics
+EnvironmentFile=/etc/munjal-analytics.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server.mjs
+# reload = re-open the location files after the monthly update
+ExecReload=/usr/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+
+# /var/lib/munjal-analytics: the database, the location files and the backups
+StateDirectory=munjal-analytics
+StateDirectoryMode=0750
+UMask=0077
+
+# Sandboxing: the server can write only to its state directory and can't gain privileges.
+# Not MemoryDenyWriteExecute: Node's JIT compiler needs it off.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectProc=invisible
+ProtectHostname=yes
+ProtectClock=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

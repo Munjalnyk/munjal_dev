@@ -2,6 +2,7 @@ import { m } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, Users, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { projects } from '@/data'
+import { track } from '@/lib/analytics'
 import { useScrollLock } from '@/lib/hooks'
 import { projectHash } from '@/lib/site'
 import Img from './ui/Img'
@@ -28,6 +29,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
 
   useEffect(() => {
     dialogRef.current?.scrollTo({ top: 0 })
+    track('project_open', p?.title ?? slug)
   }, [slug])
 
   useEffect(() => {
@@ -68,6 +70,7 @@ export default function ProjectModal({ slug, onClose }: { slug: string; onClose:
     >
       <m.div
         ref={dialogRef}
+        data-track-view={`project:${slug}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-title"

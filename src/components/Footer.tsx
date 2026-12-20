@@ -57,7 +57,10 @@ export default function Footer() {
       <div className="border-t border-line">
         <div className="container-page flex flex-col gap-2 py-5 font-mono text-micro uppercase text-ink-faint sm:flex-row sm:items-center sm:justify-between">
           <span>
-            © {year} {personalInfo.name} · Designed &amp; built in Sydney
+            © {year} {personalInfo.name} · Designed &amp; built in Sydney ·{' '}
+            <a href="/privacy" className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent">
+              Privacy
+            </a>
           </span>
           <span className="flex items-center gap-3">
             {isTestBuild() && <span className="border border-accent px-1.5 py-0.5 text-accent">Test build</span>}

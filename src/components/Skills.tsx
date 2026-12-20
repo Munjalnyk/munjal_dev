@@ -1,8 +1,9 @@
 import { Search, X } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { skillCategories } from '@/data'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
+import { track } from '@/lib/analytics'
 
 type Row = { ref: string; skill: string; category: string; code: string }
 
@@ -31,6 +32,13 @@ export default function Skills() {
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState<string | null>(null)
   const q = query.trim().toLowerCase()
+
+  // what visitors search the skills list for (sent once they stop typing)
+  useEffect(() => {
+    if (q.length < 2) return
+    const t = window.setTimeout(() => track('skills_search', q.slice(0, 60)), 1200)
+    return () => window.clearTimeout(t)
+  }, [q])
 
   const groups = useMemo(
     () =>

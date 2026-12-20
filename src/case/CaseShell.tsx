@@ -24,6 +24,8 @@ type Props = {
   hero: ReactNode
   /** Full-width band straight under the hero, e.g. the headline numbers */
   intro?: ReactNode
+  /** Link at the foot of the contents rail (default: back to all builds) */
+  back?: { href: string; label: string }
   children: ReactNode
 }
 
@@ -32,7 +34,7 @@ type Props = {
  * progress bar, a sticky contents rail (a section bar on phones), the
  * command palette and one lightbox shared by every figure on the page.
  */
-export default function CaseShell({ toc, images, name, hero, intro, children }: Props) {
+export default function CaseShell({ toc, images, name, hero, intro, back, children }: Props) {
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [boxIndex, setBoxIndex] = useState<number | null>(null)
   const closePalette = useCallback(() => setPaletteOpen(false), [])
@@ -91,7 +93,7 @@ export default function CaseShell({ toc, images, name, hero, intro, children }: 
           {hero}
           {intro && <div className="container-page">{intro}</div>}
           <div className="container-page lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-16">
-            <ContentsRail toc={toc} name={name} />
+            <ContentsRail toc={toc} name={name} back={back} />
             <div className="min-w-0">{children}</div>
           </div>
         </main>
@@ -130,7 +132,7 @@ function ReadingProgress() {
 }
 
 /** Desktop: sticky numbered contents. Phones: a bar under the navbar with the current section. */
-function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
+function ContentsRail({ toc, name, back = { href: '/#projects', label: 'All builds' } }: { toc: TocItem[]; name: string; back?: { href: string; label: string } }) {
   const ids = useMemo(() => toc.map((t) => t.id), [toc])
   const active = useActiveSection(ids)
   // keep the last section we were in, so the bar doesn't flicker between sections
@@ -209,8 +211,8 @@ function ContentsRail({ toc, name }: { toc: TocItem[]; name: string }) {
               </span>
             </div>
           </div>
-          <a href="/#projects" className="mt-6 inline-flex items-center gap-2 font-mono text-label uppercase text-ink-faint transition-colors hover:text-accent">
-            <ArrowLeft size={13} /> All builds
+          <a href={back.href} className="mt-6 inline-flex items-center gap-2 font-mono text-label uppercase text-ink-faint transition-colors hover:text-accent">
+            <ArrowLeft size={13} /> {back.label}
           </a>
         </div>
       </nav>

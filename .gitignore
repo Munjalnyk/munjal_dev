@@ -23,3 +23,6 @@ Thumbs.db
 # Logs
 *.log
 npm-debug.log*
+
+# Analytics: the database, location files and backups (never commit visit data)
+analytics/data/

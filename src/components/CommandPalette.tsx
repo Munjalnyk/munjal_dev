@@ -20,6 +20,7 @@ import { copyEmail, downloadVCard } from '@/lib/contact'
 import { useScrollLock } from '@/lib/hooks'
 import { SECTIONS, goToProject, scrollToId } from '@/lib/site'
 import { setTheme } from '@/lib/theme'
+import { track } from '@/lib/analytics'
 
 type Item = { id: string; group: string; label: string; hint?: string; icon: LucideIcon; run: () => void; keywords?: string }
 
@@ -123,6 +124,11 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
   }, [items, query])
 
   useEffect(() => setActive(0), [query])
+  useEffect(() => track('palette_open'), [])
+  const runItem = (it: (typeof items)[number]) => {
+    track('palette_command', it.label, undefined, query.trim() ? { q: query.trim().slice(0, 60) } : undefined)
+    it.run()
+  }
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
     inputRef.current?.focus()
@@ -141,7 +147,7 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
       setActive((a) => Math.max(0, a - 1))
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      results[active]?.run()
+      if (results[active]) runItem(results[active])
     } else if (e.key === 'Escape') {
       e.preventDefault()
       onClose()
@@ -202,7 +208,7 @@ export default function CommandPalette({ onClose, pageItems = NO_PAGE_ITEMS }: {
                   aria-selected={i === active}
                   data-index={i}
                   onMouseMove={() => setActive(i)}
-                  onClick={() => it.run()}
+                  onClick={() => runItem(it)}
                   className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition-colors ${
                     i === active ? 'bg-bg-elevated text-ink' : 'text-ink-soft'
                   }`}

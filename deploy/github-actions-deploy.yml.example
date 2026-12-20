@@ -1,0 +1,35 @@
+# Deploy to the droplet on every push, the way Vercel did.
+# Not active. To use it, do the one-time setup in docs/deploy-digitalocean.md
+# ("Deploy on every push"), then copy this file to .github/workflows/deploy.yml.
+#
+# It only logs in as "deploy" with a key that can do one thing on the droplet:
+# run munjal-update (the key's forced command), which deploys the newest commit.
+name: Deploy to droplet
+
+on:
+  push:
+    branches: [easy]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-droplet
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Run munjal-update on the droplet
+        env:
+          SSH_KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DROPLET_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DROPLET_HOST }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "deploy@$HOST"

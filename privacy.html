@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU" class="case-page">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111110" id="meta-theme-color" />
+    <meta name="color-scheme" content="dark light" />
+    <script src="/boot.js"></script>
+    <style>
+      html { background: #111110; }
+      html.light { background: #f6f5f0; }
+    </style>
+
+    <title>Privacy | Munjal Nayak</title>
+    <meta name="description" content="What munjal.dev records about visits, how long it is kept, and how to turn it off. No cookies, no third-party trackers." />
+    <link rel="canonical" href="https://munjal.dev/privacy" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://munjal.dev/privacy" />
+    <meta property="og:site_name" content="Munjal Nayak" />
+    <meta property="og:title" content="Privacy | Munjal Nayak" />
+    <meta property="og:description" content="What munjal.dev records about visits, how long it is kept, and how to turn it off." />
+    <meta property="og:image" content="https://munjal.dev/img/og.png" />
+  </head>
+  <body data-page="project" data-nav="">
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width:44rem;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;color:#f0eee8;line-height:1.6">
+        <p><a style="color:#ff7a50" href="/">Munjal Nayak</a> / Privacy</p>
+        <h1 style="margin:0 0 .5rem">Privacy</h1>
+        <p>With JavaScript turned off, nothing about your visit is recorded: the web server keeps no access log.</p>
+        <p>With JavaScript on, a small script on this site counts visits and sends them to my own server. No cookies and no third-party trackers. IP addresses are shortened before saving and deleted after 30 days. Browsers that send Do Not Track or Global Privacy Control are counted without an ID.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/pages/privacy.tsx"></script>
+  </body>
+</html>

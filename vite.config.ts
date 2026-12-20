@@ -15,6 +15,14 @@ const projectPages = Object.fromEntries(
 export default defineConfig({
   plugins: [react()],
   publicDir: 'assets',
+  // `npm run dev` with the analytics server running (cd analytics && npm start):
+  // beacons and the dashboard go through to it. Set VITE_ANALYTICS_DEV=1 to send beacons from localhost.
+  server: {
+    proxy: {
+      '/api': 'http://127.0.0.1:8787',
+      '/admin': 'http://127.0.0.1:8787',
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -30,6 +38,7 @@ export default defineConfig({
       preserveEntrySignatures: 'strict',
       input: {
         main: path.resolve(__dirname, 'index.html'),
+        privacy: path.resolve(__dirname, 'privacy.html'),
         ...projectPages,
       },
       output: {

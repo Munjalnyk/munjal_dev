@@ -10,6 +10,7 @@ import Img from './ui/Img'
 import Reveal from './ui/Reveal'
 import SectionHeading from './ui/SectionHeading'
 import SpecRows from './ui/SpecRows'
+import { track } from '@/lib/analytics'
 
 export const projectIndex = (slug: string) => projects.findIndex((p) => p.slug === slug)
 const designator = (slug: string) => `B${String(projectIndex(slug) + 1).padStart(2, '0')}`
@@ -300,7 +301,10 @@ export default function Projects() {
             <button
               key={k}
               type="button"
-              onClick={() => setFilter(k)}
+              onClick={() => {
+                setFilter(k)
+                track('project_filter', k)
+              }}
               aria-pressed={filter === k}
               className={`border px-3 py-2 font-mono text-micro uppercase transition-colors ${
                 filter === k

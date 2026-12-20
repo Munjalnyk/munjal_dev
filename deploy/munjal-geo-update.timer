@@ -1,0 +1,14 @@
+# DB-IP publishes new Lite files at the start of each month.
+# systemctl list-timers munjal-*      shows when it runs next
+
+[Unit]
+Description=Monthly update of the DB-IP Lite location files
+
+[Timer]
+OnCalendar=*-*-03 04:20:00
+RandomizedDelaySec=3h
+# catch up after the droplet was off at the scheduled time
+Persistent=true
+
+[Install]
+WantedBy=timers.target

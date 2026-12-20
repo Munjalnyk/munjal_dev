@@ -1,6 +1,7 @@
 import { ArrowUpRight, Copy, Download, Github, Linkedin, Mail, MapPin, Phone, Send, UserPlus } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { personalInfo } from '@/data'
+import { track } from '@/lib/analytics'
 import { copyEmail, downloadVCard } from '@/lib/contact'
 import { useZonedTime } from '@/lib/hooks'
 import Reveal from './ui/Reveal'
@@ -19,6 +20,8 @@ export default function Contact() {
     const message = String(data.get('message') || '').trim()
     const subject = `${topic}${name ? ` — from ${name}` : ''}`
     const body = `${message}\n\n— ${name || 'Sent from munjal.dev'}`
+    // only the topic is recorded, never what was typed
+    track('contact_compose', topic)
     window.location.href = `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 

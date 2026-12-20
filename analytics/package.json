@@ -1,0 +1,16 @@
+{
+  "name": "munjal-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "First-party, self-hosted analytics for munjal.dev. No dependencies: Node's built-in http and SQLite.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env server.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.mjs\"",
+    "hash-password": "node scripts/hash-password.mjs"
+  },
+  "license": "UNLICENSED"
+}

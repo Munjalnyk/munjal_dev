@@ -1,7 +1,9 @@
 import { personalInfo } from '@/data'
 import { toast } from '@/components/ui/Toast'
+import { track } from '@/lib/analytics'
 
 export async function copyEmail() {
+  track('copy_email')
   try {
     await navigator.clipboard.writeText(personalInfo.email)
     toast('Email copied')
@@ -12,6 +14,7 @@ export async function copyEmail() {
 
 /** Download a vCard so visitors can save the contact in one tap. */
 export function downloadVCard() {
+  track('vcard_download', 'Munjal-Nayak.vcf')
   const [first, ...rest] = personalInfo.name.split(' ')
   const card = [
     'BEGIN:VCARD',

@@ -57,8 +57,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const home = onHome()
   const inView = useActiveSection(IDS)
-  // project pages belong to "Builds"
-  const active = home ? inView : 'projects'
+  // project pages belong to "Builds"; a page can name another item, or none, with <body data-nav="">
+  const active = home ? inView : (document.body.dataset.nav ?? 'projects')
   useScrollLock(open)
 
   useEffect(() => {
